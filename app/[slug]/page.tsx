@@ -9,7 +9,6 @@ import { ServiceStack } from "../stack";
 import { body, display } from "../fonts";
 import { Icon } from "../icons";
 import { ChalkDefs, ChalkPlanet, ChalkStar, ChalkUnderline, STEP_COLORS, StepsBars, StepsUnderline } from "../motifs";
-import { ScrollReveal } from "../reveal";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -569,7 +568,6 @@ export default async function TenantPage({ params }: Props) {
         <Start t={t} />
       </main>
       <Footer t={t} />
-      <ScrollReveal />
     </div>
   );
 }
