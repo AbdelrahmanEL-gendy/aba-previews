@@ -6,6 +6,7 @@ import { asset, getTenant, tenants } from "@/tenants";
 import type { Tenant, Theme } from "@/tenants/types";
 import { AreaFinder, CallbackForm, MobileMenu } from "../client";
 import { ServiceStack } from "../stack";
+import { Motion } from "../motion";
 import { body, display } from "../fonts";
 import { Icon } from "../icons";
 import { ChalkDefs, ChalkPlanet, ChalkStar, ChalkUnderline, STEP_COLORS, StepsBars, StepsUnderline } from "../motifs";
@@ -114,7 +115,7 @@ function Hero({ t }: { t: Tenant }) {
   return (
     <section id="top" className="on-dark relative isolate overflow-hidden bg-brand text-on-brand">
       {/* Phone: the photo fills the top of the screen. Desktop: it fills the whole hero behind the copy. */}
-      <div className="absolute inset-x-0 top-0 -z-10 h-[50svh] lg:inset-0 lg:h-auto">
+      <div data-hero-media className="absolute inset-x-0 top-0 -z-10 h-[50svh] lg:inset-0 lg:h-auto">
         <img
           src={asset(bg.src)}
           alt={bg.alt}
@@ -592,6 +593,7 @@ export default async function TenantPage({ params }: Props) {
         <Start t={t} />
       </main>
       <Footer t={t} />
+      <Motion />
     </div>
   );
 }

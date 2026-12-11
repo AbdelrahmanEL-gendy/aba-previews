@@ -66,9 +66,12 @@ export function ServiceStack({ items }: { items: Service[] }) {
               <p className="mt-4 max-w-[54ch] text-[1.08rem] leading-relaxed text-white/90 sm:text-lg">{s.body}</p>
               <a
                 href="#start"
-                className="group mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 font-semibold text-ink transition-[background-color,transform] duration-200 hover:bg-accent-soft active:scale-[0.98]"
+                aria-label={`Ask about ${lower(s.short)}`}
+                className="group mt-6 inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 font-semibold text-ink transition-[background-color,transform] duration-200 hover:bg-accent-soft active:scale-[0.98]"
               >
-                Ask about {lower(s.short)}
+                {/* long service names wrapped inside the pill on phones; keep it to one line there */}
+                <span className="sm:hidden">Ask about this</span>
+                <span className="hidden sm:inline">Ask about {lower(s.short)}</span>
                 <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </a>
             </div>
