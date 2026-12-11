@@ -47,11 +47,11 @@ export const nextLevelAba: Tenant = {
     lead: "Helping every child reach their",
     highlight: "next level",
     sub: "Personalized, evidence-based ABA therapy at home and in the community across the Greater Boston area, scheduled around your family's life.",
-    photos: [
-      { src: t("learning.webp"), alt: "A teacher and three young children doing a hands-on activity at a blue table" },
-      { src: t("family.webp"), alt: "A laughing father carrying his daughter on his shoulders while her mother plays along" },
-      { src: t("tablet.webp"), alt: "Three children leaning in together to look at a tablet" },
-    ],
+    background: {
+      src: t("family.webp"),
+      alt: "A laughing father carrying his daughter on his shoulders while her mother plays along",
+      position: "62% 30%",
+    },
     finderTitle: "Where we provide care",
   },
 
@@ -114,8 +114,8 @@ export const nextLevelAba: Tenant = {
         short: "In-home therapy",
         title: "Therapy in the comfort of home",
         body: "Environment matters. Working in familiar surroundings creates a comfortable, natural setting that promotes learning, growth and the generalization of skills into everyday routines.",
-        photo: t("family.webp"),
-        alt: "A father and mother playing with their young daughter at home",
+        photo: t("learning.webp"),
+        alt: "A teacher and three young children doing a hands-on activity at a blue table",
       },
       {
         id: "community",
@@ -151,6 +151,7 @@ export const nextLevelAba: Tenant = {
     title: "Serving families across Greater Boston",
     body: "We provide therapy in your home and in community settings such as schools and recreational centers, in Boston and surrounding towns.",
     extra: "Not sure if we cover your town? Schedule a consultation and we'll let you know.",
+    photo: { src: t("tablet.webp"), alt: "Three children leaning in together to look at a tablet" },
   },
 
   // No `voice`: their CEO letter speaks to staff, and this page speaks to parents.

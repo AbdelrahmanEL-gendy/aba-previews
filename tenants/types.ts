@@ -85,7 +85,10 @@ export type Tenant = {
     highlight: string;
     tail?: string;
     sub: string;
-    photos: { src: string; alt: string }[];
+    /** Full-bleed hero photo; `position` is the CSS object-position that keeps the people in view */
+    background: { src: string; alt: string; position?: string; mobilePosition?: string };
+    /** Optional muted looping video over the photo (the photo is its poster) */
+    video?: string;
     finderTitle: string;
   };
 
@@ -110,6 +113,7 @@ export type Tenant = {
     body: string;
     office?: { label: string; lines: string[] };
     extra?: string;
+    photo?: { src: string; alt: string };
   };
 
   /** Optional: people section with real headshots from the practice's site */

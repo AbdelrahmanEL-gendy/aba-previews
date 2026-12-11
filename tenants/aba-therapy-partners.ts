@@ -56,11 +56,12 @@ export const abaTherapyPartners: Tenant = {
     highlight: "purpose",
     tail: "with dignity and joy",
     sub: "Human-centered ABA therapy for children, teens and adults, at home and by telehealth across California.",
-    photos: [
-      { src: t("blocks-dad.webp"), alt: "A father and son building a tower of colorful blocks on the floor (placeholder photo)" },
-      { src: t("coloring.webp"), alt: "An adult and a child coloring together at a small table (placeholder photo)" },
-      { src: t("rainbow.webp"), alt: "Two young girls fitting wooden rainbow arches into a frame (placeholder photo)" },
-    ],
+    background: {
+      src: t("blocks-dad.webp"),
+      alt: "A father and son building a tower of colorful blocks on the floor (placeholder photo)",
+      position: "78% 40%",
+      mobilePosition: "56% 30%",
+    },
     finderTitle: "Find care in your area",
   },
 
@@ -149,8 +150,8 @@ export const abaTherapyPartners: Tenant = {
         short: "Supported living",
         title: "Supported living services",
         body: "Support for adults living as independently as possible, built around their own goals and routines.",
-        photo: t("parents.webp"),
-        alt: "A family playing together on the floor at home (placeholder photo)",
+        photo: t("rainbow.webp"),
+        alt: "Two young girls fitting wooden rainbow arches into a frame (placeholder photo)",
       },
     ],
   },

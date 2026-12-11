@@ -108,3 +108,44 @@ a { text-underline-offset: 0.22em; text-decoration-thickness: 1.5px; }
 details summary::-webkit-details-marker { display: none; }
 details[open] .faq-icon { transform: rotate(45deg); }
 .faq-icon { transition: transform 0.3s var(--ease-out-expo); }
+
+/* Hero photo: phone keeps the photo up top and fades it into the brand colour under the copy;
+   desktop lays the brand colour over the left side, where the copy sits, and lets the photo breathe right */
+.hero-scrim {
+  background: linear-gradient(180deg,
+    color-mix(in oklab, var(--t-brand) 20%, transparent) 0%,
+    transparent 22%,
+    color-mix(in oklab, var(--t-brand) 70%, transparent) 72%,
+    var(--t-brand) 100%);
+}
+@media (min-width: 1024px) {
+  .hero-scrim {
+    background:
+      linear-gradient(90deg,
+        var(--t-brand) 0%,
+        color-mix(in oklab, var(--t-brand) 94%, transparent) 30%,
+        color-mix(in oklab, var(--t-brand) 55%, transparent) 52%,
+        color-mix(in oklab, var(--t-brand) 8%, transparent) 74%,
+        transparent 100%),
+      linear-gradient(0deg, color-mix(in oklab, var(--t-brand) 45%, transparent), transparent 35%);
+  }
+}
+@keyframes hero-in { from { transform: scale(1.08); } to { transform: scale(1); } }
+.hero-photo { animation: hero-in 2.4s var(--ease-out-expo) both; }
+
+/* Service cards: copy sits bottom-left on a dark fade, so white text keeps its contrast on any photo */
+.stack-scrim {
+  background:
+    linear-gradient(0deg, rgba(8, 10, 14, 0.9) 0%, rgba(8, 10, 14, 0.62) 38%, rgba(8, 10, 14, 0.08) 68%, transparent 100%);
+}
+@media (min-width: 1024px) {
+  .stack-scrim {
+    background:
+      linear-gradient(90deg, rgba(8, 10, 14, 0.78) 0%, rgba(8, 10, 14, 0.35) 45%, transparent 70%),
+      linear-gradient(0deg, rgba(8, 10, 14, 0.7) 0%, transparent 55%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo { animation: none; }
+}

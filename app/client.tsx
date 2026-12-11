@@ -2,10 +2,9 @@
 
 import { useId, useState } from "react";
 import { ArrowRight, Menu, Phone, X } from "lucide-react";
-import type { Service, Tenant } from "@/tenants/types";
+import type { Tenant } from "@/tenants/types";
 import { Icon } from "./icons";
 
-const A = (p: string) => `${process.env.NEXT_PUBLIC_BASE || ""}${p}`;
 
 export function MobileMenu({ t }: { t: Tenant }) {
   const [open, setOpen] = useState(false);
@@ -95,71 +94,6 @@ export function AreaFinder({ t }: { t: Tenant }) {
               <Phone aria-hidden className="size-4" /> <span className="tabular">{t.contact.phone}</span>
             </a>
           )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function ServiceTabs({ items }: { items: Service[] }) {
-  const [active, setActive] = useState(items[0].id);
-  const s = items.find((x) => x.id === active)!;
-  const move = (d: number) => {
-    const i = items.findIndex((y) => y.id === active);
-    const n = items[(i + d + items.length) % items.length].id;
-    setActive(n);
-    document.getElementById(`tab-${n}`)?.focus();
-  };
-  return (
-    <div data-reveal className="grid gap-8 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-14">
-      <div role="tablist" aria-label="Our services" aria-orientation="vertical" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0 lg:flex-col lg:overflow-visible lg:pb-0">
-        {items.map((x) => {
-          const on = x.id === active;
-          return (
-            <button
-              key={x.id}
-              type="button"
-              role="tab"
-              id={`tab-${x.id}`}
-              aria-selected={on}
-              aria-controls={`panel-${x.id}`}
-              tabIndex={on ? 0 : -1}
-              onClick={() => setActive(x.id)}
-              onKeyDown={(e) => {
-                if (["ArrowDown", "ArrowRight"].includes(e.key)) { e.preventDefault(); move(1); }
-                if (["ArrowUp", "ArrowLeft"].includes(e.key)) { e.preventDefault(); move(-1); }
-              }}
-              className={`group flex min-h-12 shrink-0 cursor-pointer items-center justify-between gap-4 rounded-full px-5 text-left font-display text-[1.02rem] font-semibold tracking-tight transition-[background-color,color] duration-200 lg:rounded-2xl lg:py-3.5 lg:text-[1.2rem] ${
-                on ? "bg-ink text-white" : "text-ink hover:bg-white"
-              }`}
-            >
-              {x.short}
-              <ArrowRight
-                aria-hidden
-                className={`hidden size-5 transition-[transform,opacity] duration-300 lg:block ${on ? "translate-x-0 text-accent opacity-100" : "-translate-x-2 opacity-0 group-hover:opacity-40"}`}
-              />
-            </button>
-          );
-        })}
-      </div>
-      <div
-        key={s.id}
-        role="tabpanel"
-        id={`panel-${s.id}`}
-        aria-labelledby={`tab-${s.id}`}
-        className="panel-in grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:gap-10"
-      >
-        <div>
-          <h3 className="text-[clamp(1.7rem,2.5vw,2.3rem)] font-semibold">{s.title}</h3>
-          <p className="mt-4 max-w-[60ch] text-lg text-ink-2">{s.body}</p>
-          <a href="#start" className="mt-6 inline-flex items-center gap-2 font-semibold text-brand-deep underline decoration-brand-deep/30 hover:decoration-brand-deep">
-            Ask about {s.short.replace(/^([A-Z])(?![A-Z])/, (c) => c.toLowerCase())}
-            <ArrowRight aria-hidden className="size-4" />
-          </a>
-        </div>
-        <div className="relative order-first aspect-[5/4] overflow-hidden rounded-[var(--radius-card)] md:order-none md:aspect-[4/5]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={A(s.photo)} alt={s.alt} className="absolute inset-0 size-full object-cover" />
         </div>
       </div>
     </div>

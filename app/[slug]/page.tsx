@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Mail, MapPin, Phone, Printer, Quote } from "lucide-react";
 import { asset, getTenant, tenants } from "@/tenants";
 import type { Tenant, Theme } from "@/tenants/types";
-import { AreaFinder, CallbackForm, MobileMenu, ServiceTabs } from "../client";
+import { AreaFinder, CallbackForm, MobileMenu } from "../client";
+import { ServiceStack } from "../stack";
 import { body, display } from "../fonts";
 import { Icon } from "../icons";
 import { ChalkDefs, ChalkPlanet, ChalkStar, ChalkUnderline, STEP_COLORS, StepsBars, StepsUnderline } from "../motifs";
@@ -109,26 +110,44 @@ function Header({ t }: { t: Tenant }) {
 }
 
 function Hero({ t }: { t: Tenant }) {
-  const [a, b, c] = t.hero.photos;
   const chalk = t.motif === "chalk";
-  const shadow = "shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)]";
+  const bg = t.hero.background;
   return (
-    <section id="top" className="on-dark relative overflow-hidden bg-brand text-on-brand">
-      {chalk ? (
+    <section id="top" className="on-dark relative isolate overflow-hidden bg-brand text-on-brand">
+      {/* Phone: the photo fills the top of the screen. Desktop: it fills the whole hero behind the copy. */}
+      <div className="absolute inset-x-0 top-0 -z-10 h-[50svh] lg:inset-0 lg:h-auto">
+        <img
+          src={asset(bg.src)}
+          alt={bg.alt}
+          className="hero-photo absolute inset-0 size-full object-cover object-[var(--pos-m)] lg:object-[var(--pos)]"
+          style={{ ["--pos" as string]: bg.position ?? "center", ["--pos-m" as string]: bg.mobilePosition ?? bg.position ?? "center" }}
+          fetchPriority="high"
+        />
+        {t.hero.video && (
+          <video
+            className="absolute inset-0 size-full object-cover object-[var(--pos-m)] motion-reduce:hidden lg:object-[var(--pos)]"
+            style={{ ["--pos" as string]: bg.position ?? "center", ["--pos-m" as string]: bg.mobilePosition ?? bg.position ?? "center" }}
+            src={asset(t.hero.video)}
+            poster={asset(bg.src)}
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden
+          />
+        )}
+        <div aria-hidden className="hero-scrim absolute inset-0" />
+      </div>
+
+      {chalk && (
         <>
-          <ChalkStar className="absolute left-[46%] top-10 hidden size-10 text-white/70 lg:block" />
-          <ChalkStar className="absolute right-[6%] top-[38%] hidden size-7 text-accent lg:block" delay={0.4} />
-          <ChalkStar className="absolute bottom-14 left-[4%] hidden size-8 text-white/50 lg:block" delay={0.7} />
-          <ChalkPlanet className="absolute right-[3%] top-8 hidden w-36 text-white/60 xl:block" />
+          <ChalkStar className="absolute left-[40%] top-10 hidden size-10 text-white/70 lg:block" />
+          <ChalkStar className="absolute bottom-16 left-[3%] hidden size-8 text-white/50 lg:block" delay={0.7} />
         </>
-      ) : (
-        <div aria-hidden className="pointer-events-none absolute -right-24 bottom-[-3rem] hidden w-[34rem] opacity-[0.16] lg:block">
-          <StepsBars animate={false} />
-        </div>
       )}
 
-      <div className={`relative pb-16 pt-12 lg:pb-24 lg:pt-16 ${wrap}`}>
-        <h1 className={`font-bold ${chalk ? "max-w-[30ch] text-[clamp(2.4rem,4.3vw,4.1rem)]" : "max-w-[24ch] text-[clamp(2.6rem,5vw,4.7rem)]"}`}>
+      <div className={`relative flex min-h-[min(56rem,calc(100svh-5rem))] flex-col justify-center pb-14 pt-[38svh] lg:pb-20 lg:pt-16 ${wrap}`}>
+        <h1 className={`font-bold ${chalk ? "max-w-[20ch] text-[clamp(2.4rem,4.3vw,4.1rem)]" : "max-w-[15ch] text-[clamp(2.6rem,5vw,4.7rem)]"}`}>
           {t.hero.lead}{" "}
           <span className="relative inline-block whitespace-nowrap">
             {t.hero.highlight}
@@ -136,35 +155,17 @@ function Hero({ t }: { t: Tenant }) {
           </span>
           {t.hero.tail ? ` ${t.hero.tail}` : ""}
         </h1>
-
-        <div className="mt-8 grid items-start gap-12 lg:mt-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
-          <div>
-            <p className="max-w-[46ch] text-[1.2rem] leading-relaxed text-on-brand-muted">{t.hero.sub}</p>
-            <div className="mt-8 max-w-[40rem]">
-              <AreaFinder t={t} />
-            </div>
-          </div>
-
-          <div className="relative order-first mx-auto w-full max-w-[34rem] lg:order-none lg:mr-0">
-            <div className="grid grid-cols-[1.15fr_1fr] gap-4">
-              <figure className={`settle row-span-2 overflow-hidden rounded-[1.75rem] ${shadow}`}>
-                <img src={asset(a.src)} alt={a.alt} className="aspect-[3/4.4] size-full object-cover" />
-              </figure>
-              <figure className={`settle settle-2 mt-10 overflow-hidden rounded-[1.75rem] ${shadow}`}>
-                <img src={asset(b.src)} alt={b.alt} className="aspect-square size-full object-cover" />
-              </figure>
-              <figure className={`settle settle-3 overflow-hidden rounded-[1.75rem] ${shadow}`}>
-                <img src={asset(c.src)} alt={c.alt} className="aspect-[4/3.4] size-full object-cover" />
-              </figure>
-            </div>
-            <div className="rise absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-ink shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)] sm:left-[-1.5rem]">
-              <span className="grid size-9 place-items-center rounded-full bg-accent-soft">
-                <Icon name={t.proofs[0].icon} className="size-[1.1rem] text-brand-deep" />
-              </span>
-              <p className="max-w-[16rem] text-[0.95rem] font-semibold leading-tight">{t.proofs[0].label}</p>
-            </div>
-          </div>
+        <p className="mt-6 max-w-[44ch] text-[1.2rem] leading-relaxed text-on-brand-muted">{t.hero.sub}</p>
+        <div className="mt-8 max-w-[38rem]">
+          <AreaFinder t={t} />
         </div>
+      </div>
+
+      <div className="rise absolute bottom-8 right-8 hidden items-center gap-3 rounded-2xl bg-white px-4 py-3 text-ink shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)] lg:flex">
+        <span className="grid size-9 place-items-center rounded-full bg-accent-soft">
+          <Icon name={t.proofs[0].icon} className="size-[1.1rem] text-brand-deep" />
+        </span>
+        <p className="max-w-[16rem] text-[0.95rem] font-semibold leading-tight">{t.proofs[0].label}</p>
       </div>
     </section>
   );
@@ -173,10 +174,10 @@ function Hero({ t }: { t: Tenant }) {
 function Proofs({ t }: { t: Tenant }) {
   return (
     <section aria-label={`Why families choose ${t.name}`} className="border-b border-line bg-white">
-      <ul className={`grid grid-cols-1 gap-x-10 gap-y-5 py-9 sm:grid-cols-3 ${wrap}`}>
-        {/* the first proof already rides on the hero photo chip */}
-        {t.proofs.slice(1).map((p) => (
-          <li key={p.label} className="flex items-center gap-3.5">
+      <ul className={`grid grid-cols-1 gap-x-10 gap-y-5 py-9 sm:grid-cols-2 lg:grid-cols-3 ${wrap}`}>
+        {/* on desktop the first proof rides on the hero photo chip, so the strip skips it there */}
+        {t.proofs.map((p, i) => (
+          <li key={p.label} className={`flex items-center gap-3.5 ${i === 0 ? "lg:hidden" : ""}`}>
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-soft">
               <Icon name={p.icon} className="size-5 text-brand-deep" />
             </span>
@@ -221,7 +222,7 @@ function Services({ t }: { t: Tenant }) {
           <h2 className={`max-w-[18ch] ${h2}`}>{t.services.title}</h2>
           <p className="max-w-[44ch] text-lg text-ink-2">{t.services.intro}</p>
         </div>
-        <ServiceTabs items={t.services.items} />
+        <ServiceStack items={t.services.items} />
       </div>
     </section>
   );
@@ -244,10 +245,10 @@ function How({ t }: { t: Tenant }) {
             {t.steps.items.map((s, i) => (
               <li
                 key={s.title}
-                className="relative rounded-[var(--radius-card)] bg-white/[0.06] p-6 lg:min-h-[var(--stair)] lg:pb-8"
+                className="relative overflow-hidden rounded-[var(--radius-card)] bg-white/[0.06] p-6 pt-8 lg:min-h-[var(--stair)] lg:pb-8"
                 style={{ ["--stair" as string]: `${14 + i * 3.25}rem` }}
               >
-                <span aria-hidden className="absolute inset-x-0 top-0 h-2 rounded-t-[var(--radius-card)]" style={{ background: STEP_COLORS[(i * 2 + 1) % STEP_COLORS.length] }} />
+                <span aria-hidden className="absolute inset-x-0 top-0 h-2" style={{ background: STEP_COLORS[(i * 2 + 1) % STEP_COLORS.length] }} />
                 <span className="tabular font-display text-[2.4rem] font-bold leading-none text-white/90">{i + 1}</span>
                 <h3 className="mt-5 text-[1.45rem] font-semibold">{s.title}</h3>
                 <p className="mt-2.5 text-on-deep-muted">{s.body}</p>
@@ -354,6 +355,11 @@ function Where({ t }: { t: Tenant }) {
             ))}
           </ul>
           {w.extra && <p className="mt-8 max-w-[44ch] text-ink-2">{w.extra}</p>}
+          {w.photo && (
+            <figure className="mt-10 overflow-hidden rounded-[1.75rem]">
+              <img src={asset(w.photo.src)} alt={w.photo.alt} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+            </figure>
+          )}
         </div>
         <div className="grid content-start gap-6">
           <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-3">
@@ -456,7 +462,7 @@ function Start({ t }: { t: Tenant }) {
   return (
     <section id="start" className="on-dark relative overflow-hidden bg-brand text-on-brand">
       {chalk ? (
-        <ChalkStar className="absolute left-[42%] top-12 hidden size-9 text-white/60 lg:block" />
+        <ChalkPlanet className="absolute left-[38%] top-12 hidden w-32 text-white/55 lg:block" />
       ) : (
         <div aria-hidden className="pointer-events-none absolute -left-28 -top-8 hidden w-[26rem] -scale-x-100 opacity-[0.14] lg:block">
           <StepsBars animate={false} />
