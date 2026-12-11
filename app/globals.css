@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* Every colour is a tenant token: the [slug] page writes --t-* onto :root from the tenant file. */
+@theme static {
+  --color-brand: var(--t-brand);
+  --color-on-brand: var(--t-on-brand);
+  --color-on-brand-muted: var(--t-on-brand-muted);
+  --color-brand-deep: var(--t-brand-deep);
+  --color-soft: var(--t-soft);
+  --color-accent: var(--t-accent);
+  --color-accent-hover: var(--t-accent-hover);
+  --color-on-accent: var(--t-on-accent);
+  --color-accent-soft: var(--t-accent-soft);
+  --color-ink: var(--t-ink);
+  --color-ink-2: var(--t-ink-2);
+  --color-line: var(--t-line);
+  --color-deep: var(--t-deep);
+  --color-on-deep-muted: var(--t-on-deep-muted);
+
+  --font-display: var(--ff-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--ff-body), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  color-scheme: light;
+  scrollbar-color: var(--t-brand-deep) var(--t-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  background: #fff;
+  color: var(--t-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--t-brand-deep);
+}
+
+::selection { background: var(--t-accent); color: var(--t-on-accent); }
+
+:focus-visible {
+  outline: 3px solid var(--t-ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.on-dark :focus-visible,
+.on-dark:focus-visible { outline-color: var(--t-accent); }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  letter-spacing: -0.028em;
+  line-height: 1.06;
+}
+p { text-wrap: pretty; }
+a { text-underline-offset: 0.22em; text-decoration-thickness: 1.5px; }
+
+/* Numerals (phone numbers, step counts) in the display face: Atkinson's slashed zero reads as Ø */
+.tabular { font-family: var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+
+/* Hero entrance: the photo collage settles into focus once, on load */
+@keyframes settle {
+  from { opacity: 0.35; filter: blur(14px) saturate(0.6); transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; filter: blur(0) saturate(1); transform: none; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.settle { animation: settle 1.1s var(--ease-out-expo) both; }
+.settle-2 { animation-delay: 0.14s; }
+.settle-3 { animation-delay: 0.28s; }
+.rise { animation: rise 0.7s var(--ease-out-expo) 0.55s both; }
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(6px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.panel-in { animation: panel-in 0.42s var(--ease-out-expo) both; }
+
+/* Steps motif: the logo's stacked bars build up one by one */
+@keyframes bar-in {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.bar-in { transform-origin: left center; animation: bar-in 0.9s var(--ease-out-expo) both; }
+
+/* Chalk motif: doodles draw themselves on */
+@keyframes chalk-draw { to { stroke-dashoffset: 0; } }
+.chalk-draw { stroke-dasharray: var(--len, 400); stroke-dashoffset: var(--len, 400); animation: chalk-draw 1.6s var(--ease-out-expo) 0.3s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .settle, .rise, .panel-in, .bar-in { animation: none; }
+  .chalk-draw { animation: none; stroke-dashoffset: 0; }
+}
+
+details summary::-webkit-details-marker { display: none; }
+details[open] .faq-icon { transform: rotate(45deg); }
+.faq-icon { transition: transform 0.3s var(--ease-out-expo); }
