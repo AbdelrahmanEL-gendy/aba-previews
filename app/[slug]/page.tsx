@@ -340,48 +340,72 @@ function Values({ t }: { t: Tenant }) {
 
 function Where({ t }: { t: Tenant }) {
   const w = t.where;
+  const towns = (
+    <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-3">
+      {t.areas.map((a, i) => (
+        <li key={a.name} className={`flex min-h-[4.25rem] items-center gap-2.5 bg-white px-5 py-4 font-display text-[1.05rem] font-semibold tracking-tight ${i === t.areas.length - 1 ? lastSpan(t.areas.length) : ""}`}>
+          <MapPin aria-hidden className="size-4 shrink-0 text-brand-deep" />
+          {a.name}
+        </li>
+      ))}
+    </ul>
+  );
+  const office = w.office && (
+    <article className="flex flex-col justify-between gap-4 rounded-[var(--radius-card)] bg-soft p-7 sm:flex-row sm:items-center">
+      <div>
+        <h3 className="text-[1.4rem] font-semibold">{w.office.label}</h3>
+        <address className="mt-2 not-italic text-ink-2">{w.office.lines.join(", ")}</address>
+      </div>
+      {t.contact.phone && (
+        <a href={t.contact.phoneHref} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white px-5 font-semibold transition-colors hover:bg-ink hover:text-white">
+          <Phone aria-hidden className="size-4" /> <span className="tabular">{t.contact.phone}</span>
+        </a>
+      )}
+    </article>
+  );
+  const intro = (
+    <>
+      <h2 className={`max-w-[15ch] ${h2}`}>{w.title}</h2>
+      <p className="mt-6 max-w-[46ch] text-lg text-ink-2">{w.body}</p>
+      <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2.5">
+        {t.settings.map((s) => (
+          <li key={s.label} className="flex items-center gap-2 font-semibold">
+            <Icon name={s.icon} className="size-[1.15rem] text-brand-deep" /> {s.label}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+
+  /* With a photo: copy and towns on the left, the photo fills the full height on the right. */
+  if (w.photo) {
+    return (
+      <section id="where" className="bg-white">
+        <div className={`grid gap-12 py-20 lg:grid-cols-2 lg:gap-16 lg:py-28 ${wrap}`}>
+          <div className="flex flex-col">
+            {intro}
+            <div className="mt-10">{towns}</div>
+            {office && <div className="mt-6">{office}</div>}
+            {w.extra && <p className="mt-6 max-w-[44ch] text-ink-2">{w.extra}</p>}
+          </div>
+          <figure className="relative min-h-[22rem] overflow-hidden rounded-[1.75rem] lg:min-h-0">
+            <img src={asset(w.photo.src)} alt={w.photo.alt} className="absolute inset-0 size-full object-cover" loading="lazy" />
+          </figure>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section id="where" className="bg-white">
       <div className={`grid gap-12 py-20 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:py-28 ${wrap}`}>
         <div>
-          <h2 className={`max-w-[15ch] ${h2}`}>{w.title}</h2>
-          <p className="mt-6 max-w-[46ch] text-lg text-ink-2">{w.body}</p>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2.5">
-            {t.settings.map((s) => (
-              <li key={s.label} className="flex items-center gap-2 font-semibold">
-                <Icon name={s.icon} className="size-[1.15rem] text-brand-deep" /> {s.label}
-              </li>
-            ))}
-          </ul>
+          {intro}
           {w.extra && <p className="mt-8 max-w-[44ch] text-ink-2">{w.extra}</p>}
-          {w.photo && (
-            <figure className="mt-10 overflow-hidden rounded-[1.75rem]">
-              <img src={asset(w.photo.src)} alt={w.photo.alt} className="aspect-[4/3] w-full object-cover" loading="lazy" />
-            </figure>
-          )}
         </div>
         <div className="grid content-start gap-6">
-          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-3">
-            {t.areas.map((a, i) => (
-              <li key={a.name} className={`flex min-h-[4.5rem] items-center gap-2.5 bg-white px-5 py-4 font-display text-[1.08rem] font-semibold tracking-tight ${i === t.areas.length - 1 ? lastSpan(t.areas.length) : ""}`}>
-                <MapPin aria-hidden className="size-4 shrink-0 text-brand-deep" />
-                {a.name}
-              </li>
-            ))}
-          </ul>
-          {w.office && (
-            <article className="flex flex-col justify-between gap-4 rounded-[var(--radius-card)] bg-soft p-7 sm:flex-row sm:items-center">
-              <div>
-                <h3 className="text-[1.4rem] font-semibold">{w.office.label}</h3>
-                <address className="mt-2 not-italic text-ink-2">{w.office.lines.join(", ")}</address>
-              </div>
-              {t.contact.phone && (
-                <a href={t.contact.phoneHref} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white px-5 font-semibold transition-colors hover:bg-ink hover:text-white">
-                  <Phone aria-hidden className="size-4" /> <span className="tabular">{t.contact.phone}</span>
-                </a>
-              )}
-            </article>
-          )}
+          {towns}
+          {office}
         </div>
       </div>
     </section>
