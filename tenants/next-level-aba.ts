@@ -153,12 +153,7 @@ export const nextLevelAba: Tenant = {
     extra: "Not sure if we cover your town? Schedule a consultation and we'll let you know.",
   },
 
-  voice: {
-    quote:
-      "This work is about giving of yourself for the benefit of others, the true essence of a service profession.",
-    name: "Bill Koffler",
-    role: "CEO, Next Level ABA",
-  },
+  // No `voice`: their CEO letter speaks to staff, and this page speaks to parents.
 
   faqs: [
     {

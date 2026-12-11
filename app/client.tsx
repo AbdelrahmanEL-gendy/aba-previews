@@ -23,7 +23,7 @@ export function MobileMenu({ t }: { t: Tenant }) {
         <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
       </button>
       {open && (
-        <nav id="mobile-nav" className="panel-in absolute inset-x-0 top-full border-b border-line bg-white px-5 pb-6 pt-2 shadow-[0_18px_30px_-18px_rgba(10,20,40,0.35)]">
+        <nav id="mobile-nav" className="on-light panel-in absolute inset-x-0 top-full border-b border-line bg-white text-ink px-5 pb-6 pt-2 shadow-[0_18px_30px_-18px_rgba(10,20,40,0.35)]">
           <ul className="divide-y divide-line">
             {links.map((l) => (
               <li key={l.href}>
@@ -49,7 +49,7 @@ export function AreaFinder({ t }: { t: Tenant }) {
   const [area, setArea] = useState(t.areas[0].name);
   const groupId = useId();
   return (
-    <div className="rounded-[var(--radius-card)] bg-white p-5 text-ink shadow-[0_28px_60px_-30px_rgba(0,0,0,0.55)] sm:p-6">
+    <div className="on-light rounded-[var(--radius-card)] bg-white p-5 text-ink shadow-[0_28px_60px_-30px_rgba(0,0,0,0.55)] sm:p-6">
       <p id={groupId} className="font-display text-xl font-semibold tracking-tight">
         {t.hero.finderTitle}
       </p>
@@ -172,7 +172,7 @@ export function CallbackForm({ t }: { t: Tenant }) {
     "mt-1.5 block w-full min-h-12 rounded-xl border border-line bg-white px-4 text-ink placeholder:text-ink-2/70 transition-[border-color,box-shadow] duration-200 hover:border-ink-2/50 focus:border-brand-deep focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--t-brand-deep)_18%,transparent)] focus:outline-none";
   if (sent) {
     return (
-      <div className="panel-in rounded-[var(--radius-card)] bg-white p-8 text-ink" role="status">
+      <div className="on-light panel-in rounded-[var(--radius-card)] bg-white p-8 text-ink" role="status">
         <p className="font-display text-2xl font-semibold">This is a design preview</p>
         <p className="mt-2 text-ink-2">
           On the live site this form would send your details straight to the {t.name} team. Nothing was sent from this preview.
@@ -183,7 +183,7 @@ export function CallbackForm({ t }: { t: Tenant }) {
   return (
     <form
       onSubmit={(e) => { e.preventDefault(); setSent(true); }}
-      className="rounded-[var(--radius-card)] bg-white p-6 text-ink shadow-[0_28px_60px_-30px_rgba(0,0,0,0.5)] sm:p-8"
+      className="on-light rounded-[var(--radius-card)] bg-white p-6 text-ink shadow-[0_28px_60px_-30px_rgba(0,0,0,0.5)] sm:p-8"
     >
       <p className="font-display text-2xl font-semibold tracking-tight">{t.start.formTitle}</p>
       <p className="mt-1 text-ink-2">{t.start.formIntro}</p>

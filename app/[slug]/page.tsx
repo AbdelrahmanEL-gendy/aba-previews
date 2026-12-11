@@ -31,6 +31,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const kebab = (k: string) => k.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
 const themeCss = (th: Theme) => `:root{${Object.entries(th).map(([k, v]) => `--t-${kebab(k)}:${v}`).join(";")}}`;
 
+// Footer labels jump to the matching section on this page when there is one
+function anchorFor(t: Tenant, label: string) {
+  const l = label.toLowerCase();
+  if (t.areas.some((a) => a.name.toLowerCase() === l) || l.includes("area")) return "#where";
+  if (t.services.items.some((s) => s.short.toLowerCase() === l) || l.includes("service")) return "#services";
+  if (l.includes("faq")) return "#faq";
+  if (l.includes("contact")) return "#start";
+  if (l.includes("team") && t.team) return "#team";
+  if (l.includes("aba therapy") || l.includes("approach") || l.includes("support")) return "#how";
+  return "#top";
+}
+
 // The last place in the grid stretches over the empty columns, so the grid never shows a hole
 const lastSpan = (n: number) =>
   [n % 2 === 1 ? "col-span-2" : "", ["sm:col-span-1", "sm:col-span-3", "sm:col-span-2"][n % 3]].join(" ");
@@ -106,11 +118,11 @@ function Hero({ t }: { t: Tenant }) {
         <>
           <ChalkStar className="absolute left-[46%] top-10 hidden size-10 text-white/70 lg:block" />
           <ChalkStar className="absolute right-[6%] top-[38%] hidden size-7 text-accent lg:block" delay={0.4} />
-          <ChalkStar className="absolute bottom-14 left-[4%] size-8 text-white/50" delay={0.7} />
+          <ChalkStar className="absolute bottom-14 left-[4%] hidden size-8 text-white/50 lg:block" delay={0.7} />
           <ChalkPlanet className="absolute right-[3%] top-8 hidden w-36 text-white/60 xl:block" />
         </>
       ) : (
-        <div aria-hidden className="pointer-events-none absolute -right-24 bottom-[-3rem] w-[34rem] opacity-[0.16]">
+        <div aria-hidden className="pointer-events-none absolute -right-24 bottom-[-3rem] hidden w-[34rem] opacity-[0.16] lg:block">
           <StepsBars animate={false} />
         </div>
       )}
@@ -133,7 +145,7 @@ function Hero({ t }: { t: Tenant }) {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[34rem] lg:mr-0">
+          <div className="relative order-first mx-auto w-full max-w-[34rem] lg:order-none lg:mr-0">
             <div className="grid grid-cols-[1.15fr_1fr] gap-4">
               <figure className={`settle row-span-2 overflow-hidden rounded-[1.75rem] ${shadow}`}>
                 <img src={asset(a.src)} alt={a.alt} className="aspect-[3/4.4] size-full object-cover" />
@@ -161,8 +173,9 @@ function Hero({ t }: { t: Tenant }) {
 function Proofs({ t }: { t: Tenant }) {
   return (
     <section aria-label={`Why families choose ${t.name}`} className="border-b border-line bg-white">
-      <ul className={`grid grid-cols-1 gap-x-10 gap-y-5 py-9 sm:grid-cols-2 lg:grid-cols-4 ${wrap}`}>
-        {t.proofs.map((p) => (
+      <ul className={`grid grid-cols-1 gap-x-10 gap-y-5 py-9 sm:grid-cols-3 ${wrap}`}>
+        {/* the first proof already rides on the hero photo chip */}
+        {t.proofs.slice(1).map((p) => (
           <li key={p.label} className="flex items-center gap-3.5">
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-soft">
               <Icon name={p.icon} className="size-5 text-brand-deep" />
@@ -308,14 +321,15 @@ function Values({ t }: { t: Tenant }) {
   if (!t.values) return null;
   return (
     <section className="on-dark relative overflow-hidden bg-brand text-on-brand">
-      <ChalkStar className="absolute right-[8%] top-12 size-9 text-accent" />
+      {t.motif === "chalk" && <ChalkStar className="absolute right-[8%] top-12 size-9 text-accent" />}
       <div className={`py-20 lg:py-28 ${wrap}`}>
         <h2 className={h2}>{t.values.title}</h2>
         <ul className="mt-10 flex flex-wrap gap-x-3 gap-y-4">
           {t.values.items.map((v, i) => (
             <li key={v} className="flex items-center gap-3 font-display text-[clamp(1.35rem,2.2vw,2rem)] font-semibold tracking-tight">
               {v}
-              {i < t.values!.items.length - 1 && <ChalkStar className="size-5 text-white/45" />}
+              {i < t.values!.items.length - 1 &&
+                (t.motif === "chalk" ? <ChalkStar className="size-5 text-white/45" /> : <span aria-hidden className="size-2 rounded-full bg-accent" />)}
             </li>
           ))}
         </ul>
@@ -444,7 +458,7 @@ function Start({ t }: { t: Tenant }) {
       {chalk ? (
         <ChalkStar className="absolute left-[42%] top-12 hidden size-9 text-white/60 lg:block" />
       ) : (
-        <div aria-hidden className="pointer-events-none absolute -left-28 -top-8 w-[26rem] -scale-x-100 opacity-[0.14]">
+        <div aria-hidden className="pointer-events-none absolute -left-28 -top-8 hidden w-[26rem] -scale-x-100 opacity-[0.14] lg:block">
           <StepsBars animate={false} />
         </div>
       )}
@@ -506,7 +520,7 @@ function Footer({ t }: { t: Tenant }) {
               <h2 className="font-display text-lg font-semibold">{h}</h2>
               <ul className="mt-4 grid gap-2 text-on-deep-muted">
                 {items.map((x) => (
-                  <li key={x}><a href="#top" className="hover:text-white hover:underline">{x}</a></li>
+                  <li key={x}><a href={anchorFor(t, x)} className="hover:text-white hover:underline">{x}</a></li>
                 ))}
               </ul>
             </div>

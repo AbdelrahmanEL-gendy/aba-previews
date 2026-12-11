@@ -24,7 +24,7 @@ export const abaTherapyPartners: Tenant = {
     brandDeep: "#b0182f",
     soft: "#f1f3f2",
     accent: "#d22a3f",
-    accentHover: "#e23a4f",
+    accentHover: "#b81f33",
     onAccent: "#ffffff",
     accentSoft: "#fbe9eb",
     ink: "#151716",

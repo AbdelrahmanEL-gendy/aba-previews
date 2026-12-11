@@ -54,6 +54,8 @@ body {
 }
 .on-dark :focus-visible,
 .on-dark:focus-visible { outline-color: var(--t-accent); }
+/* white cards floating on a dark band go back to the dark ring */
+.on-dark .on-light :focus-visible { outline-color: var(--t-ink); }
 
 h1, h2, h3 {
   font-family: var(--font-display);

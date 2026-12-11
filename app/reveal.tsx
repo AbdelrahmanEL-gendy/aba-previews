@@ -25,6 +25,7 @@ export function ScrollReveal() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let ctx: gsap.Context | undefined;
+    const cleanups: (() => void)[] = [];
 
     const start = () => {
       gsap.registerPlugin(ScrollTrigger);
@@ -36,14 +37,23 @@ export function ScrollReveal() {
         const below = els.filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.92);
         if (!below.length) return;
 
-        gsap.set(below, { autoAlpha: 0, y: 42, filter: "blur(6px)" });
+        // opacity, not autoAlpha: visibility:hidden would pull these blocks out of the Tab order
+        gsap.set(below, { opacity: 0, y: 42, filter: "blur(6px)" });
+
+        // a keyboard user tabbing ahead of the scroll sees the block they land in at once
+        const onFocus = (e: FocusEvent) => {
+          const host = below.find((el) => el.contains(e.target as Node));
+          if (host) gsap.to(host, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, overwrite: true, clearProps: "filter,transform" });
+        };
+        document.addEventListener("focusin", onFocus);
+        cleanups.push(() => document.removeEventListener("focusin", onFocus));
 
         ScrollTrigger.batch(below, {
           start: "top 90%",
           once: true,
           onEnter: (batch) =>
             gsap.to(batch, {
-              autoAlpha: 1,
+              opacity: 1,
               y: 0,
               filter: "blur(0px)",
               duration: 0.9,
@@ -74,10 +84,14 @@ export function ScrollReveal() {
       return () => {
         document.removeEventListener("visibilitychange", onVis);
         ctx?.revert();
+        cleanups.forEach((f) => f());
       };
     }
 
-    return () => ctx?.revert();
+    return () => {
+      ctx?.revert();
+      cleanups.forEach((f) => f());
+    };
   }, []);
 
   return null;
