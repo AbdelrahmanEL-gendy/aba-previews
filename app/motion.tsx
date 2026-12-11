@@ -18,7 +18,8 @@ export function Motion() {
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -88 } });
+      // The CSS scroll-padding-top already clears the fixed header, so anchors need no extra offset.
+      const lenis = new Lenis({ lerp: 0.1, anchors: true });
       const tick = (time: number) => lenis.raf(time * 1000);
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(tick);
@@ -46,12 +47,11 @@ export function Motion() {
         "main section:not(#top) h2, main section:not(#top) li, main section:not(#top) details, [data-reveal]",
       ).filter((el) => !el.closest("[data-stack-card]"));
       gsap.set(rise, { opacity: 0, y: 26 });
-      ScrollTrigger.batch(rise, {
-        start: "top 92%",
-        once: true,
-        onEnter: (batch) =>
-          gsap.to(batch, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.05, overwrite: true, clearProps: "transform" }),
-      });
+      const show = (batch: Element[]) =>
+        gsap.to(batch, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.05, overwrite: true, clearProps: "transform" });
+      // A fast jump (nav link, scrollbar drag) can skip straight past an element, so leaving or
+      // coming back into range reveals it too: nothing stays hidden once the page has moved past it.
+      ScrollTrigger.batch(rise, { start: "top 92%", onEnter: show, onLeave: show, onEnterBack: show });
 
       const onFocus = (e: FocusEvent) => {
         const hidden = rise.filter((el) => el.contains(e.target as Node));
