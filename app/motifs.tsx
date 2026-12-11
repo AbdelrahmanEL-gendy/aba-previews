@@ -38,6 +38,13 @@ export function StepsUnderline() {
   );
 }
 
+/** A single rounded bar in the practice's accent colour, for the neutral "plain" motif. */
+export function PlainUnderline({ color = "currentColor" }: { color?: string }) {
+  return (
+    <span aria-hidden className="bar-in absolute -bottom-[0.12em] left-0 block h-[0.12em] w-full rounded-full" style={{ background: color, animationDelay: "0.4s" }} />
+  );
+}
+
 /** Rough chalk texture shared by all chalk drawings on the page. */
 export function ChalkDefs() {
   return (

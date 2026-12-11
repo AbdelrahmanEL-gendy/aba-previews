@@ -10,7 +10,7 @@ import { Motion } from "../motion";
 import { Track } from "../track";
 import { body, display } from "../fonts";
 import { Icon } from "../icons";
-import { ChalkDefs, ChalkPlanet, ChalkStar, ChalkUnderline, STEP_COLORS, StepsBars, StepsUnderline } from "../motifs";
+import { ChalkDefs, ChalkPlanet, ChalkStar, ChalkUnderline, PlainUnderline, STEP_COLORS, StepsBars, StepsUnderline } from "../motifs";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -152,7 +152,7 @@ function Hero({ t }: { t: Tenant }) {
           {t.hero.lead}{" "}
           <span className="relative inline-block whitespace-nowrap">
             {t.hero.highlight}
-            {chalk ? <ChalkUnderline color={t.theme.accent} /> : <StepsUnderline />}
+            {chalk ? <ChalkUnderline color={t.theme.accent} /> : t.motif === "plain" ? <PlainUnderline color={t.theme.accent} /> : <StepsUnderline />}
           </span>
           {t.hero.tail ? ` ${t.hero.tail}` : ""}
         </h1>
@@ -230,7 +230,8 @@ function Services({ t }: { t: Tenant }) {
 }
 
 function How({ t }: { t: Tenant }) {
-  const steps = t.motif === "steps";
+  // "plain" practices get the same staircase, capped in their own accent colour
+  const steps = t.motif !== "chalk";
   const n = t.steps.items.length;
   return (
     <section id="how" className="on-dark bg-deep text-white">
@@ -249,7 +250,7 @@ function How({ t }: { t: Tenant }) {
                 className="relative overflow-hidden rounded-[var(--radius-card)] bg-white/[0.06] p-6 pt-8 lg:min-h-[var(--stair)] lg:pb-8"
                 style={{ ["--stair" as string]: `${14 + i * 3.25}rem` }}
               >
-                <span aria-hidden className="absolute inset-x-0 top-0 h-2" style={{ background: STEP_COLORS[(i * 2 + 1) % STEP_COLORS.length] }} />
+                <span aria-hidden className="absolute inset-x-0 top-0 h-2" style={{ background: t.motif === "plain" ? t.theme.accent : STEP_COLORS[(i * 2 + 1) % STEP_COLORS.length] }} />
                 <span className="tabular font-display text-[2.4rem] font-bold leading-none text-white/90">{i + 1}</span>
                 <h3 className="mt-5 text-[1.45rem] font-semibold">{s.title}</h3>
                 <p className="mt-2.5 text-on-deep-muted">{s.body}</p>

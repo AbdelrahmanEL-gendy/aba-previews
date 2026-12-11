@@ -64,7 +64,8 @@ export type Tenant = {
 
   logo: { src: string; width: number; height: number; alt: string; wordmark?: string };
   /** Visual signature drawn from the practice's own identity */
-  motif: "steps" | "chalk";
+  /** steps = Next Level's rainbow bars, chalk = ATP's chalkboard, plain = neutral, uses the accent colour */
+  motif: "steps" | "chalk" | "plain";
   font: "lexend" | "poppins";
   theme: Theme;
 
