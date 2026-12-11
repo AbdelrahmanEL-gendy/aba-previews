@@ -56,11 +56,12 @@ export function ServiceStack({ items }: { items: Service[] }) {
             <div aria-hidden className="stack-scrim absolute inset-0" />
             <div aria-hidden data-stack-dim className="absolute inset-0 bg-black opacity-0" />
 
-            <span className="tabular absolute right-5 top-5 rounded-full bg-black/45 px-3.5 py-1.5 text-[0.95rem] font-semibold backdrop-blur-sm sm:right-7 sm:top-7">
+            <span className="tabular absolute bottom-5 right-5 rounded-full bg-black/45 px-3.5 py-1.5 text-[0.95rem] font-semibold backdrop-blur-sm sm:bottom-7 sm:right-7">
               {i + 1} / {items.length}
             </span>
 
-            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10 lg:p-12">
+            {/* copy sits at the top: the next card slides up from below, so it covers the photo before the words */}
+            <div className="absolute inset-x-0 top-0 p-6 sm:p-10 lg:p-12">
               <h3 className="max-w-[20ch] text-[clamp(1.9rem,3.6vw,3.3rem)] font-bold">{s.title}</h3>
               <p className="mt-4 max-w-[54ch] text-[1.08rem] leading-relaxed text-white/90 sm:text-lg">{s.body}</p>
               <a

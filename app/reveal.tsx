@@ -38,29 +38,28 @@ export function ScrollReveal() {
         if (!below.length) return;
 
         // opacity, not autoAlpha: visibility:hidden would pull these blocks out of the Tab order
-        gsap.set(below, { opacity: 0, y: 42, filter: "blur(6px)" });
+        gsap.set(below, { opacity: 0, y: 18 });
 
         // a keyboard user tabbing ahead of the scroll sees the block they land in at once
         const onFocus = (e: FocusEvent) => {
           const host = below.find((el) => el.contains(e.target as Node));
-          if (host) gsap.to(host, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, overwrite: true, clearProps: "filter,transform" });
+          if (host) gsap.to(host, { opacity: 1, y: 0, duration: 0.2, overwrite: true, clearProps: "transform" });
         };
         document.addEventListener("focusin", onFocus);
         cleanups.push(() => document.removeEventListener("focusin", onFocus));
 
         ScrollTrigger.batch(below, {
-          start: "top 90%",
+          start: "top 97%",
           once: true,
           onEnter: (batch) =>
             gsap.to(batch, {
               opacity: 1,
               y: 0,
-              filter: "blur(0px)",
-              duration: 0.9,
-              ease: "power3.out",
-              stagger: 0.09,
+              duration: 0.5,
+              ease: "power2.out",
+              stagger: 0.05,
               overwrite: true,
-              clearProps: "filter,transform",
+              clearProps: "transform",
             }),
         });
       });
