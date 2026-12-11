@@ -7,6 +7,7 @@ import type { Tenant, Theme } from "@/tenants/types";
 import { AreaFinder, CallbackForm, MobileMenu } from "../client";
 import { ServiceStack } from "../stack";
 import { Motion } from "../motion";
+import { Track } from "../track";
 import { body, display } from "../fonts";
 import { Icon } from "../icons";
 import { ChalkDefs, ChalkPlanet, ChalkStar, ChalkUnderline, STEP_COLORS, StepsBars, StepsUnderline } from "../motifs";
@@ -594,6 +595,7 @@ export default async function TenantPage({ params }: Props) {
       </main>
       <Footer t={t} />
       <Motion />
+      <Track site={t.slug} />
     </div>
   );
 }

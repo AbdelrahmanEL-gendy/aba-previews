@@ -6,4 +6,4 @@ export const tenants: Tenant[] = [nextLevelAba, abaTherapyPartners];
 
 export const getTenant = (slug: string) => tenants.find((t) => t.slug === slug);
 
-export const asset = (p: string) => `${process.env.NEXT_PUBLIC_BASE || ""}${p}`;
+export const asset = (p: string) => `${process.env.NEXT_PUBLIC_ASSETS || ""}${p}`;

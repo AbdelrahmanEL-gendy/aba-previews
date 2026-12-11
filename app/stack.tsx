@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
 import type { Service } from "@/tenants/types";
 
-const A = (p: string) => `${process.env.NEXT_PUBLIC_BASE || ""}${p}`;
+const A = (p: string) => `${process.env.NEXT_PUBLIC_ASSETS || ""}${p}`;
 const lower = (s: string) => s.replace(/^([A-Z])(?![A-Z])/, (c) => c.toLowerCase());
 
 /**
