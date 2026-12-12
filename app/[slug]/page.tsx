@@ -5,6 +5,7 @@ import { ArrowRight, Mail, MapPin, Phone, Printer, Quote } from "lucide-react";
 import { asset, getTenant, tenants } from "@/tenants";
 import type { Photo, SectionKey, Tenant, Theme } from "@/tenants/types";
 import { FAQ_COPY, endingsFor } from "@/tenants/endings";
+import { styleFor } from "@/tenants/styles";
 import { AreaFinder, CallbackForm, MobileMenu } from "../client";
 import { ServiceStack } from "../stack";
 import { Motion } from "../motion";
@@ -51,7 +52,7 @@ const lastSpan = (n: number) =>
   [n % 2 === 1 ? "col-span-2" : "", ["sm:col-span-1", "sm:col-span-3", "sm:col-span-2"][n % 3]].join(" ");
 
 const wrap = "mx-auto max-w-[84rem] px-5 sm:px-8";
-const h2 = "text-[clamp(2.1rem,3.7vw,3.4rem)] font-bold";
+const h2 = "text-[length:var(--fs-h2,clamp(2.1rem,3.7vw,3.4rem))] font-bold";
 
 function Logo({ t, onDark = false }: { t: Tenant; onDark?: boolean }) {
   if (t.logo.wordmark) {
@@ -82,7 +83,7 @@ function Header({ t }: { t: Tenant }) {
           <ul className="flex items-center gap-1">
             {t.nav.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className={`rounded-full px-4 py-2.5 font-semibold transition-colors ${dark ? "hover:bg-white/10" : "hover:bg-soft hover:text-brand-deep"}`}>
+                <a href={l.href} className={`rounded-[var(--r-btn,9999px)] px-4 py-2.5 font-semibold transition-colors ${dark ? "hover:bg-white/10" : "hover:bg-soft hover:text-brand-deep"}`}>
                   {l.label}
                 </a>
               </li>
@@ -91,14 +92,14 @@ function Header({ t }: { t: Tenant }) {
         </nav>
         <div className="flex items-center gap-2.5">
           {t.contact.phone && (
-            <a href={t.contact.phoneHref} className="hidden items-center gap-2 whitespace-nowrap rounded-full px-3 py-2.5 font-semibold sm:flex">
+            <a href={t.contact.phoneHref} className="hidden items-center gap-2 whitespace-nowrap rounded-[var(--r-btn,9999px)] px-3 py-2.5 font-semibold sm:flex">
               <Phone aria-hidden className={`size-4 ${dark ? "text-accent" : "text-brand-deep"}`} />
               <span className="tabular">{t.contact.phone}</span>
             </a>
           )}
           <a
             href="#start"
-            className="hidden min-h-11 items-center whitespace-nowrap rounded-full bg-accent px-5 font-semibold text-on-accent transition-colors hover:bg-accent-hover sm:inline-flex"
+            className="hidden min-h-11 items-center whitespace-nowrap rounded-[var(--r-btn,9999px)] bg-accent px-5 font-semibold text-on-accent transition-colors hover:bg-accent-hover sm:inline-flex"
           >
             {t.primaryAction}
           </a>
@@ -143,7 +144,7 @@ function HeroSplit({ t }: { t: Tenant }) {
           <HeroCopy t={t} size="md" />
         </div>
         <div className="relative order-1 lg:order-2 lg:self-stretch">
-          <div className="relative h-[46svh] overflow-hidden rounded-[2rem] lg:h-full lg:min-h-[36rem]">
+          <div className="relative h-[46svh] overflow-hidden rounded-[var(--r-feature,2rem)] lg:h-full lg:min-h-[36rem]">
             <img src={asset(bg.src)} alt={bg.alt} className="hero-photo absolute inset-0 size-full object-cover" style={{ objectPosition: bg.position ?? "center" }} fetchPriority="high" />
           </div>
         </div>
@@ -156,7 +157,7 @@ function HeroSplit({ t }: { t: Tenant }) {
 function HeroMosaic({ t }: { t: Tenant }) {
   const ph = t.hero.photos ?? [];
   const [a, b, c] = [ph[0] ?? t.hero.background, ph[1], ph[2]];
-  const tile = "relative overflow-hidden rounded-[1.5rem]";
+  const tile = "relative overflow-hidden rounded-[var(--r-media,1.5rem)]";
   return (
     <section id="top" className="on-dark relative isolate overflow-hidden bg-brand text-on-brand">
       <div className={`grid items-center gap-10 pb-14 pt-6 lg:min-h-[min(54rem,calc(100svh-5rem))] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:py-14 ${wrap}`}>
@@ -164,15 +165,15 @@ function HeroMosaic({ t }: { t: Tenant }) {
           <HeroCopy t={t} size="md" />
         </div>
         <div className="order-1 grid h-[44svh] grid-cols-[1.15fr_1fr] grid-rows-2 gap-3 lg:order-2 lg:h-[min(44rem,78svh)] lg:gap-4">
-          <figure className={`${tile} row-span-2`}>
+          <figure className="relative row-span-2 overflow-hidden rounded-[var(--r-feature,1.5rem)]">
             <img src={asset(a.src)} alt={a.alt} className="hero-photo absolute inset-0 size-full object-cover" style={pos(a as Photo)} fetchPriority="high" />
-            {"caption" in a && a.caption && <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/92 px-3 py-1.5 text-[0.85rem] font-semibold text-ink">{a.caption}</figcaption>}
+            {"caption" in a && a.caption && <figcaption className="absolute bottom-3 left-3 rounded-[var(--r-chip,9999px)] bg-white/92 px-3 py-1.5 text-[0.85rem] font-semibold text-ink">{a.caption}</figcaption>}
           </figure>
           {[b, c].map((p, i) =>
             p ? (
               <figure key={p.src} className={tile}>
                 <img src={asset(p.src)} alt={p.alt} className="hero-photo absolute inset-0 size-full object-cover" style={{ ...pos(p), animationDelay: `${0.15 * (i + 1)}s` }} />
-                {p.caption && <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/92 px-3 py-1.5 text-[0.85rem] font-semibold text-ink">{p.caption}</figcaption>}
+                {p.caption && <figcaption className="absolute bottom-3 left-3 rounded-[var(--r-chip,9999px)] bg-white/92 px-3 py-1.5 text-[0.85rem] font-semibold text-ink">{p.caption}</figcaption>}
               </figure>
             ) : null,
           )}
@@ -206,13 +207,13 @@ function HeroStage({ t }: { t: Tenant }) {
           </div>
         </div>
         <div className="relative mt-10 lg:mt-14">
-          <div className="relative h-[38svh] overflow-hidden rounded-[2rem] lg:h-[min(30rem,52svh)]">
+          <div className="relative h-[38svh] overflow-hidden rounded-[var(--r-media,2rem)] lg:h-[min(30rem,52svh)]">
             <img src={asset(bg.src)} alt={bg.alt} className="hero-photo absolute inset-0 size-full object-cover" style={{ objectPosition: bg.position ?? "center" }} fetchPriority="high" />
           </div>
           {insets.length > 0 && (
             <div className="absolute -bottom-6 right-4 hidden gap-4 lg:right-8 lg:flex">
               {insets.map((p, i) => (
-                <figure key={p.src} className="relative h-44 w-40 overflow-hidden rounded-[1.25rem] border-4 border-brand shadow-xl xl:h-52 xl:w-48">
+                <figure key={p.src} className="relative h-44 w-40 overflow-hidden rounded-[var(--r-card,1.25rem)] border-4 border-brand shadow-xl xl:h-52 xl:w-48">
                   <img src={asset(p.src)} alt={p.alt} className="hero-photo absolute inset-0 size-full object-cover" style={{ ...pos(p), animationDelay: `${0.15 * (i + 1)}s` }} />
                 </figure>
               ))}
@@ -277,7 +278,7 @@ function Proofs({ t }: { t: Tenant }) {
       <ul className={`grid grid-cols-1 gap-x-10 gap-y-5 py-9 sm:grid-cols-2 ${t.proofs.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} ${wrap}`}>
                 {t.proofs.map((p) => (
           <li key={p.label} className="flex items-center gap-3.5">
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-soft">
+            <span className="grid size-11 shrink-0 place-items-center rounded-[var(--r-icon,9999px)] bg-soft">
               <Icon name={p.icon} className="size-5 text-brand-deep" />
             </span>
             <span className="font-semibold leading-snug">{p.label}</span>
@@ -296,14 +297,14 @@ function Approach({ t }: { t: Tenant }) {
         <div>
           <h2 className={`max-w-[17ch] ${h2}`}>{a.title}</h2>
           <p className="mt-6 max-w-[54ch] text-lg text-ink-2">{a.body}</p>
-          <figure className="mt-10 overflow-hidden rounded-[var(--radius-card)]">
+          <figure className="mt-10 overflow-hidden rounded-[var(--r-media,1.25rem)]">
             <img src={asset(a.photo.src)} alt={a.photo.alt} className="aspect-[16/8] w-full object-cover" loading="lazy" />
           </figure>
         </div>
         <ul className="divide-y divide-line self-center border-y border-line">
           {a.points.map(([title, d]) => (
             <li key={title} className="grid gap-2 py-7 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] sm:gap-8">
-              <h3 className="text-[1.3rem] font-semibold">{title}</h3>
+              <h3 className="text-[length:var(--fs-h3,1.3rem)] font-semibold">{title}</h3>
               <p className="text-ink-2">{d}</p>
             </li>
           ))}
@@ -317,7 +318,7 @@ function Services({ t }: { t: Tenant }) {
   return (
     <section id="services" className="bg-soft">
       <div className={`py-20 lg:py-28 ${wrap}`}>
-        <div className="mb-12 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div className="sec-head mb-12 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <h2 className={`max-w-[18ch] ${h2}`}>{t.services.title}</h2>
           <p className="max-w-[44ch] text-lg text-ink-2">{t.services.intro}</p>
         </div>
@@ -332,12 +333,12 @@ function ServiceGrid({ t }: { t: Tenant }) {
   return (
     <ul className={`grid gap-6 sm:grid-cols-2 ${n % 3 === 0 ? "lg:grid-cols-3" : n === 4 ? "lg:grid-cols-2" : "lg:grid-cols-3"}`}>
       {t.services.items.map((s) => (
-        <li key={s.id} className="flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-white shadow-[0_1px_0_var(--t-line)]">
+        <li key={s.id} className="flex flex-col overflow-hidden rounded-[var(--r-card,1.25rem)] bg-white shadow-[0_1px_0_var(--t-line)]">
           <figure className="relative overflow-hidden">
             <img src={asset(s.photo)} alt={s.alt} className="aspect-[4/3] w-full object-cover" loading="lazy" />
           </figure>
           <div className="flex flex-1 flex-col p-7">
-            <h3 className="text-[1.45rem] font-semibold leading-tight">{s.title}</h3>
+            <h3 className="text-[length:var(--fs-h3,1.45rem)] font-semibold leading-tight">{s.title}</h3>
             <p className="mt-3 flex-1 text-ink-2">{s.body}</p>
             <a href="#start" className="group mt-6 inline-flex items-center gap-2 font-semibold text-brand-deep">
               Ask about {s.short.replace(/^([A-Z])(?![A-Z])/, (c) => c.toLowerCase())}
@@ -359,9 +360,9 @@ function Gallery({ t }: { t: Tenant }) {
   return (
     <section id="gallery" className="bg-white">
       <div className={`py-20 lg:py-28 ${wrap}`}>
-        <div className="mb-12 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div className="sec-head mb-12 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div>
-            {g.eyebrow && <p className="mb-3 font-semibold uppercase tracking-[0.12em] text-brand-deep">{g.eyebrow}</p>}
+            {g.eyebrow && <p className="eyebrow mb-3 font-semibold uppercase tracking-[0.12em] text-brand-deep">{g.eyebrow}</p>}
             <h2 className={`max-w-[18ch] ${h2}`}>{g.title}</h2>
           </div>
           <p className="max-w-[44ch] text-lg text-ink-2">{g.intro}</p>
@@ -369,10 +370,10 @@ function Gallery({ t }: { t: Tenant }) {
         <ul className="grid auto-rows-[11rem] grid-cols-2 gap-3 [grid-auto-flow:dense] sm:auto-rows-[13rem] md:grid-cols-4 lg:auto-rows-[15rem] lg:gap-4">
           {g.items.map((p, i) => (
             <li key={p.src} className={GALLERY_SPANS[i % 8]}>
-              <figure className="relative size-full overflow-hidden rounded-[var(--radius-card)] bg-soft">
+              <figure className="relative size-full overflow-hidden rounded-[var(--r-media,1.25rem)] bg-soft">
                 <img src={asset(p.src)} alt={p.alt} className="absolute inset-0 size-full object-cover" style={pos(p)} loading="lazy" />
                 {p.caption && (
-                  <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/92 px-3 py-1.5 text-[0.85rem] font-semibold text-ink shadow-sm">{p.caption}</figcaption>
+                  <figcaption className="absolute bottom-3 left-3 rounded-[var(--r-chip,9999px)] bg-white/92 px-3 py-1.5 text-[0.85rem] font-semibold text-ink shadow-sm">{p.caption}</figcaption>
                 )}
               </figure>
             </li>
@@ -390,12 +391,12 @@ function Story({ t }: { t: Tenant }) {
   return (
     <section id="story" className="bg-accent-soft">
       <div className={`grid items-center gap-12 py-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20 lg:py-28 ${wrap}`}>
-        <figure className="relative overflow-hidden rounded-[2rem]">
+        <figure className="relative overflow-hidden rounded-[var(--r-feature,2rem)]">
           <img src={asset(st.photo.src)} alt={st.photo.alt} className="aspect-[4/5] w-full object-cover" style={pos(st.photo)} loading="lazy" />
-          {st.photo.caption && <figcaption className="absolute bottom-4 left-4 rounded-full bg-white/92 px-3.5 py-1.5 text-[0.9rem] font-semibold text-ink">{st.photo.caption}</figcaption>}
+          {st.photo.caption && <figcaption className="absolute bottom-4 left-4 rounded-[var(--r-chip,9999px)] bg-white/92 px-3.5 py-1.5 text-[0.9rem] font-semibold text-ink">{st.photo.caption}</figcaption>}
         </figure>
         <div>
-          {st.eyebrow && <p className="mb-3 font-semibold uppercase tracking-[0.12em] text-brand-deep">{st.eyebrow}</p>}
+          {st.eyebrow && <p className="eyebrow mb-3 font-semibold uppercase tracking-[0.12em] text-brand-deep">{st.eyebrow}</p>}
           <h2 className={`max-w-[17ch] ${h2}`}>{st.title}</h2>
           <div className="mt-7 grid max-w-[58ch] gap-5 text-lg text-ink-2">
             {st.paragraphs.map((x) => (
@@ -420,13 +421,13 @@ function Reviews({ t }: { t: Tenant }) {
   return (
     <section id="reviews" className="bg-soft">
       <div className={`py-20 lg:py-28 ${wrap}`}>
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div className="sec-head flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <h2 className={`max-w-[16ch] ${h2}`}>{r.title}</h2>
           {r.intro && <p className="max-w-[44ch] text-lg text-ink-2">{r.intro}</p>}
         </div>
         <ul className={`mt-12 grid gap-6 ${r.items.length >= 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
           {r.items.map((q) => (
-            <li key={q.name + q.quote.slice(0, 20)} className="flex flex-col rounded-[var(--radius-card)] bg-white p-8">
+            <li key={q.name + q.quote.slice(0, 20)} className="flex flex-col rounded-[var(--r-card,1.25rem)] bg-white p-8">
               <Quote aria-hidden className="size-8 text-brand-deep" />
               <blockquote className="mt-4 flex-1 text-[1.1rem] leading-relaxed">{q.quote}</blockquote>
               <p className="mt-6 font-semibold">
@@ -448,7 +449,7 @@ function HowStairs({ t }: { t: Tenant }) {
   return (
     <section id="how" className="on-dark bg-deep text-white">
       <div className={`py-20 lg:py-28 ${wrap}`}>
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="sec-head flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <h2 className={`max-w-[16ch] ${h2}`}>{t.steps.title}</h2>
           <p className="max-w-[46ch] text-lg text-on-deep-muted">{t.steps.intro}</p>
         </div>
@@ -459,12 +460,12 @@ function HowStairs({ t }: { t: Tenant }) {
             {t.steps.items.map((s, i) => (
               <li
                 key={s.title}
-                className="relative overflow-hidden rounded-[var(--radius-card)] bg-white/[0.06] p-6 pt-8 lg:min-h-[var(--stair)] lg:pb-8"
+                className="relative overflow-hidden rounded-[var(--r-card,1.25rem)] bg-white/[0.06] p-6 pt-8 lg:min-h-[var(--stair)] lg:pb-8"
                 style={{ ["--stair" as string]: `${14 + i * 3.25}rem` }}
               >
                 <span aria-hidden className="absolute inset-x-0 top-0 h-2" style={{ background: t.motif === "plain" ? t.theme.accent : STEP_COLORS[(i * 2 + 1) % STEP_COLORS.length] }} />
                 <span className="tabular font-display text-[2.4rem] font-bold leading-none text-white/90">{i + 1}</span>
-                <h3 className="mt-5 text-[1.45rem] font-semibold">{s.title}</h3>
+                <h3 className="mt-5 text-[length:var(--fs-h3,1.45rem)] font-semibold">{s.title}</h3>
                 <p className="mt-2.5 text-on-deep-muted">{s.body}</p>
               </li>
             ))}
@@ -494,12 +495,12 @@ function HowStairs({ t }: { t: Tenant }) {
         )}
 
         <div data-reveal className="mt-14 flex flex-col gap-3 sm:flex-row">
-          <a href="#start" className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 font-semibold text-on-accent transition-colors hover:bg-accent-hover">
+          <a href="#start" className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--r-btn,9999px)] bg-accent px-6 font-semibold text-on-accent transition-colors hover:bg-accent-hover">
             {t.primaryAction}
             <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </a>
           {t.contact.phone && (
-            <a href={t.contact.phoneHref} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 px-6 font-semibold transition-colors hover:border-white">
+            <a href={t.contact.phoneHref} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--r-btn,9999px)] border border-white/30 px-6 font-semibold transition-colors hover:border-white">
               <Phone aria-hidden className="size-4" /> Call <span className="tabular">{t.contact.phone}</span>
             </a>
           )}
@@ -556,7 +557,7 @@ function Values({ t }: { t: Tenant }) {
 function Where({ t }: { t: Tenant }) {
   const w = t.where;
   const towns = (
-    <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-3">
+    <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--r-card,1.25rem)] border border-line bg-line sm:grid-cols-3">
       {t.areas.map((a, i) => (
         <li key={a.name} className={`flex min-h-[4.25rem] items-center gap-2.5 bg-white px-5 py-4 font-display text-[1.05rem] font-semibold tracking-tight ${i === t.areas.length - 1 ? lastSpan(t.areas.length) : ""}`}>
           <MapPin aria-hidden className="size-4 shrink-0 text-brand-deep" />
@@ -566,13 +567,13 @@ function Where({ t }: { t: Tenant }) {
     </ul>
   );
   const office = w.office && (
-    <article className="flex flex-col justify-between gap-4 rounded-[var(--radius-card)] bg-soft p-7 sm:flex-row sm:items-center">
+    <article className="flex flex-col justify-between gap-4 rounded-[var(--r-card,1.25rem)] bg-soft p-7 sm:flex-row sm:items-center">
       <div>
-        <h3 className="text-[1.4rem] font-semibold">{w.office.label}</h3>
+        <h3 className="text-[length:var(--fs-h3,1.4rem)] font-semibold">{w.office.label}</h3>
         <address className="mt-2 not-italic text-ink-2">{w.office.lines.join(", ")}</address>
       </div>
       {t.contact.phone && (
-        <a href={t.contact.phoneHref} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white px-5 font-semibold transition-colors hover:bg-ink hover:text-white">
+        <a href={t.contact.phoneHref} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[var(--r-btn,9999px)] bg-white px-5 font-semibold transition-colors hover:bg-ink hover:text-white">
           <Phone aria-hidden className="size-4" /> <span className="tabular">{t.contact.phone}</span>
         </a>
       )}
@@ -603,7 +604,7 @@ function Where({ t }: { t: Tenant }) {
             {office && <div className="mt-6">{office}</div>}
             {w.extra && <p className="mt-6 max-w-[44ch] text-ink-2">{w.extra}</p>}
           </div>
-          <figure className="relative min-h-[22rem] overflow-hidden rounded-[1.75rem] lg:min-h-0">
+          <figure className="relative min-h-[22rem] overflow-hidden rounded-[var(--r-feature,1.75rem)] lg:min-h-0">
             <img src={asset(w.photo.src)} alt={w.photo.alt} className="absolute inset-0 size-full object-cover" loading="lazy" />
           </figure>
         </div>
@@ -627,21 +628,68 @@ function Where({ t }: { t: Tenant }) {
   );
 }
 
-function Team({ t }: { t: Tenant }) {
-  if (!t.team) return null;
+/* One or two people (usually the owners): each gets a wide card, photo beside the words, so the row is full */
+function TeamDuo({ t }: { t: Tenant }) {
+  const tm = t.team!;
+  const one = tm.people.length === 1;
   return (
     <section id="team" className="bg-soft">
       <div className={`py-20 lg:py-28 ${wrap}`}>
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div className="sec-head flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+          <h2 className={`max-w-[16ch] ${h2}`}>{tm.title}</h2>
+          <p className="max-w-[44ch] text-lg text-ink-2">{tm.intro}</p>
+        </div>
+        <ul className={`mt-12 grid gap-6 ${one ? "" : "lg:grid-cols-2"}`}>
+          {tm.people.map((p) => (
+            <li key={p.name} className={`grid overflow-hidden rounded-[var(--r-card,1.25rem)] bg-white sm:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)] ${one ? "lg:grid-cols-[minmax(0,0.6fr)_minmax(0,1fr)]" : ""}`}>
+              <div className="relative aspect-[4/5] bg-line sm:aspect-auto sm:min-h-[22rem]">
+                {p.photo ? (
+                  <img src={asset(p.photo)} alt={p.alt ?? p.name} className="absolute inset-0 size-full object-cover object-top" loading="lazy" />
+                ) : (
+                  <span aria-hidden className="absolute inset-0 grid place-items-center bg-brand font-display text-[3rem] font-bold text-on-brand">
+                    {p.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
+                  </span>
+                )}
+              </div>
+              <div className="flex flex-col p-7 lg:p-9">
+                <h3 className="text-[length:var(--fs-h3,1.45rem)] font-semibold">{p.name}</h3>
+                <p className="mt-1.5 font-semibold text-brand-deep">{p.role}</p>
+                {p.bio && <p className="mt-5 text-[1.05rem] leading-relaxed text-ink-2">{p.bio}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+// Styled previews pick the column count that leaves no near-empty last row; sent ones keep the original rule
+function teamCols(t: Tenant) {
+  const n = t.team!.people.length;
+  if (!styleFor(t.slug)) return n % 3 === 0 || n === 5 ? "lg:grid-cols-3" : "lg:grid-cols-4";
+  if (n % 4 === 0) return "lg:grid-cols-4";
+  if (n % 3 === 0) return "lg:grid-cols-3";
+  if (n % 5 === 0) return "lg:grid-cols-5";
+  return n === 7 ? "lg:grid-cols-4" : "lg:grid-cols-3";
+}
+
+function Team({ t }: { t: Tenant }) {
+  if (!t.team) return null;
+  if (styleFor(t.slug) && t.team.people.length <= 2 && t.team.style !== "round") return <TeamDuo t={t} />;
+  return (
+    <section id="team" className="bg-soft">
+      <div className={`py-20 lg:py-28 ${wrap}`}>
+        <div className="sec-head flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <h2 className={`max-w-[16ch] ${h2}`}>{t.team.title}</h2>
           <p className="max-w-[44ch] text-lg text-ink-2">{t.team.intro}</p>
         </div>
-        <ul className={`mt-12 grid grid-cols-2 gap-5 lg:gap-6 ${t.team.people.length % 3 === 0 || t.team.people.length === 5 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+        <ul className={`mt-12 grid grid-cols-2 gap-5 lg:gap-6 ${teamCols(t)}`}>
           {t.team.people.map((p) => (
             <li key={p.name}>
               <figure>
                 {t.team!.style === "round" ? (
-                  <div className="overflow-hidden rounded-[var(--radius-card)] bg-white p-5 sm:p-8">
+                  <div className="overflow-hidden rounded-[var(--r-card,1.25rem)] bg-white p-5 sm:p-8">
                     {p.photo ? (
                       <img src={asset(p.photo)} alt={p.alt ?? p.name} className="mx-auto aspect-square w-full max-w-[15rem] object-contain" loading="lazy" />
                     ) : (
@@ -651,12 +699,12 @@ function Team({ t }: { t: Tenant }) {
                     )}
                   </div>
                 ) : (
-                  <div className="overflow-hidden rounded-[var(--radius-card)] bg-line">
+                  <div className="overflow-hidden rounded-[var(--r-media,1.25rem)] bg-line">
                     {p.photo && <img src={asset(p.photo)} alt={p.alt ?? p.name} className="aspect-[4/5] w-full object-cover" loading="lazy" />}
                   </div>
                 )}
                 <figcaption className="mt-4">
-                  <p className="font-display text-[1.2rem] font-semibold leading-tight tracking-tight">{p.name}</p>
+                  <p className="font-display text-[length:var(--fs-name,1.2rem)] font-semibold leading-tight tracking-tight">{p.name}</p>
                   <p className="mt-1 text-ink-2">{p.role}</p>
                   {p.bio && <p className="mt-2.5 text-[0.98rem] leading-relaxed text-ink-2">{p.bio}</p>}
                 </figcaption>
@@ -689,9 +737,9 @@ function FaqSplit({ t }: { t: Tenant }) {
         <div className="divide-y divide-line border-y border-line">
           {t.faqs.map((f) => (
             <details key={f.q} className="group">
-              <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-[1.25rem] font-semibold tracking-tight transition-colors hover:text-brand-deep">
+              <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-[length:var(--fs-q,1.25rem)] font-semibold tracking-tight transition-colors hover:text-brand-deep">
                 {f.q}
-                <span className="faq-icon grid size-9 shrink-0 place-items-center rounded-full bg-soft text-brand-deep" aria-hidden>
+                <span className="faq-icon grid size-9 shrink-0 place-items-center rounded-[var(--r-icon,9999px)] bg-soft text-brand-deep" aria-hidden>
                   <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                     <path d="M8 3v10M3 8h10" />
                   </svg>
@@ -719,14 +767,14 @@ function StartBand({ t }: { t: Tenant }) {
       )}
       <div className={`relative grid items-center gap-12 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:py-28 ${wrap}`}>
         <div>
-          <h2 className="max-w-[15ch] text-[clamp(2.3rem,4.2vw,3.9rem)] font-bold">{t.start.title}</h2>
+          <h2 className="max-w-[15ch] text-[length:var(--fs-h2-xl,clamp(2.3rem,4.2vw,3.9rem))] font-bold">{t.start.title}</h2>
           <p className="mt-5 max-w-[44ch] text-[1.15rem] text-on-brand-muted">{t.start.body}</p>
           {(t.contact.phone || t.contact.email) && (
             <ul className="mt-8 grid gap-3 text-[1.05rem]">
               {t.contact.phone && (
                 <li>
                   <a href={t.contact.phoneHref} className="inline-flex items-center gap-3 font-semibold hover:underline">
-                    <span className="grid size-10 place-items-center rounded-full bg-white/12"><Phone aria-hidden className="size-4" /></span>
+                    <span className="grid size-10 place-items-center rounded-[var(--r-icon,9999px)] bg-white/12"><Phone aria-hidden className="size-4" /></span>
                     <span className="tabular">{t.contact.phone}</span>
                   </a>
                 </li>
@@ -734,7 +782,7 @@ function StartBand({ t }: { t: Tenant }) {
               {t.contact.email && (
                 <li>
                   <a href={`mailto:${t.contact.email}`} className="inline-flex items-center gap-3 font-semibold hover:underline">
-                    <span className="grid size-10 place-items-center rounded-full bg-white/12"><Mail aria-hidden className="size-4" /></span>
+                    <span className="grid size-10 place-items-center rounded-[var(--r-icon,9999px)] bg-white/12"><Mail aria-hidden className="size-4" /></span>
                     {t.contact.email}
                   </a>
                 </li>
@@ -799,14 +847,14 @@ const faqCopy = (t: Tenant) => FAQ_COPY[endingsFor(t.slug).faqCopy % FAQ_COPY.le
 function CtaRow({ t, tone, className = "" }: { t: Tenant; tone: "dark" | "light"; className?: string }) {
   return (
     <div data-reveal className={`flex flex-col gap-3 sm:flex-row ${className}`}>
-      <a href="#start" className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 font-semibold text-on-accent transition-colors hover:bg-accent-hover">
+      <a href="#start" className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--r-btn,9999px)] bg-accent px-6 font-semibold text-on-accent transition-colors hover:bg-accent-hover">
         {t.primaryAction}
         <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
       </a>
       {t.contact.phone && (
         <a
           href={t.contact.phoneHref}
-          className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full border px-6 font-semibold transition-colors ${tone === "dark" ? "border-white/30 hover:border-white" : "border-line text-ink hover:border-ink-2"}`}
+          className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--r-btn,9999px)] border px-6 font-semibold transition-colors ${tone === "dark" ? "border-white/30 hover:border-white" : "border-line text-ink hover:border-ink-2"}`}
         >
           <Phone aria-hidden className="size-4" /> Call <span className="tabular">{t.contact.phone}</span>
         </a>
@@ -829,11 +877,11 @@ function HowTimeline({ t }: { t: Tenant }) {
           <span aria-hidden className="absolute bottom-6 left-[1.6rem] top-6 w-0.5 bg-line" />
           {t.steps.items.map((s, i) => (
             <li key={s.title} className="relative flex gap-7 pb-12 last:pb-0">
-              <span className="tabular relative z-10 grid size-[3.2rem] shrink-0 place-items-center rounded-full bg-brand font-display text-xl font-bold text-on-brand ring-8 ring-white">
+              <span className="tabular relative z-10 grid size-[3.2rem] shrink-0 place-items-center rounded-[var(--r-num,9999px)] bg-brand font-display text-xl font-bold text-on-brand ring-8 ring-white">
                 {i + 1}
               </span>
               <div className="pt-2.5">
-                <h3 className="text-[1.5rem] font-semibold">{s.title}</h3>
+                <h3 className="text-[length:var(--fs-h3,1.5rem)] font-semibold">{s.title}</h3>
                 <p className="mt-2.5 max-w-[50ch] text-[1.05rem] text-ink-2">{s.body}</p>
               </div>
             </li>
@@ -858,10 +906,10 @@ function HowRail({ t }: { t: Tenant }) {
           <span aria-hidden className="absolute top-7 hidden h-0.5 bg-brand/25 lg:block" style={{ left: `${50 / n}%`, right: `${50 / n}%` }} />
           {t.steps.items.map((s, i) => (
             <li key={s.title} className="relative text-center">
-              <span className="tabular relative z-10 mx-auto grid size-14 place-items-center rounded-full border-2 border-brand bg-soft font-display text-xl font-bold text-brand-deep">
+              <span className="tabular relative z-10 mx-auto grid size-14 place-items-center rounded-[var(--r-num,9999px)] border-2 border-brand bg-soft font-display text-xl font-bold text-brand-deep">
                 {i + 1}
               </span>
-              <h3 className="mt-6 text-[1.4rem] font-semibold">{s.title}</h3>
+              <h3 className="mt-6 text-[length:var(--fs-h3,1.4rem)] font-semibold">{s.title}</h3>
               <p className="mx-auto mt-2.5 max-w-[34ch] text-ink-2">{s.body}</p>
             </li>
           ))}
@@ -877,7 +925,7 @@ function HowLedger({ t }: { t: Tenant }) {
   return (
     <section id="how" className="on-dark bg-brand text-on-brand">
       <div className={`py-20 lg:py-28 ${wrap}`}>
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="sec-head flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <h2 className={`max-w-[16ch] ${h2}`}>{t.steps.title}</h2>
           <p className="max-w-[46ch] text-lg text-on-brand-muted">{t.steps.intro}</p>
         </div>
@@ -885,7 +933,7 @@ function HowLedger({ t }: { t: Tenant }) {
           {t.steps.items.map((s, i) => (
             <li key={s.title} className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-x-6 gap-y-2 border-b border-white/20 py-8 lg:grid-cols-[9rem_minmax(0,0.85fr)_minmax(0,1fr)] lg:gap-x-10">
               <span className="tabular font-display text-[clamp(2.6rem,4.6vw,4.2rem)] font-bold leading-none text-white/40">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="text-[1.55rem] font-semibold">{s.title}</h3>
+              <h3 className="text-[length:var(--fs-h3,1.55rem)] font-semibold">{s.title}</h3>
               <p className="col-start-2 max-w-[52ch] text-[1.05rem] text-on-brand-muted lg:col-start-3">{s.body}</p>
             </li>
           ))}
@@ -908,10 +956,10 @@ function FaqItems({ t, cards = false }: { t: Tenant; cards?: boolean }) {
   return (
     <div className={cards ? "grid gap-3" : "divide-y divide-line border-y border-line"}>
       {t.faqs.map((f) => (
-        <details key={f.q} className={`group ${cards ? "rounded-2xl bg-white px-6 ring-1 ring-line" : ""}`}>
-          <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-[1.2rem] font-semibold tracking-tight transition-colors hover:text-brand-deep">
+        <details key={f.q} className={`group ${cards ? "rounded-[var(--r-card,1rem)] bg-white px-6 ring-1 ring-line" : ""}`}>
+          <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-[length:var(--fs-q,1.2rem)] font-semibold tracking-tight transition-colors hover:text-brand-deep">
             {f.q}
-            <span className={`faq-icon grid size-9 shrink-0 place-items-center rounded-full text-brand-deep ${cards ? "bg-accent-soft" : "bg-soft"}`} aria-hidden>
+            <span className={`faq-icon grid size-9 shrink-0 place-items-center rounded-[var(--r-icon,9999px)] text-brand-deep ${cards ? "bg-accent-soft" : "bg-soft"}`} aria-hidden>
               <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                 <path d="M8 3v10M3 8h10" />
               </svg>
@@ -958,7 +1006,7 @@ function FaqOpen({ t }: { t: Tenant }) {
   return (
     <section id="faq" className="bg-accent-soft">
       <div className={`py-20 lg:py-28 ${wrap}`}>
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="sec-head flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <h2 className={`max-w-[15ch] ${h2}`}>{title}</h2>
           <div className="max-w-[44ch]">
             <p className="text-lg text-ink-2">{intro}</p>
@@ -968,7 +1016,7 @@ function FaqOpen({ t }: { t: Tenant }) {
         <dl className="mt-14 grid gap-x-14 gap-y-11 md:grid-cols-2">
           {t.faqs.map((f, i) => (
             <div key={f.q} className="border-t-2 border-brand pt-6">
-              <dt className="font-display text-[1.3rem] font-semibold leading-snug tracking-tight">
+              <dt className="font-display text-[length:var(--fs-q,1.3rem)] font-semibold leading-snug tracking-tight">
                 <span className="tabular mr-3 text-brand-deep/60">{String(i + 1).padStart(2, "0")}</span>
                 {f.q}
               </dt>
@@ -992,16 +1040,16 @@ function FaqAside({ t }: { t: Tenant }) {
           <p className="mt-5 max-w-[48ch] text-lg text-ink-2">{intro}</p>
           <div className="mt-10"><FaqItems t={t} /></div>
         </div>
-        <aside className="on-dark self-start rounded-[var(--radius-card)] bg-brand p-8 text-on-brand lg:sticky lg:top-28 lg:mt-24 lg:p-10">
+        <aside className="on-dark self-start rounded-[var(--r-card,1.25rem)] bg-brand p-8 text-on-brand lg:sticky lg:top-28 lg:mt-24 lg:p-10">
           <p className="font-display text-[1.7rem] font-semibold leading-tight">Still wondering about something?</p>
           <p className="mt-3 text-on-brand-muted">Call or send us a note and someone from the {t.name} team will get back to you.</p>
           <div className="mt-7 grid gap-3">
             {t.contact.phone && (
-              <a href={t.contact.phoneHref} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 font-semibold text-on-accent transition-colors hover:bg-accent-hover">
+              <a href={t.contact.phoneHref} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--r-btn,9999px)] bg-accent px-6 font-semibold text-on-accent transition-colors hover:bg-accent-hover">
                 <Phone aria-hidden className="size-4" /> <span className="tabular">{t.contact.phone}</span>
               </a>
             )}
-            <a href="#start" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 px-6 font-semibold transition-colors hover:border-white">
+            <a href="#start" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--r-btn,9999px)] border border-white/30 px-6 font-semibold transition-colors hover:border-white">
               {t.primaryAction} <ArrowRight aria-hidden className="size-4" />
             </a>
           </div>
@@ -1032,7 +1080,7 @@ function ContactList({ t, tone }: { t: Tenant; tone: "dark" | "light" }) {
       {t.contact.phone && (
         <li>
           <a href={t.contact.phoneHref} className="inline-flex items-center gap-3 font-semibold hover:underline">
-            <span className={`grid size-10 place-items-center rounded-full ${chip}`}><Phone aria-hidden className="size-4" /></span>
+            <span className={`grid size-10 place-items-center rounded-[var(--r-icon,9999px)] ${chip}`}><Phone aria-hidden className="size-4" /></span>
             <span className="tabular">{t.contact.phone}</span>
           </a>
         </li>
@@ -1040,7 +1088,7 @@ function ContactList({ t, tone }: { t: Tenant; tone: "dark" | "light" }) {
       {t.contact.email && (
         <li>
           <a href={`mailto:${t.contact.email}`} className="inline-flex items-center gap-3 break-all font-semibold hover:underline">
-            <span className={`grid size-10 shrink-0 place-items-center rounded-full ${chip}`}><Mail aria-hidden className="size-4" /></span>
+            <span className={`grid size-10 shrink-0 place-items-center rounded-[var(--r-icon,9999px)] ${chip}`}><Mail aria-hidden className="size-4" /></span>
             {t.contact.email}
           </a>
         </li>
@@ -1054,11 +1102,11 @@ function StartPanel({ t }: { t: Tenant }) {
   return (
     <section id="start" className="bg-white">
       <div className={`py-16 lg:py-24 ${wrap}`}>
-        <div className="on-dark relative isolate grid items-center gap-12 overflow-hidden rounded-[calc(var(--radius-card)*1.6)] bg-brand px-6 py-12 text-on-brand sm:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:p-16">
+        <div className="on-dark relative isolate grid items-center gap-12 overflow-hidden rounded-[calc(var(--r-card,1.25rem)*1.6)] bg-brand px-6 py-12 text-on-brand sm:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:p-16">
           <span aria-hidden className="absolute -bottom-40 -left-32 -z-10 size-[28rem] rounded-full bg-white/[0.06]" />
           <span aria-hidden className="absolute -right-20 -top-24 -z-10 size-72 rounded-full bg-white/[0.05]" />
           <div>
-            <h2 className="max-w-[15ch] text-[clamp(2.2rem,4vw,3.6rem)] font-bold">{t.start.title}</h2>
+            <h2 className="max-w-[15ch] text-[length:var(--fs-h2-xl,clamp(2.2rem,4vw,3.6rem))] font-bold">{t.start.title}</h2>
             <p className="mt-5 max-w-[44ch] text-[1.15rem] text-on-brand-muted">{t.start.body}</p>
             <ContactList t={t} tone="dark" />
           </div>
@@ -1075,13 +1123,13 @@ function StartDeep({ t }: { t: Tenant }) {
     <section id="start" className="on-dark bg-deep text-white">
       <div className={`grid items-start gap-12 py-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16 lg:py-28 ${wrap}`}>
         <div className="lg:order-2">
-          <h2 className="max-w-[15ch] text-[clamp(2.3rem,4.2vw,3.9rem)] font-bold">{t.start.title}</h2>
+          <h2 className="max-w-[15ch] text-[length:var(--fs-h2-xl,clamp(2.3rem,4.2vw,3.9rem))] font-bold">{t.start.title}</h2>
           <p className="mt-5 max-w-[44ch] text-[1.15rem] text-on-deep-muted">{t.start.body}</p>
           <p className="mt-10 text-sm font-semibold uppercase tracking-[0.14em] text-on-deep-muted">After you send it</p>
           <ol className="mt-4 grid gap-3">
             {t.steps.items.slice(0, 4).map((s, i) => (
               <li key={s.title} className="flex items-center gap-4 text-[1.08rem] font-semibold">
-                <span className="tabular grid size-8 shrink-0 place-items-center rounded-full bg-accent text-sm font-bold text-on-accent">{i + 1}</span>
+                <span className="tabular grid size-8 shrink-0 place-items-center rounded-[var(--r-num,9999px)] bg-accent text-sm font-bold text-on-accent">{i + 1}</span>
                 {s.title}
               </li>
             ))}
@@ -1100,16 +1148,16 @@ function StartCenter({ t }: { t: Tenant }) {
     <section id="start" className="bg-soft">
       <div className={`py-20 lg:py-28 ${wrap}`}>
         <div className="mx-auto max-w-[46rem] text-center">
-          <h2 className="mx-auto max-w-[16ch] text-[clamp(2.3rem,4.2vw,3.9rem)] font-bold">{t.start.title}</h2>
+          <h2 className="mx-auto max-w-[16ch] text-[length:var(--fs-h2-xl,clamp(2.3rem,4.2vw,3.9rem))] font-bold">{t.start.title}</h2>
           <p className="mx-auto mt-5 max-w-[48ch] text-[1.15rem] text-ink-2">{t.start.body}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             {t.contact.phone && (
-              <a href={t.contact.phoneHref} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 font-semibold ring-1 ring-line transition-shadow hover:ring-ink-2">
+              <a href={t.contact.phoneHref} className="inline-flex min-h-11 items-center gap-2 rounded-[var(--r-btn,9999px)] bg-white px-5 font-semibold ring-1 ring-line transition-shadow hover:ring-ink-2">
                 <Phone aria-hidden className="size-4 text-brand-deep" /> <span className="tabular">{t.contact.phone}</span>
               </a>
             )}
             {t.contact.email && (
-              <a href={`mailto:${t.contact.email}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 font-semibold ring-1 ring-line transition-shadow hover:ring-ink-2">
+              <a href={`mailto:${t.contact.email}`} className="inline-flex min-h-11 items-center gap-2 rounded-[var(--r-btn,9999px)] bg-white px-5 font-semibold ring-1 ring-line transition-shadow hover:ring-ink-2">
                 <Mail aria-hidden className="size-4 text-brand-deep" /> {t.contact.email}
               </a>
             )}
@@ -1206,7 +1254,7 @@ export default async function TenantPage({ params }: Props) {
   if (!t) notFound();
   const font = display[t.font];
   return (
-    <div className={`${body.variable} ${font.variable} font-sans`}>
+    <div data-style={styleFor(t.slug)} className={`${body.variable} ${font.variable} font-sans`}>
       <style>{themeCss(t.theme)}</style>
       <ChalkDefs />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">

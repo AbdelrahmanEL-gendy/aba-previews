@@ -16,7 +16,7 @@ export function MobileMenu({ t }: { t: Tenant }) {
         aria-expanded={open}
         aria-controls="mobile-nav"
         onClick={() => setOpen((v) => !v)}
-        className="grid size-11 cursor-pointer place-items-center rounded-full border border-line text-ink transition-colors hover:bg-soft"
+        className="grid size-11 cursor-pointer place-items-center rounded-[var(--r-icon,9999px)] border border-line text-ink transition-colors hover:bg-soft"
       >
         {open ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
         <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
@@ -34,7 +34,7 @@ export function MobileMenu({ t }: { t: Tenant }) {
             ))}
           </ul>
           {t.contact.phone && (
-            <a href={t.contact.phoneHref} className="mt-4 flex items-center justify-center gap-2 rounded-full bg-ink py-3.5 font-semibold text-white">
+            <a href={t.contact.phoneHref} className="mt-4 flex items-center justify-center gap-2 rounded-[var(--r-btn,9999px)] bg-ink py-3.5 font-semibold text-white">
               <Phone aria-hidden className="size-4" /> Call <span className="tabular">{t.contact.phone}</span>
             </a>
           )}
@@ -48,7 +48,7 @@ export function AreaFinder({ t }: { t: Tenant }) {
   const [area, setArea] = useState(t.areas[0].name);
   const groupId = useId();
   return (
-    <div className="on-light rounded-[var(--radius-card)] bg-white p-5 text-ink shadow-[0_28px_60px_-30px_rgba(0,0,0,0.55)] sm:p-6">
+    <div className="on-light rounded-[var(--r-card,1.25rem)] bg-white p-5 text-ink shadow-[0_28px_60px_-30px_rgba(0,0,0,0.55)] sm:p-6">
       <p id={groupId} className="font-display text-xl font-semibold tracking-tight">
         {t.hero.finderTitle}
       </p>
@@ -62,7 +62,7 @@ export function AreaFinder({ t }: { t: Tenant }) {
               role="radio"
               aria-checked={on}
               onClick={() => setArea(a.name)}
-              className={`min-h-10 cursor-pointer rounded-full border px-3.5 text-[0.93rem] font-semibold transition-[background-color,border-color,color] duration-200 ${
+              className={`min-h-10 cursor-pointer rounded-[var(--r-chip,9999px)] border px-3.5 text-[0.93rem] font-semibold transition-[background-color,border-color,color] duration-200 ${
                 on ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-brand-deep hover:bg-soft"
               }`}
             >
@@ -84,13 +84,13 @@ export function AreaFinder({ t }: { t: Tenant }) {
         <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
           <a
             href="#start"
-            className="group inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-accent px-5 font-semibold text-on-accent transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98]"
+            className="group inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[var(--r-btn,9999px)] bg-accent px-5 font-semibold text-on-accent transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98]"
           >
             {t.primaryAction}
             <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </a>
           {t.contact.phone && (
-            <a href={t.contact.phoneHref} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line px-5 font-semibold transition-colors hover:border-ink">
+            <a href={t.contact.phoneHref} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--r-btn,9999px)] border border-line px-5 font-semibold transition-colors hover:border-ink">
               <Phone aria-hidden className="size-4" /> <span className="tabular">{t.contact.phone}</span>
             </a>
           )}
@@ -103,10 +103,10 @@ export function AreaFinder({ t }: { t: Tenant }) {
 export function CallbackForm({ t }: { t: Tenant }) {
   const [sent, setSent] = useState(false);
   const field =
-    "mt-1.5 block w-full min-h-12 rounded-xl border border-line bg-white px-4 text-ink placeholder:text-ink-2/70 transition-[border-color,box-shadow] duration-200 hover:border-ink-2/50 focus:border-brand-deep focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--t-brand-deep)_18%,transparent)] focus:outline-none";
+    "mt-1.5 block w-full min-h-12 rounded-[var(--r-field,0.75rem)] border border-line bg-white px-4 text-ink placeholder:text-ink-2/70 transition-[border-color,box-shadow] duration-200 hover:border-ink-2/50 focus:border-brand-deep focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--t-brand-deep)_18%,transparent)] focus:outline-none";
   if (sent) {
     return (
-      <div className="on-light panel-in rounded-[var(--radius-card)] bg-white p-8 text-ink" role="status">
+      <div className="on-light panel-in rounded-[var(--r-card,1.25rem)] bg-white p-8 text-ink" role="status">
         <p className="font-display text-2xl font-semibold">This is a design preview</p>
         <p className="mt-2 text-ink-2">
           On the live site this form would send your details straight to the {t.name} team. Nothing was sent from this preview.
@@ -117,7 +117,7 @@ export function CallbackForm({ t }: { t: Tenant }) {
   return (
     <form
       onSubmit={(e) => { e.preventDefault(); setSent(true); }}
-      className="on-light rounded-[var(--radius-card)] bg-white p-6 text-ink shadow-[0_28px_60px_-30px_rgba(0,0,0,0.5)] sm:p-8"
+      className="on-light rounded-[var(--r-card,1.25rem)] bg-white p-6 text-ink shadow-[0_28px_60px_-30px_rgba(0,0,0,0.5)] sm:p-8"
     >
       <p className="font-display text-2xl font-semibold tracking-tight">{t.start.formTitle}</p>
       <p className="mt-1 text-ink-2">{t.start.formIntro}</p>
@@ -155,7 +155,7 @@ export function CallbackForm({ t }: { t: Tenant }) {
       </div>
       <button
         type="submit"
-        className="group mt-6 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-ink px-6 font-semibold text-white transition-[opacity,transform] duration-200 hover:opacity-90 active:scale-[0.98]"
+        className="group mt-6 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[var(--r-btn,9999px)] bg-ink px-6 font-semibold text-white transition-[opacity,transform] duration-200 hover:opacity-90 active:scale-[0.98]"
       >
         Send my request
         <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />

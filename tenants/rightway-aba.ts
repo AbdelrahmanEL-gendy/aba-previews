@@ -26,7 +26,7 @@ export const rightwayAba: Tenant = {
   // Their transparent colour logo: purple R with dark purple lettering, for light backgrounds
   logo: { src: t("logo.png"), width: 623, height: 189, alt: "RightWay ABA" },
   motif: "plain",
-  font: "quicksand",
+  font: "outfit",
   theme: {
     brand: "#471e86",
     onBrand: "#ffffff",

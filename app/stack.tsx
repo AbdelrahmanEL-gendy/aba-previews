@@ -50,13 +50,13 @@ export function ServiceStack({ items }: { items: Service[] }) {
         >
           <div
             data-stack-inner
-            className="relative h-[min(74svh,40rem)] origin-top overflow-hidden rounded-[1.75rem] bg-ink text-white shadow-[0_30px_60px_-34px_rgba(0,0,0,0.6)]"
+            className="relative h-[min(74svh,40rem)] origin-top overflow-hidden rounded-[var(--r-media,1.75rem)] bg-ink text-white shadow-[0_30px_60px_-34px_rgba(0,0,0,0.6)]"
           >
             <img src={A(s.photo)} alt={s.alt} loading="lazy" className="absolute inset-0 size-full object-cover" />
             <div aria-hidden className="stack-scrim absolute inset-0" />
             <div aria-hidden data-stack-dim className="absolute inset-0 bg-black opacity-0" />
 
-            <span className="tabular absolute bottom-5 right-5 rounded-full bg-black/45 px-3.5 py-1.5 text-[0.95rem] font-semibold backdrop-blur-sm sm:bottom-7 sm:right-7">
+            <span className="tabular absolute bottom-5 right-5 rounded-[var(--r-chip,9999px)] bg-black/45 px-3.5 py-1.5 text-[0.95rem] font-semibold backdrop-blur-sm sm:bottom-7 sm:right-7">
               {i + 1} / {items.length}
             </span>
 
@@ -67,7 +67,7 @@ export function ServiceStack({ items }: { items: Service[] }) {
               <a
                 href="#start"
                 aria-label={`Ask about ${lower(s.short)}`}
-                className="group mt-6 inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 font-semibold text-ink transition-[background-color,transform] duration-200 hover:bg-accent-soft active:scale-[0.98]"
+                className="group mt-6 inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-[var(--r-btn,9999px)] bg-white px-5 font-semibold text-ink transition-[background-color,transform] duration-200 hover:bg-accent-soft active:scale-[0.98]"
               >
                 {/* long service names wrapped inside the pill on phones; keep it to one line there */}
                 <span className="sm:hidden">Ask about this</span>
