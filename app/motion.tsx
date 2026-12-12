@@ -45,7 +45,9 @@ export function Motion() {
 
       const rise = gsap.utils.toArray<HTMLElement>(
         "main section:not(#top) h2, main section:not(#top) li, main section:not(#top) details, [data-reveal]",
-      ).filter((el) => !el.closest("[data-stack-card]"));
+      ).filter((el) => !el.closest("[data-stack-card]") && !el.closest("[data-whole]"));
+      // A grid whose gaps are its own background reads as an empty frame if its cells fade in alone, so it rises as one piece
+      rise.push(...gsap.utils.toArray<HTMLElement>("[data-whole]"));
       gsap.set(rise, { opacity: 0, y: 26 });
       const show = (batch: Element[]) =>
         gsap.to(batch, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.05, overwrite: true, clearProps: "transform" });

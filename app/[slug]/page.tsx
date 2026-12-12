@@ -557,7 +557,7 @@ function Values({ t }: { t: Tenant }) {
 function Where({ t }: { t: Tenant }) {
   const w = t.where;
   const towns = (
-    <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--r-card,1.25rem)] border border-line bg-line sm:grid-cols-3">
+    <ul data-whole={styleFor(t.slug) ? "" : undefined} className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--r-card,1.25rem)] border border-line bg-line sm:grid-cols-3">
       {t.areas.map((a, i) => (
         <li key={a.name} className={`flex min-h-[4.25rem] items-center gap-2.5 bg-white px-5 py-4 font-display text-[1.05rem] font-semibold tracking-tight ${i === t.areas.length - 1 ? lastSpan(t.areas.length) : ""}`}>
           <MapPin aria-hidden className="size-4 shrink-0 text-brand-deep" />
@@ -1013,17 +1013,23 @@ function FaqOpen({ t }: { t: Tenant }) {
             <PhoneLink t={t} className="mt-4" />
           </div>
         </div>
-        <dl className="mt-14 grid gap-x-14 gap-y-11 md:grid-cols-2">
-          {t.faqs.map((f, i) => (
-            <div key={f.q} className="border-t-2 border-brand pt-6">
-              <dt className="font-display text-[length:var(--fs-q,1.3rem)] font-semibold leading-snug tracking-tight">
-                <span className="tabular mr-3 text-brand-deep/60">{String(i + 1).padStart(2, "0")}</span>
-                {f.q}
-              </dt>
-              <dd className="mt-3 max-w-[56ch] text-[1.05rem] text-ink-2">{f.a}</dd>
+        <div className="mt-14 grid items-start gap-x-14 md:grid-cols-2">
+          {[t.faqs.filter((_, i) => i % 2 === 0), t.faqs.filter((_, i) => i % 2 === 1)].map((col, c) => (
+            <div key={c} className="grid">
+              {col.map((f) => (
+                <details key={f.q} className="group border-t-2 border-brand">
+                  <summary className="flex min-h-16 cursor-pointer list-none items-start justify-between gap-6 py-5 font-display text-[length:var(--fs-q,1.3rem)] font-semibold leading-snug tracking-tight transition-colors hover:text-brand-deep">
+                    {f.q}
+                    <span className="faq-icon mt-0.5 grid size-8 shrink-0 place-items-center rounded-[var(--r-icon,9999px)] bg-white text-brand-deep" aria-hidden>
+                      <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M8 3v10M3 8h10" /></svg>
+                    </span>
+                  </summary>
+                  <p className="max-w-[56ch] pb-7 text-[1.05rem] text-ink-2">{f.a}</p>
+                </details>
+              ))}
             </div>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
   );
