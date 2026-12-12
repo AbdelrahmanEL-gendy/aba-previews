@@ -15,8 +15,18 @@ const BG = {
 const ORIGINAL = { how: "stairs", faq: "split", start: "band", footer: "deep", faqCopy: 0 };
 const SENT = ["next-level-aba", "aba-therapy-partners", "beyond-aba", "epicenter-aba", "compass-aba", "brightside-aba"];
 const KEEP = Object.fromEntries(SENT.map((s) => [s, ORIGINAL]));
+// Batch 3, sent Dec 12 2026: each keeps the ending it already had when its owner got the link.
+const SENT_B3 = ["evergreen-aba", "monark-aba", "arches-aba", "ahead-aba", "best-buds-aba", "amaze-aba", "magnet-aba", "avenues-aba", "sunshine-aba", "edenpath-aba", "aba-path", "admire-aba", "connect-aba"];
+{
+  const cur = readFileSync("tenants/endings.ts", "utf8");
+  for (const s of SENT_B3) {
+    const m = cur.match(new RegExp(`"${s}": \\{how: "(\\w+)", faq: "(\\w+)", start: "(\\w+)", footer: "(\\w+)", faqCopy: (\\d+)\\}`));
+    if (!m) throw new Error(`sent preview ${s} has no ending to pin`);
+    KEEP[s] = { how: m[1], faq: m[2], start: m[3], footer: m[4], faqCopy: +m[5] };
+  }
+}
 
-const tenants = readdirSync("tenants").filter((f) => f.endsWith(".ts") && !["types.ts", "index.ts", "endings.ts"].includes(f)).map((f) => {
+const tenants = readdirSync("tenants").filter((f) => f.endsWith(".ts") && !["types.ts", "index.ts", "endings.ts", "skins.ts", "styles.ts"].includes(f)).map((f) => {
   const src = readFileSync(`tenants/${f}`, "utf8");
   const m = src.match(/order: \[([^\]]*)\]/);
   const has = (k) => new RegExp(`^  ${k}:`, "m").test(src);
