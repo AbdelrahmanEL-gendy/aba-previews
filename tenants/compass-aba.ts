@@ -7,8 +7,13 @@ import type { Tenant } from "./types";
 // The FAQ answers and process steps are written only from facts on those pages.
 // Logo: their own lockup (the og:image PNG, white on blue), unmixed from its blue background and
 // with the white wordmark set in their brand blue so it reads on light backgrounds.
-// Service, assessment, therapy, social-skills and map photos are the ones on their current site;
-// the hero and approach photos are free Unsplash placeholders.
+// Every photo is from their own site: the hero (boy in glasses) and therapy (girl reading) from
+// /home and /services, the hands photo from /jobs, the map from /locations, and the four team
+// headshots from /aboutus. The headshots are Wix files with no larger original (465 x 333 is the
+// full size). Michelle's was matched by its Wix filename (Michelle.jpg) and its position directly
+// above her name and bio. Joseph's, Rocio's and Kristel's are all named "Untitled (465 x 333 px)"
+// on Wix, so they were matched by position alone: each sits directly above that person's name.
+// Rocio's is cropped to head and hair to keep within the imagery rule.
 
 const t = (p: string) => `/t/compass-aba/${p}`;
 
@@ -50,18 +55,19 @@ export const compassAba: Tenant = {
     { href: "#services", label: "Services" },
     { href: "#how", label: "How it works" },
     { href: "#where", label: "Locations" },
+    { href: "#team", label: "Our team" },
     { href: "#faq", label: "FAQ" },
   ],
 
   hero: {
     lead: "ABA therapy",
     highlight: "in your home",
-    sub: "In-home and telehealth ABA therapy for children with autism in New Jersey, New York, New Mexico and Idaho, planned around your whole family.",
+    sub: "Compassionate, high quality ABA for children with autism, at home or by telehealth, in New Jersey, New York, New Mexico and Idaho. Planned around your whole family. Se habla Español.",
+    layout: "split",
     background: {
-      src: t("hero-homework.webp"),
-      alt: "A father helping his son with schoolwork at a colorful desk at home (placeholder photo)",
-      position: "62% 35%",
-      mobilePosition: "58% 35%",
+      src: t("hero-boy.webp"),
+      alt: "A smiling boy in glasses holds up four fingers during a session with his therapist",
+      position: "30% 50%",
     },
     finderTitle: "Find care in your state",
   },
@@ -82,7 +88,7 @@ export const compassAba: Tenant = {
   approach: {
     title: "Compassionate care, built around your family",
     body: "We believe everyone in need of ABA therapy should have access to compassionate, high quality, client-centered services. Compass ABA was founded by Joseph O'Keefe, BCBA, LBA, who has over twenty years of experience working with people with autism. Our top priority is a meaningful and lasting impact on the lives of the families we serve.",
-    photo: { src: t("dad-hug.webp"), alt: "A smiling father with his arm around his son on the sofa (placeholder photo)" },
+    photo: { src: t("together.webp"), alt: "A small circle of people resting their hands on top of one another" },
     points: [
       ["A whole-picture assessment", "A Board Certified Behavior Analyst looks at your child's development and behavior, and at everything else in your child's life."],
       ["Built for the whole family", "Therapy is designed to improve your child's behavior and skills, and customized to meet the needs of your entire family."],
@@ -93,7 +99,7 @@ export const compassAba: Tenant = {
 
   services: {
     title: "Services shaped around your child",
-    intro: "From a free first conversation to therapy at home, every step is individualized for your child and family.",
+    intro: "From a free phone consultation to therapy in your home, every step is client-centered and individualized for your child and family.",
     items: [
       {
         id: "consult",
@@ -117,7 +123,7 @@ export const compassAba: Tenant = {
         title: "Individualized treatment plans and therapy",
         body: "Based on the assessment, the BCBA develops a plan to improve your child's behavior and skills, customized to meet the needs of the entire family. Our Behavior Technicians provide therapy in partnership with the BCBA.",
         photo: t("therapy.webp"),
-        alt: "A smiling boy in glasses holding up four fingers during a session with a therapist",
+        alt: "A girl in a pink top reading a book alongside her teacher",
       },
       {
         id: "social",
@@ -142,17 +148,59 @@ export const compassAba: Tenant = {
   },
 
   where: {
-    title: "Serving families in four states",
-    body: "In-home therapy across Bergen, Essex, Hudson, Middlesex, Morris, Passaic, Sussex and Union counties in New Jersey; Albany, Dutchess, Putnam, Rensselaer and Westchester counties in New York; Albuquerque, Las Cruces, Santa Fe and surrounding areas in New Mexico; and Boise, Ada, Canyon and surrounding areas in Idaho.",
+    title: "In-home ABA across four states",
+    body: "New Jersey: Bergen, Essex, Hudson, Middlesex, Morris, Passaic, Sussex and Union counties. New York: Albany, Dutchess, Putnam, Rensselaer and Westchester counties. New Mexico: Albuquerque, Las Cruces, Santa Fe and surrounding areas. Idaho: Boise, Ada, Canyon and surrounding areas.",
     office: {
       label: "New Jersey and New York",
       lines: ["West Orange, New Jersey", "White Plains, New York"],
     },
-    extra: "In New Mexico, call 575-915-3775. In Idaho, call 208-204-0030.",
+    extra: "New Mexico, from Las Cruces: 575-915-3775. Idaho: 208-204-0030. Telehealth is available too, and se habla Español.",
     photo: { src: t("map.webp"), alt: "A map of the United States with a compass resting on it" },
   },
 
-  // No `team`: their headshots are small (465 x 333) and most do not fit the imagery rule for these previews.
+  team: {
+    title: "Meet the people behind Compass",
+    intro: "Compass ABA is founded, owned and operated by a Board Certified Behavior Analyst. A few of the people your family may hear from, in English or Spanish:",
+    style: "portrait",
+    people: [
+      {
+        name: "Joseph O'Keefe, BCBA, LBA",
+        role: "Founder/CEO and Chief Clinical Officer",
+        photo: t("joseph.webp"),
+        alt: "Joseph O'Keefe, smiling, in a gray suit and blue tie",
+        bio: "Over twenty years working with people with autism and a former graduate professor of ABA, he founded Compass on highly individualized, high quality therapy.",
+      },
+      {
+        name: "Michelle L. Zube, MA, BCBA, LBA",
+        role: "Vice President of Clinical Excellence",
+        photo: t("michelle.webp"),
+        alt: "Michelle L. Zube, smiling with her arms folded, in a rust-colored blouse",
+        bio: "A licensed BCBA (NY, NJ, MN) and dual-certified teacher who has developed programs for children for over 20 years.",
+      },
+      {
+        name: "Rocio Jover, RBT",
+        role: "Client Care Coordinator",
+        photo: t("rocio.webp"),
+        alt: "Rocio Jover, smiling, with long fair hair and hoop earrings",
+        bio: "Fluent in Spanish, she works with families in local communities so our therapy is accessible and tailored to each family's needs.",
+      },
+      {
+        name: "Kristel Davison, M.S.",
+        role: "Client Care Coordinator",
+        photo: t("kristel.webp"),
+        alt: "Kristel Davison, smiling, in a black top",
+        bio: "Ten years in ABA and fluent in Spanish, she is excited to play a key role in supporting the Hispanic community at Compass ABA.",
+      },
+    ],
+  },
+
+  voice: {
+    quote: "Our top priority is to make a meaningful and lasting impact on the lives of the families we serve. Our greatest measure of success is seeing our clients grow and thrive.",
+    name: "Compass ABA",
+    role: "founded, owned and operated by Joseph O'Keefe, BCBA, LBA",
+  },
+
+  order: ["proofs", "approach", "where", "services", "team", "how", "voice", "faq", "start"],
 
   faqs: [
     {
@@ -165,7 +213,7 @@ export const compassAba: Tenant = {
     },
     {
       q: "Where do you provide therapy?",
-      a: "In your home in New Jersey, New York, New Mexico and Idaho, with telehealth as well. See the counties and cities we serve in each state above.",
+      a: "In your home in New Jersey, New York, New Mexico and Idaho, with telehealth as well. The counties and cities we serve in each state are listed under Locations above.",
     },
     {
       q: "Who will work with my child?",
@@ -198,5 +246,5 @@ export const compassAba: Tenant = {
     ["Company", ["Our approach", "FAQ", "Join our team", "Contact us"]],
   ],
   copyrightName: "Compass ABA",
-  previewNote: "The hero and family photos are placeholders; the other photos are from your current site.",
+  previewNote: "Every photo here is from your current site, including the team headshots from your About Us page.",
 };

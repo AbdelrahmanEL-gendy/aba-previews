@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight, Mail, MapPin, Phone, Printer, Quote } from "lucide-react";
 import { asset, getTenant, tenants } from "@/tenants";
-import type { Tenant, Theme } from "@/tenants/types";
+import type { Photo, SectionKey, Tenant, Theme } from "@/tenants/types";
 import { AreaFinder, CallbackForm, MobileMenu } from "../client";
 import { ServiceStack } from "../stack";
 import { Motion } from "../motion";
@@ -110,7 +110,92 @@ function Header({ t }: { t: Tenant }) {
   );
 }
 
+function HeroCopy({ t, size = "lg" }: { t: Tenant; size?: "lg" | "md" }) {
+  const chalk = t.motif === "chalk";
+  return (
+    <>
+      <h1 className={`font-bold ${size === "md" ? "max-w-[15ch] text-[clamp(2.5rem,4.4vw,4.3rem)]" : chalk ? "max-w-[20ch] text-[clamp(2.4rem,4.3vw,4.1rem)]" : "max-w-[15ch] text-[clamp(2.6rem,5vw,4.7rem)]"}`}>
+        {t.hero.lead}{" "}
+        <span className="relative inline-block whitespace-nowrap">
+          {t.hero.highlight}
+          {chalk ? <ChalkUnderline color={t.theme.accent} /> : t.motif === "plain" ? <PlainUnderline color={t.theme.accent} /> : <StepsUnderline />}
+        </span>
+        {t.hero.tail ? ` ${t.hero.tail}` : ""}
+      </h1>
+      <p className="mt-6 max-w-[44ch] text-[1.2rem] leading-relaxed text-on-brand-muted">{t.hero.sub}</p>
+      <div className="mt-8 max-w-[38rem]">
+        <AreaFinder t={t} />
+      </div>
+    </>
+  );
+}
+
+function ProofChip({ t, className = "" }: { t: Tenant; className?: string }) {
+  return (
+    <div className={`rise items-center gap-3 rounded-2xl bg-white px-4 py-3 text-ink shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)] ${className}`}>
+      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent-soft">
+        <Icon name={t.proofs[0].icon} className="size-[1.1rem] text-brand-deep" />
+      </span>
+      <p className="max-w-[16rem] text-[0.95rem] font-semibold leading-tight">{t.proofs[0].label}</p>
+    </div>
+  );
+}
+
+const pos = (p?: Photo) => ({ objectPosition: p?.position ?? "center" });
+
+/* Copy on the brand colour, one large framed photo beside it */
+function HeroSplit({ t }: { t: Tenant }) {
+  const bg = t.hero.background;
+  return (
+    <section id="top" className="on-dark relative isolate overflow-hidden bg-brand text-on-brand">
+      <div className={`grid items-center gap-10 pb-14 pt-8 lg:min-h-[min(54rem,calc(100svh-5rem))] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14 lg:py-14 ${wrap}`}>
+        <div className="order-2 lg:order-1">
+          <HeroCopy t={t} size="md" />
+        </div>
+        <div className="relative order-1 lg:order-2 lg:self-stretch">
+          <div className="relative h-[46svh] overflow-hidden rounded-[2rem] lg:h-full lg:min-h-[36rem]">
+            <img src={asset(bg.src)} alt={bg.alt} className="hero-photo absolute inset-0 size-full object-cover" style={{ objectPosition: bg.position ?? "center" }} fetchPriority="high" />
+          </div>
+          <ProofChip t={t} className="absolute -bottom-5 left-5 hidden lg:-left-8 lg:bottom-10 lg:flex" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* Copy beside a collage of three of the practice's own photos */
+function HeroMosaic({ t }: { t: Tenant }) {
+  const ph = t.hero.photos ?? [];
+  const [a, b, c] = [ph[0] ?? t.hero.background, ph[1], ph[2]];
+  const tile = "relative overflow-hidden rounded-[1.5rem]";
+  return (
+    <section id="top" className="on-dark relative isolate overflow-hidden bg-brand text-on-brand">
+      <div className={`grid items-center gap-10 pb-14 pt-6 lg:min-h-[min(54rem,calc(100svh-5rem))] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:py-14 ${wrap}`}>
+        <div className="order-2 lg:order-1">
+          <HeroCopy t={t} size="md" />
+        </div>
+        <div className="order-1 grid h-[44svh] grid-cols-[1.15fr_1fr] grid-rows-2 gap-3 lg:order-2 lg:h-[min(44rem,78svh)] lg:gap-4">
+          <figure className={`${tile} row-span-2`}>
+            <img src={asset(a.src)} alt={a.alt} className="hero-photo absolute inset-0 size-full object-cover" style={pos(a as Photo)} fetchPriority="high" />
+            {"caption" in a && a.caption && <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/92 px-3 py-1.5 text-[0.85rem] font-semibold text-ink">{a.caption}</figcaption>}
+          </figure>
+          {[b, c].map((p, i) =>
+            p ? (
+              <figure key={p.src} className={tile}>
+                <img src={asset(p.src)} alt={p.alt} className="hero-photo absolute inset-0 size-full object-cover" style={{ ...pos(p), animationDelay: `${0.15 * (i + 1)}s` }} />
+                {p.caption && <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/92 px-3 py-1.5 text-[0.85rem] font-semibold text-ink">{p.caption}</figcaption>}
+              </figure>
+            ) : null,
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Hero({ t }: { t: Tenant }) {
+  if (t.hero.layout === "split") return <HeroSplit t={t} />;
+  if (t.hero.layout === "mosaic") return <HeroMosaic t={t} />;
   const chalk = t.motif === "chalk";
   const bg = t.hero.background;
   return (
@@ -148,26 +233,10 @@ function Hero({ t }: { t: Tenant }) {
       )}
 
       <div className={`relative flex min-h-[min(56rem,calc(100svh-5rem))] flex-col justify-center pb-14 pt-[38svh] lg:pb-20 lg:pt-16 ${wrap}`}>
-        <h1 className={`font-bold ${chalk ? "max-w-[20ch] text-[clamp(2.4rem,4.3vw,4.1rem)]" : "max-w-[15ch] text-[clamp(2.6rem,5vw,4.7rem)]"}`}>
-          {t.hero.lead}{" "}
-          <span className="relative inline-block whitespace-nowrap">
-            {t.hero.highlight}
-            {chalk ? <ChalkUnderline color={t.theme.accent} /> : t.motif === "plain" ? <PlainUnderline color={t.theme.accent} /> : <StepsUnderline />}
-          </span>
-          {t.hero.tail ? ` ${t.hero.tail}` : ""}
-        </h1>
-        <p className="mt-6 max-w-[44ch] text-[1.2rem] leading-relaxed text-on-brand-muted">{t.hero.sub}</p>
-        <div className="mt-8 max-w-[38rem]">
-          <AreaFinder t={t} />
-        </div>
+        <HeroCopy t={t} />
       </div>
 
-      <div className="rise absolute bottom-8 right-8 hidden items-center gap-3 rounded-2xl bg-white px-4 py-3 text-ink shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)] lg:flex">
-        <span className="grid size-9 place-items-center rounded-full bg-accent-soft">
-          <Icon name={t.proofs[0].icon} className="size-[1.1rem] text-brand-deep" />
-        </span>
-        <p className="max-w-[16rem] text-[0.95rem] font-semibold leading-tight">{t.proofs[0].label}</p>
-      </div>
+      <ProofChip t={t} className="absolute bottom-8 right-8 hidden lg:flex" />
     </section>
   );
 }
@@ -175,10 +244,10 @@ function Hero({ t }: { t: Tenant }) {
 function Proofs({ t }: { t: Tenant }) {
   return (
     <section aria-label={`Why families choose ${t.name}`} className="border-b border-line bg-white">
-      <ul className={`grid grid-cols-1 gap-x-10 gap-y-5 py-9 sm:grid-cols-2 lg:grid-cols-3 ${wrap}`}>
+      <ul className={`grid grid-cols-1 gap-x-10 gap-y-5 py-9 sm:grid-cols-2 ${t.hero.layout === "mosaic" && t.proofs.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} ${wrap}`}>
         {/* on desktop the first proof rides on the hero photo chip, so the strip skips it there */}
         {t.proofs.map((p, i) => (
-          <li key={p.label} className={`flex items-center gap-3.5 ${i === 0 ? "lg:hidden" : ""}`}>
+          <li key={p.label} className={`flex items-center gap-3.5 ${i === 0 && t.hero.layout !== "mosaic" ? "lg:hidden" : ""}`}>
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-soft">
               <Icon name={p.icon} className="size-5 text-brand-deep" />
             </span>
@@ -223,7 +292,121 @@ function Services({ t }: { t: Tenant }) {
           <h2 className={`max-w-[18ch] ${h2}`}>{t.services.title}</h2>
           <p className="max-w-[44ch] text-lg text-ink-2">{t.services.intro}</p>
         </div>
-        <ServiceStack items={t.services.items} />
+        {t.services.layout === "grid" ? <ServiceGrid t={t} /> : <ServiceStack items={t.services.items} />}
+      </div>
+    </section>
+  );
+}
+
+function ServiceGrid({ t }: { t: Tenant }) {
+  const n = t.services.items.length;
+  return (
+    <ul className={`grid gap-6 sm:grid-cols-2 ${n % 3 === 0 ? "lg:grid-cols-3" : n === 4 ? "lg:grid-cols-2" : "lg:grid-cols-3"}`}>
+      {t.services.items.map((s) => (
+        <li key={s.id} className="flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-white shadow-[0_1px_0_var(--t-line)]">
+          <figure className="relative overflow-hidden">
+            <img src={asset(s.photo)} alt={s.alt} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+          </figure>
+          <div className="flex flex-1 flex-col p-7">
+            <h3 className="text-[1.45rem] font-semibold leading-tight">{s.title}</h3>
+            <p className="mt-3 flex-1 text-ink-2">{s.body}</p>
+            <a href="#start" className="group mt-6 inline-flex items-center gap-2 font-semibold text-brand-deep">
+              Ask about {s.short.replace(/^([A-Z])(?![A-Z])/, (c) => c.toLowerCase())}
+              <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* A tour of the practice's own space: one large photo, the rest in a tight grid, each with a short caption */
+// 8 tiles fill three full rows on desktop: a 2x2 lead photo, four singles, then a wide one and two singles
+const GALLERY_SPANS = ["col-span-2 row-span-2", "", "", "", "", "md:col-span-2", "", ""];
+function Gallery({ t }: { t: Tenant }) {
+  if (!t.gallery) return null;
+  const g = t.gallery;
+  return (
+    <section id="gallery" className="bg-white">
+      <div className={`py-20 lg:py-28 ${wrap}`}>
+        <div className="mb-12 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+          <div>
+            {g.eyebrow && <p className="mb-3 font-semibold uppercase tracking-[0.12em] text-brand-deep">{g.eyebrow}</p>}
+            <h2 className={`max-w-[18ch] ${h2}`}>{g.title}</h2>
+          </div>
+          <p className="max-w-[44ch] text-lg text-ink-2">{g.intro}</p>
+        </div>
+        <ul className="grid auto-rows-[11rem] grid-cols-2 gap-3 [grid-auto-flow:dense] sm:auto-rows-[13rem] md:grid-cols-4 lg:auto-rows-[15rem] lg:gap-4">
+          {g.items.map((p, i) => (
+            <li key={p.src} className={GALLERY_SPANS[i % 8]}>
+              <figure className="relative size-full overflow-hidden rounded-[var(--radius-card)] bg-soft">
+                <img src={asset(p.src)} alt={p.alt} className="absolute inset-0 size-full object-cover" style={pos(p)} loading="lazy" />
+                {p.caption && (
+                  <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/92 px-3 py-1.5 text-[0.85rem] font-semibold text-ink shadow-sm">{p.caption}</figcaption>
+                )}
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* The founders' own story, in their words */
+function Story({ t }: { t: Tenant }) {
+  if (!t.story) return null;
+  const st = t.story;
+  return (
+    <section id="story" className="bg-accent-soft">
+      <div className={`grid items-center gap-12 py-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20 lg:py-28 ${wrap}`}>
+        <figure className="relative overflow-hidden rounded-[2rem]">
+          <img src={asset(st.photo.src)} alt={st.photo.alt} className="aspect-[4/5] w-full object-cover" style={pos(st.photo)} loading="lazy" />
+          {st.photo.caption && <figcaption className="absolute bottom-4 left-4 rounded-full bg-white/92 px-3.5 py-1.5 text-[0.9rem] font-semibold text-ink">{st.photo.caption}</figcaption>}
+        </figure>
+        <div>
+          {st.eyebrow && <p className="mb-3 font-semibold uppercase tracking-[0.12em] text-brand-deep">{st.eyebrow}</p>}
+          <h2 className={`max-w-[17ch] ${h2}`}>{st.title}</h2>
+          <div className="mt-7 grid max-w-[58ch] gap-5 text-lg text-ink-2">
+            {st.paragraphs.map((x) => (
+              <p key={x.slice(0, 40)}>{x}</p>
+            ))}
+          </div>
+          {st.signoff && (
+            <p className="mt-8 text-lg">
+              <span className="font-display text-[1.35rem] font-semibold">{st.signoff.name}</span>
+              <span className="block text-ink-2">{st.signoff.role}</span>
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Reviews({ t }: { t: Tenant }) {
+  if (!t.reviews) return null;
+  const r = t.reviews;
+  return (
+    <section id="reviews" className="bg-soft">
+      <div className={`py-20 lg:py-28 ${wrap}`}>
+        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+          <h2 className={`max-w-[16ch] ${h2}`}>{r.title}</h2>
+          {r.intro && <p className="max-w-[44ch] text-lg text-ink-2">{r.intro}</p>}
+        </div>
+        <ul className={`mt-12 grid gap-6 ${r.items.length >= 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
+          {r.items.map((q) => (
+            <li key={q.name + q.quote.slice(0, 20)} className="flex flex-col rounded-[var(--radius-card)] bg-white p-8">
+              <Quote aria-hidden className="size-8 text-brand-deep" />
+              <blockquote className="mt-4 flex-1 text-[1.1rem] leading-relaxed">{q.quote}</blockquote>
+              <p className="mt-6 font-semibold">
+                {q.name}
+                {q.detail && <span className="font-normal text-ink-2">, {q.detail}</span>}
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -424,16 +607,29 @@ function Team({ t }: { t: Tenant }) {
           <h2 className={`max-w-[16ch] ${h2}`}>{t.team.title}</h2>
           <p className="max-w-[44ch] text-lg text-ink-2">{t.team.intro}</p>
         </div>
-        <ul className="mt-12 grid grid-cols-2 gap-5 lg:grid-cols-4 lg:gap-6">
+        <ul className={`mt-12 grid grid-cols-2 gap-5 lg:gap-6 ${t.team.people.length % 3 === 0 || t.team.people.length === 5 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
           {t.team.people.map((p) => (
             <li key={p.name}>
               <figure>
-                <div className="overflow-hidden rounded-[var(--radius-card)] bg-line">
-                  {p.photo && <img src={asset(p.photo)} alt={p.alt ?? p.name} className="aspect-[4/5] w-full object-cover" loading="lazy" />}
-                </div>
+                {t.team!.style === "round" ? (
+                  <div className="overflow-hidden rounded-[var(--radius-card)] bg-white p-5 sm:p-8">
+                    {p.photo ? (
+                      <img src={asset(p.photo)} alt={p.alt ?? p.name} className="mx-auto aspect-square w-full max-w-[15rem] object-contain" loading="lazy" />
+                    ) : (
+                      <span aria-hidden className="mx-auto grid aspect-square w-full max-w-[15rem] place-items-center rounded-full bg-brand font-display text-[2.6rem] font-bold text-on-brand">
+                        {p.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
+                      </span>
+                    )}
+                  </div>
+                ) : (
+                  <div className="overflow-hidden rounded-[var(--radius-card)] bg-line">
+                    {p.photo && <img src={asset(p.photo)} alt={p.alt ?? p.name} className="aspect-[4/5] w-full object-cover" loading="lazy" />}
+                  </div>
+                )}
                 <figcaption className="mt-4">
                   <p className="font-display text-[1.2rem] font-semibold leading-tight tracking-tight">{p.name}</p>
                   <p className="mt-1 text-ink-2">{p.role}</p>
+                  {p.bio && <p className="mt-2.5 text-[0.98rem] leading-relaxed text-ink-2">{p.bio}</p>}
                 </figcaption>
               </figure>
             </li>
@@ -569,6 +765,23 @@ function Footer({ t }: { t: Tenant }) {
   );
 }
 
+const SECTIONS: Record<SectionKey, (p: { t: Tenant }) => React.ReactNode> = {
+  proofs: Proofs,
+  approach: Approach,
+  values: Values,
+  services: Services,
+  gallery: Gallery,
+  story: Story,
+  how: How,
+  voice: Voice,
+  where: Where,
+  team: Team,
+  reviews: Reviews,
+  faq: Faq,
+  start: Start,
+};
+const DEFAULT_ORDER: SectionKey[] = ["proofs", "approach", "gallery", "values", "services", "how", "story", "voice", "where", "team", "reviews", "faq", "start"];
+
 export default async function TenantPage({ params }: Props) {
   const t = getTenant((await params).slug);
   if (!t) notFound();
@@ -583,16 +796,10 @@ export default async function TenantPage({ params }: Props) {
       <Header t={t} />
       <main id="main">
         <Hero t={t} />
-        <Proofs t={t} />
-        <Approach t={t} />
-        <Values t={t} />
-        <Services t={t} />
-        <How t={t} />
-        <Voice t={t} />
-        <Where t={t} />
-        <Team t={t} />
-        <Faq t={t} />
-        <Start t={t} />
+        {(t.order ?? DEFAULT_ORDER).map((k) => {
+          const S = SECTIONS[k];
+          return <S key={k} t={t} />;
+        })}
       </main>
       <Footer t={t} />
       <Motion />

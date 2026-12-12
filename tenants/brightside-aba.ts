@@ -5,12 +5,17 @@ import type { Tenant } from "./types";
 // /florida-aba-therapy-service-areas-brightside-aba, /aba-therapy-tampa-fl (Riverview), /lakeland,
 // /aba-therapy-in-sun-city-center-fl, /aba-therapy-in-bradenton-fl, /aba-therapy-oldsmar-fl,
 // /aba-therapy-virginia, /aba-therapy-fayetteville-nc, /careers, /meet-our-staff, /blog, /contact,
-// /brightside-gallery and /aba-therapy-graduation-wall. Also read, but not used because the homepage
-// and menu don't list them: /new-jersey, /nebraska-aba-therapy, /aba-therapy-in-orlando-fl,
-// /aba-therapy-in-colorado-springs-colorado and the New Mexico "coming soon" page.
-// The homepage and menu name Florida, Virginia and North Carolina, so this preview uses those.
-// Service copy is condensed from their own service pages. Parent reviews on their homepage are not quoted.
-// Photos marked "(placeholder photo)" are free Unsplash images; the rest are from their own gallery.
+// /brightside-gallery, /aba-therapy-graduation-wall, /what-parents-say-about-us and /our-parents-love-us.
+// Also read, but not used because the homepage and menu don't list them: /new-jersey,
+// /nebraska-aba-therapy, /aba-therapy-in-orlando-fl, /aba-therapy-in-colorado-springs-colorado and the
+// New Mexico "coming soon" page. The homepage and menu name Florida, Virginia and North Carolina.
+// Service copy is condensed from their own service pages. The story is their Our Mission page, lightly
+// trimmed. Reviews are quoted word for word: names from /what-parents-say-about-us, the "Father in
+// Riverview, FL" style labels from /our-parents-love-us.
+// Every photo is their own, from their gallery, graduation wall and homepage. The sensory gym with the
+// hexagon ceiling lights and the pink climbing wall appear in their "Riverview, FL Center Walkthrough"
+// video thumbnail, so only those are captioned as Riverview. Team is left out: /meet-our-staff names
+// only Ashley Mohr, with no headshot.
 
 const t = (p: string) => `/t/brightside-aba/${p}`;
 
@@ -57,14 +62,15 @@ export const brightsideAba: Tenant = {
   ],
 
   hero: {
+    layout: "split",
+    // Homepage banner: "Evolution from Support to Independence"
     lead: "From support to",
     highlight: "independence",
-    sub: "Personalized ABA therapy for children with autism, at home, at school and in our centers across Florida, Virginia and North Carolina.",
+    sub: "Personalized one-on-one ABA therapy for children with autism, at home, at school and in our centers across Florida, Virginia and North Carolina.",
     background: {
-      src: t("hero-dad-blocks.webp"),
-      alt: "A father and his son building with colorful blocks on a living room rug (placeholder photo)",
-      position: "78% 40%",
-      mobilePosition: "62% 40%",
+      src: t("hero-slide.webp"),
+      alt: "A smiling boy sitting at the bottom of the green slide in the sensory gym at a Brightside center",
+      position: "50% 22%",
     },
     finderTitle: "Find care near you",
   },
@@ -91,10 +97,67 @@ export const brightsideAba: Tenant = {
     { icon: "pin", label: "Serving Florida, Virginia and North Carolina" },
   ],
 
+  gallery: {
+    eyebrow: "Brightside gallery",
+    title: "A sneak peek inside our centers",
+    intro: "We're all about transparency, in your child's journey and in how we do ABA therapy. This is where the work happens: the sensory gym, the climbing wall, the swings and the quiet corners in between.",
+    items: [
+      {
+        src: t("gallery-hug.webp"),
+        alt: "A therapist in a pink Brightside shirt holding a boy who hugs him in front of the green climbing wall",
+        caption: "A big hug at the climbing wall",
+        position: "50% 30%",
+      },
+      {
+        src: t("gallery-climbing-wall.webp"),
+        alt: "A boy holding the ropes of a swing in front of the pink climbing wall at the Riverview center",
+        caption: "The pink climbing wall",
+        position: "50% 28%",
+      },
+      {
+        src: t("gallery-pod-swing.webp"),
+        alt: "A boy in a Sonic shirt sitting in a blue pod swing and holding up a peace sign",
+        caption: "The pod swing",
+        position: "50% 32%",
+      },
+      {
+        src: t("gallery-bean-bags.webp"),
+        alt: "A smiling girl peeking out from between big green bean bags",
+        caption: "Hiding in the bean bags",
+        position: "50% 50%",
+      },
+      {
+        src: t("gallery-nest-swing.webp"),
+        alt: "A corner of the sensory gym with hexagon ceiling lights, a nest swing, a ladder and a hot air balloon cutout",
+        caption: "Sensory gym, Riverview",
+        position: "50% 60%",
+      },
+      {
+        src: t("gallery-play-houses.webp"),
+        alt: "Two little play houses, a painted tree, a blue slide and a yellow and white hot air balloon cutout in a play room",
+        caption: "Play houses and a slide",
+        position: "50% 60%",
+      },
+      {
+        src: t("gallery-soft-corner.webp"),
+        alt: "A pink foam sofa with a flower cushion on an orange checkered rug",
+        caption: "A soft, quiet corner",
+        position: "50% 62%",
+      },
+      {
+        src: t("gallery-spinner.webp"),
+        alt: "A boy sitting on a blue spinning seat on the carpet, with the pink and yellow striped wall behind him",
+        caption: "On the spinning seat",
+        position: "50% 50%",
+      },
+    ],
+  },
+
   approach: {
+    // Homepage, "What Makes us Different?"
     title: "Every child shines in their own spotlight",
     body: "Our ABA therapy services are intentionally focused on a select number of children, so each one gets a personalized plan. We don't believe in a one-size-fits-all approach. We believe in focused attention, care tailored to your child, and clear communication with you at every step.",
-    photo: { src: t("graduate.webp"), alt: "A smiling young boy in a blue graduation cap and gown in front of the pink and yellow striped wall at a Brightside center" },
+    photo: { src: t("approach-smile.webp"), alt: "A boy in a Marvel shirt lying on the carpet and laughing, a foam building piece in his hand" },
     points: [
       ["You review the plan first", "After the initial treatment plan is written, we send it to you to review and sign off, so you are comfortable with it before therapy starts."],
       ["A BCBA in the session every week", "Your child's BCBA supervisor joins a session at least once a week to observe and adjust the program."],
@@ -104,7 +167,9 @@ export const brightsideAba: Tenant = {
   },
 
   services: {
-    title: "Therapy where your child learns best",
+    layout: "stack",
+    // Sun City Center page: "a treatment plan that meets your child where they are"
+    title: "Care that meets your child where they are",
     intro: "Center-based, in-home, in-school or a mix. Options depend on your location, and we walk you through them on the first call.",
     items: [
       {
@@ -112,55 +177,71 @@ export const brightsideAba: Tenant = {
         short: "Center-based ABA",
         title: "Full-day programs in our centers",
         body: "For children ages 1 to 8. A structured day with peers, where your child can practice social skills and follow a schedule like school's, building the confidence for a smooth move into a mainstream classroom.",
-        photo: t("sensory-gym.webp"),
-        alt: "A smiling boy hanging from a bar in the sensory gym at a Brightside center",
+        photo: t("svc-center.webp"),
+        alt: "A smiling boy hanging from a wooden bar in front of a hot air balloon mural at a Brightside center",
       },
       {
         id: "home",
         short: "In-home ABA",
         title: "Therapy in the comfort of home",
         body: "Your BCBA writes a treatment plan and we match your child with a behavior technician who suits them. Both come to the first session, then your BCBA visits weekly to supervise and adjust the program.",
-        photo: t("home-blocks.webp"),
-        alt: "A father and son building a tower of colorful sticks on a living room rug (placeholder photo)",
+        photo: t("svc-home.webp"),
+        alt: "Two boys building with foam pieces on an alphabet mat while their therapist sits with them",
       },
       {
         id: "hybrid",
         short: "Hybrid ABA",
         title: "A mix of home and center",
         body: "Some children go to school for half the day and join our center for the second half. Others need mornings at the center and sessions at home. We plan around your child and your family's schedule.",
-        photo: t("floor-play.webp"),
-        alt: "A boy lying on a play mat and laughing, holding foam building pieces",
+        photo: t("svc-hybrid.webp"),
+        alt: "A boy in a white shirt smiling up at the camera at a Brightside center",
       },
       {
         id: "school",
         short: "In-school ABA",
         title: "Support in your child's school",
         body: "Individualized support in your child's classroom, for success both academically and socially. We help with the details, like the school's permission for an outside therapy team and your insurance coverage.",
-        photo: t("schoolwork.webp"),
-        alt: "A father helping his son with schoolwork at a table (placeholder photo)",
+        photo: t("svc-school.webp"),
+        alt: "A boy working at the Circle Time board with his therapist at a Brightside center",
       },
       {
         id: "speech-ot",
         short: "Speech and OT",
         title: "Speech and occupational therapy under one roof",
         body: "Our Riverview and Sun City Center centers host speech and occupational therapy providers who work closely with our team, so your child can receive more than one therapy in the same place. When clinically recommended, it becomes part of the ABA plan.",
-        photo: t("fine-motor.webp"),
-        alt: "A young boy fitting small colored blocks together in his hands (placeholder photo)",
+        photo: t("svc-speech-ot.webp"),
+        alt: "A therapist in a pink Brightside shirt smiling beside a boy working at a table",
       },
       {
         id: "parents",
         short: "Parent training",
         title: "Parent training and support",
         body: "Your BCBA meets with you regularly to talk through your child's progress and your questions. You learn what your child is working on and how to use those skills at home when the behavior technician isn't there.",
-        photo: t("reading.webp"),
-        alt: "A father reading a book with his son on the couch (placeholder photo)",
+        photo: t("svc-parents.webp"),
+        alt: "A graduate in a blue cap and gown holding his ABA therapy diploma with his mom and dad at the graduation wall",
       },
     ],
   },
 
+  // Our Mission page, in their words (trimmed, and the em dashes taken out)
+  story: {
+    eyebrow: "Our mission",
+    title: "Why we focus on the Brightside",
+    paragraphs: [
+      "As professionals in the field for over a decade, we understand how overwhelming an autism diagnosis can be. Whether your child has recently been diagnosed or you've been navigating this journey for a while, the options can feel endless and the process daunting.",
+      "From the very first phone call, we strive to provide that personal care for you and your child. Our office staff, BCBAs and behavior technicians all share the same mission: to do whatever we can to help your child make progress while maintaining clear communication with you.",
+      "We don't just see the progress they make today. We see the future they deserve: a life where they can confidently navigate the world, embrace their unique strengths, and live with fulfillment and happiness.",
+    ],
+    photo: {
+      src: t("story-graduate.webp"),
+      alt: "A young graduate in a blue cap and gown in front of the pink and yellow striped wall at a Brightside center",
+      caption: "Graduation day",
+    },
+  },
+
   steps: {
     title: "From first call to first session",
-    intro: "We have refined each step over the years, so getting started is one less thing for your family to keep track of.",
+    intro: "We have tweaked each step over the years, so getting started is one less thing for your family to keep track of. Quick question on a busy day? Text us.",
     items: [
       { title: "Call or text us", body: "Call 1-877-276-0626 or text 848-213-0797. We explain our services, verify your insurance benefits and review your child's diagnosis." },
       { title: "BCBA assessment", body: "After the intake paperwork, an assessment specialist evaluates your child to set the goals for the next 6 months." },
@@ -177,14 +258,36 @@ export const brightsideAba: Tenant = {
       lines: ["2906 S. Falkenburg Rd.", "Riverview, FL 33578"],
     },
     extra: "Options depend on where you live. Some areas have center-based and in-home therapy, others in-home only, and a Bradenton center is coming soon. Call or text and we'll tell you what's available near you.",
-    photo: { src: t("center.webp"), alt: "The sensory gym at a Brightside center, with a hot air balloon mural, a climbing wall and a slide" },
+    photo: {
+      src: t("where-gym.webp"),
+      alt: "The sensory gym at the Riverview center, with hexagon ceiling lights, a climbing frame, rope swings and colorful soft mats",
+    },
   },
 
-  voice: {
-    quote: "We don't just see the progress they make today. We see the future they deserve.",
-    name: "Brightside ABA",
-    role: "from our mission",
+  // Quoted word for word from /what-parents-say-about-us; the detail labels are from /our-parents-love-us
+  reviews: {
+    title: "What parents say about us",
+    intro: "Families in Riverview and Lakeland, in their own words.",
+    items: [
+      {
+        quote: "The therapists have become more than just professionals; they’re partners who celebrate every victory with us. Their warmth and encouragement make each step forward feel like a leap towards a brighter future.",
+        name: "Anthony Sabatino",
+        detail: "Father in Riverview, FL",
+      },
+      {
+        quote: "This facility has been nothing short of amazing for my son. The communication with the therapists and what they are working on with him has been such a big help in how I navigate with him in my parenting. They have been so helpful and I noticed a big change in my son within 6 months of him being there.",
+        name: "Stacy Jackson",
+        detail: "Mom in Riverview, FL",
+      },
+      {
+        quote: "They have met all our expectations from the very first call, initial evaluation, working with our insurance, scheduling, billing, our son's RBT and BCBA. They have always gone above and beyond working with our goals, concerns, scheduling difficulties, etc.",
+        name: "Quoc Le",
+        detail: "Father in Lakeland, FL",
+      },
+    ],
   },
+
+  order: ["proofs", "gallery", "services", "story", "approach", "how", "where", "reviews", "faq", "start"],
 
   faqs: [
     {
@@ -212,6 +315,10 @@ export const brightsideAba: Tenant = {
       a: "Goals are personal to your child. Common ones include expressive and receptive language, potty training, food tolerance, school readiness, social skills, self care, community safety and reducing behaviors such as eloping.",
     },
     {
+      q: "What happens when my child graduates?",
+      a: "Graduation means your child has met all the goals set in their initial assessment, a milestone we celebrate with every family. You can meet some of our recent graduates on our Graduation Wall.",
+    },
+    {
       q: "Can I text instead of calling?",
       a: "Yes. Our dedicated text line, 848-213-0797, is there for quick questions during your busy day.",
     },
@@ -227,8 +334,8 @@ export const brightsideAba: Tenant = {
   footer: [
     ["Services", ["Center-based ABA", "In-home ABA", "Hybrid ABA", "In-school ABA", "Parent training"]],
     ["Locations", ["Riverview, FL", "Sun City Center, FL", "Lakeland, FL", "Bradenton, FL", "Virginia Beach, VA", "Fayetteville, NC"]],
-    ["About", ["Our mission", "What is ABA therapy", "Graduation wall", "Meet our staff", "Careers", "Blog", "Contact"]],
+    ["About", ["Our mission", "What is ABA therapy", "Graduation wall", "What parents say", "Meet our staff", "Careers", "Blog", "Contact"]],
   ],
   copyrightName: "Brightside ABA",
-  previewNote: "Photos marked as placeholders are free stock images; the rest are from your own gallery.",
+  previewNote: "Every photo here is your own, from your gallery, graduation wall and homepage. The words come from your own pages, and the parent quotes are copied exactly from your What Parents Say page.",
 };
