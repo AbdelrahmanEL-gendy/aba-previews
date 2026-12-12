@@ -114,7 +114,7 @@ function HeroCopy({ t, size = "lg" }: { t: Tenant; size?: "lg" | "md" }) {
   const chalk = t.motif === "chalk";
   return (
     <>
-      <h1 className={`font-bold ${size === "md" ? "max-w-[15ch] text-[clamp(2.5rem,4.4vw,4.3rem)]" : chalk ? "max-w-[20ch] text-[clamp(2.4rem,4.3vw,4.1rem)]" : "max-w-[15ch] text-[clamp(2.6rem,5vw,4.7rem)]"}`}>
+      <h1 className={`font-bold ${size === "md" ? "max-w-[15ch] text-[clamp(2.5rem,4.4vw,4.3rem)]" : chalk ? "max-w-[20ch] text-[clamp(2.4rem,4.3vw,4.1rem)]" : "max-w-[19ch] text-[clamp(2.6rem,5vw,4.7rem)]"}`}>
         {t.hero.lead}{" "}
         <span className="relative inline-block whitespace-nowrap">
           {t.hero.highlight}
@@ -127,17 +127,6 @@ function HeroCopy({ t, size = "lg" }: { t: Tenant; size?: "lg" | "md" }) {
         <AreaFinder t={t} />
       </div>
     </>
-  );
-}
-
-function ProofChip({ t, className = "" }: { t: Tenant; className?: string }) {
-  return (
-    <div className={`rise items-center gap-3 rounded-2xl bg-white px-4 py-3 text-ink shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)] ${className}`}>
-      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent-soft">
-        <Icon name={t.proofs[0].icon} className="size-[1.1rem] text-brand-deep" />
-      </span>
-      <p className="max-w-[16rem] text-[0.95rem] font-semibold leading-tight">{t.proofs[0].label}</p>
-    </div>
   );
 }
 
@@ -156,7 +145,6 @@ function HeroSplit({ t }: { t: Tenant }) {
           <div className="relative h-[46svh] overflow-hidden rounded-[2rem] lg:h-full lg:min-h-[36rem]">
             <img src={asset(bg.src)} alt={bg.alt} className="hero-photo absolute inset-0 size-full object-cover" style={{ objectPosition: bg.position ?? "center" }} fetchPriority="high" />
           </div>
-          <ProofChip t={t} className="absolute -bottom-5 left-5 hidden lg:-left-8 lg:bottom-10 lg:flex" />
         </div>
       </div>
     </section>
@@ -235,8 +223,6 @@ function Hero({ t }: { t: Tenant }) {
       <div className={`relative flex min-h-[min(56rem,calc(100svh-5rem))] flex-col justify-center pb-14 pt-[38svh] lg:pb-20 lg:pt-16 ${wrap}`}>
         <HeroCopy t={t} />
       </div>
-
-      <ProofChip t={t} className="absolute bottom-8 right-8 hidden lg:flex" />
     </section>
   );
 }
@@ -244,10 +230,9 @@ function Hero({ t }: { t: Tenant }) {
 function Proofs({ t }: { t: Tenant }) {
   return (
     <section aria-label={`Why families choose ${t.name}`} className="border-b border-line bg-white">
-      <ul className={`grid grid-cols-1 gap-x-10 gap-y-5 py-9 sm:grid-cols-2 ${t.hero.layout === "mosaic" && t.proofs.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} ${wrap}`}>
-        {/* on desktop the first proof rides on the hero photo chip, so the strip skips it there */}
-        {t.proofs.map((p, i) => (
-          <li key={p.label} className={`flex items-center gap-3.5 ${i === 0 && t.hero.layout !== "mosaic" ? "lg:hidden" : ""}`}>
+      <ul className={`grid grid-cols-1 gap-x-10 gap-y-5 py-9 sm:grid-cols-2 ${t.proofs.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} ${wrap}`}>
+                {t.proofs.map((p) => (
+          <li key={p.label} className="flex items-center gap-3.5">
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-soft">
               <Icon name={p.icon} className="size-5 text-brand-deep" />
             </span>
