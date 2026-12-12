@@ -11,8 +11,10 @@ const BG = {
   start: { band: "brand", panel: "white", deep: "deep", center: "soft" },
   footer: { deep: "deep", light: "white", brand: "brand" },
 };
-// Beyond ABA is in a live conversation (Jon): keep the ending he has already seen.
-const KEEP = { "beyond-aba": { how: "stairs", faq: "split", start: "band", footer: "deep", faqCopy: 0 } };
+// Previews already sent to their owners keep the original ending they saw. Only unsent previews vary.
+const ORIGINAL = { how: "stairs", faq: "split", start: "band", footer: "deep", faqCopy: 0 };
+const SENT = ["next-level-aba", "aba-therapy-partners", "beyond-aba", "epicenter-aba", "compass-aba", "brightside-aba"];
+const KEEP = Object.fromEntries(SENT.map((s) => [s, ORIGINAL]));
 
 const tenants = readdirSync("tenants").filter((f) => f.endsWith(".ts") && !["types.ts", "index.ts", "endings.ts"].includes(f)).map((f) => {
   const src = readFileSync(`tenants/${f}`, "utf8");
@@ -49,7 +51,7 @@ for (const t of tenants.filter((t) => !KEEP[t.slug])) {
   let best = null, bestScore = -Infinity;
   for (const c of combos) {
     if (!ok(t, c)) continue;
-    const others = Object.values(out);
+    const others = Object.entries(out).filter(([k]) => !KEEP[k]).map(([, v]) => v).concat([ORIGINAL]);
     const minD = others.length ? Math.min(...others.map((o) => dist(o, c))) : 4;
     if (minD === 0) continue;
     const load = ["how", "faq", "start", "footer"].reduce((a, k) => a + (used[k][c[k]] || 0), 0);

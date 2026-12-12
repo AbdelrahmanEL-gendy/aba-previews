@@ -62,15 +62,16 @@ export const archesAba: Tenant = {
   ],
 
   hero: {
-    layout: "split",
+    layout: "full",
     // Their banners: "EQUIP YOUR CHILD" and "EQUIPPED TO THRIVE"
     lead: "Equip your child to",
     highlight: "thrive",
     sub: "Full-time, one-on-one ABA therapy for children with autism ages 2 to 6, at our clinic in Covington. Serving families across the Northshore and Greater New Orleans.",
     background: {
-      src: t("hero-ball.jpg"),
+      src: t("hero-ball-r.jpg"),
       alt: "A laughing young boy stretching backwards over a blue therapy ball in a bright playroom",
-      position: "28% 50%",
+      position: "70% 45%",
+      mobilePosition: "80% 45%",
     },
     finderTitle: "Where our families come from",
   },

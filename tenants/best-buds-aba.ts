@@ -61,15 +61,16 @@ export const bestBudsAba: Tenant = {
   ],
 
   hero: {
-    layout: "split",
+    layout: "full",
     // Their mission line, from the homepage and Who We Are
     lead: "Everyone needs a",
     highlight: "Best Bud",
     sub: "In-home ABA therapy for children with autism in Nevada and Colorado, with personalized care, meaningful progress and real support for your whole family. No waitlist.",
     background: {
-      src: t("hero-home.jpg"),
+      src: t("hero-home-r.jpg"),
       alt: "A young boy choosing toys from a shelf in a bright playroom at home (placeholder photo)",
-      position: "45% 50%",
+      position: "60% 40%",
+      mobilePosition: "62% 40%",
     },
     finderTitle: "Where we provide care",
   },
