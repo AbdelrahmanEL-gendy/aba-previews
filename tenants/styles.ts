@@ -18,7 +18,6 @@ export const STYLES: Record<string, StyleName> = {
   "monark-aba": "playful",
   // crisp: modern clinical, tight type, small corners, square badges
   "magnet-aba": "crisp",
-  "rightway-aba": "crisp",
   "edenpath-aba": "crisp",
   // arch: warm and organic, feature photos in arch frames
   "arches-aba": "arch",

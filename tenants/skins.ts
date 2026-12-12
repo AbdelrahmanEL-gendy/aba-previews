@@ -11,7 +11,6 @@ export const SKIN_OF: Record<string, SkinName> = {
   "connect-aba": "nestling",
   "best-buds-aba": "bloomtalk",
   "sunshine-aba": "bloomtalk",
-  "rightway-aba": "healyra",
   "ahead-aba": "psychologist",
   "aba-path": "atlas",
   "avenues-aba": "atlas",

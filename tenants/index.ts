@@ -4,7 +4,6 @@ import { brightsideAba } from "./brightside-aba";
 import { compassAba } from "./compass-aba";
 import { epicenterAba } from "./epicenter-aba";
 import { nextLevelAba } from "./next-level-aba";
-import { rightwayAba } from "./rightway-aba";
 import { bestBudsAba } from "./best-buds-aba";
 import { evergreenAba } from "./evergreen-aba";
 import { monarkAba } from "./monark-aba";
@@ -20,7 +19,7 @@ import { avenuesAba } from "./avenues-aba";
 import { sunshineAba } from "./sunshine-aba";
 import type { Tenant } from "./types";
 
-export const tenants: Tenant[] = [nextLevelAba, abaTherapyPartners, beyondAba, epicenterAba, brightsideAba, compassAba, rightwayAba, bestBudsAba, evergreenAba, monarkAba, amazeAba, magnetAba, archesAba, aheadAba, edenpathAba, abaPath, admireAba, connectAba, avenuesAba, sunshineAba];
+export const tenants: Tenant[] = [nextLevelAba, abaTherapyPartners, beyondAba, epicenterAba, brightsideAba, compassAba, bestBudsAba, evergreenAba, monarkAba, amazeAba, magnetAba, archesAba, aheadAba, edenpathAba, abaPath, admireAba, connectAba, avenuesAba, sunshineAba];
 
 export const getTenant = (slug: string) => tenants.find((t) => t.slug === slug);
 

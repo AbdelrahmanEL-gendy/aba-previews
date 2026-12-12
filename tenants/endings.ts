@@ -45,7 +45,6 @@ export const ENDINGS: Record<string, Endings> = {
   "magnet-aba": {how: "timeline", faq: "aside", start: "deep", footer: "brand", faqCopy: 1},
   "monark-aba": {how: "ledger", faq: "cards", start: "panel", footer: "deep", faqCopy: 2},
   "next-level-aba": {how: "stairs", faq: "split", start: "band", footer: "deep", faqCopy: 0},
-  "rightway-aba": {how: "ledger", faq: "open", start: "center", footer: "light", faqCopy: 3},
   "sunshine-aba": {how: "rail", faq: "aside", start: "center", footer: "brand", faqCopy: 4},
 };
 
