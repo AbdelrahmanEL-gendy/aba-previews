@@ -34,7 +34,7 @@ const frame = "rounded-[2rem] bg-[color-mix(in_oklab,var(--t-accent)_13%,white)]
 const card = "rounded-[1.5rem] border-[3px] border-[color-mix(in_oklab,var(--t-accent)_10%,white)] bg-white";
 /* Tinted square tile for icons and step numbers; white sits on the deep brand end */
 const tile =
-  "grid shrink-0 place-items-center rounded-[1rem] bg-[linear-gradient(150deg,color-mix(in_oklab,var(--t-brand-deep)_66%,var(--t-accent)),var(--t-brand-deep))] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_0_0_4px_color-mix(in_oklab,var(--t-accent)_14%,white)]";
+  "grid shrink-0 place-items-center rounded-[1rem] bg-[linear-gradient(150deg,color-mix(in_oklab,var(--t-brand-deep)_80%,white),var(--t-brand-deep))] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_0_0_4px_color-mix(in_oklab,var(--t-accent)_14%,white)]";
 const accentCard =
   "rounded-[1.75rem] bg-accent bg-[linear-gradient(140deg,color-mix(in_oklab,var(--t-accent)_52%,white),var(--t-accent)_80%)] text-on-accent shadow-[0_0_0_5px_color-mix(in_oklab,var(--t-accent)_22%,white)]";
 const btnAccent =
@@ -729,7 +729,8 @@ function Footer({ t }: { t: Tenant }) {
       </div>
       <div
         aria-hidden
-        className="pointer-events-none relative -mb-[0.24em] mt-4 select-none whitespace-nowrap text-center font-display text-[clamp(3.5rem,15.5vw,15rem)] font-medium leading-[1] tracking-[-0.05em] text-white/75"
+        className="pointer-events-none relative -mb-[0.24em] mt-4 select-none whitespace-nowrap text-center font-display font-medium leading-[1] tracking-[-0.05em] text-white/75"
+        style={{ fontSize: `clamp(2.5rem, ${Math.min(15.5, 165 / Math.max(t.name.length, 1)).toFixed(2)}vw, 15rem)` }}
       >
         {t.name}
       </div>

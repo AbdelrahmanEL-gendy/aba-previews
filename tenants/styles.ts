@@ -5,6 +5,26 @@
 export type StyleName = "soft" | "editorial" | "playful" | "crisp" | "arch";
 
 export const STYLES: Record<string, StyleName> = {
+  "hidden-light-aba": "arch",
+  "steps-bh": "soft",
+  "crown-aba": "playful",
+  "social-circle-aba": "crisp",
+  "path-2-potential": "soft",
+  "progressive-aba": "crisp",
+  "steinberg-aba": "editorial",
+  "enc-aba": "soft",
+  "seacoast-aba": "arch",
+  "belay-on-aba": "crisp",
+  "prince-aba": "playful",
+  "key-steps-aba": "editorial",
+  "breakthrough-aba": "editorial",
+  "social-space-aba": "crisp",
+  "therapy-smarts": "crisp",
+  "lama-therapy": "soft",
+  "basics-aba": "soft",
+  "aba-helps": "editorial",
+  "brite-aba": "playful",
+  "hummingbird-aba": "arch",
   // soft: the original rounded look, made consistent
   "admire-aba": "soft",
   "amaze-aba": "soft",

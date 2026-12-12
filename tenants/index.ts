@@ -17,9 +17,29 @@ import { admireAba } from "./admire-aba";
 import { connectAba } from "./connect-aba";
 import { avenuesAba } from "./avenues-aba";
 import { sunshineAba } from "./sunshine-aba";
+import { hummingbirdAba } from "./hummingbird-aba";
+import { briteAba } from "./brite-aba";
+import { abaHelps } from "./aba-helps";
+import { basicsAba } from "./basics-aba";
+import { lamaTherapy } from "./lama-therapy";
+import { therapySmarts } from "./therapy-smarts";
+import { socialSpaceAba } from "./social-space-aba";
+import { breakthroughAba } from "./breakthrough-aba";
+import { keyStepsAba } from "./key-steps-aba";
+import { princeAba } from "./prince-aba";
+import { belayOnAba } from "./belay-on-aba";
+import { seacoastAba } from "./seacoast-aba";
+import { encAba } from "./enc-aba";
+import { steinbergAba } from "./steinberg-aba";
+import { progressiveAba } from "./progressive-aba";
+import { path2Potential } from "./path-2-potential";
+import { socialCircleAba } from "./social-circle-aba";
+import { crownAba } from "./crown-aba";
+import { stepsBh } from "./steps-bh";
+import { hiddenLightAba } from "./hidden-light-aba";
 import type { Tenant } from "./types";
 
-export const tenants: Tenant[] = [nextLevelAba, abaTherapyPartners, beyondAba, epicenterAba, brightsideAba, compassAba, bestBudsAba, evergreenAba, monarkAba, amazeAba, magnetAba, archesAba, aheadAba, edenpathAba, abaPath, admireAba, connectAba, avenuesAba, sunshineAba];
+export const tenants: Tenant[] = [nextLevelAba, abaTherapyPartners, beyondAba, epicenterAba, brightsideAba, compassAba, bestBudsAba, evergreenAba, monarkAba, amazeAba, magnetAba, archesAba, aheadAba, edenpathAba, abaPath, admireAba, connectAba, avenuesAba, sunshineAba, hummingbirdAba, briteAba, abaHelps, basicsAba, lamaTherapy, therapySmarts, socialSpaceAba, breakthroughAba, keyStepsAba, princeAba, belayOnAba, seacoastAba, encAba, steinbergAba, progressiveAba, path2Potential, socialCircleAba, crownAba, stepsBh, hiddenLightAba];
 
 export const getTenant = (slug: string) => tenants.find((t) => t.slug === slug);
 
