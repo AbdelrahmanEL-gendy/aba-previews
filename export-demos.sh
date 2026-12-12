@@ -13,8 +13,8 @@ rm -rf "$DEST/aba-kit"
 mkdir -p "$DEST/aba-kit"
 cp -r out/_next "$DEST/aba-kit/_next"
 cp -r out/t "$DEST/aba-kit/t"
-for slug in $(ls tenants | grep -v -e index.ts -e types.ts -e endings.ts -e styles.ts | sed 's/\.ts$//'); do
+for slug in $(ls tenants | grep -v -e index.ts -e types.ts -e endings.ts -e styles.ts -e skins.ts | sed 's/\.ts$//'); do
   rm -rf "$DEST/$slug"
   cp -r "out/$slug" "$DEST/$slug"
 done
-echo "Copied into $DEST: aba-kit/ and $(ls tenants | grep -v -e index.ts -e types.ts -e endings.ts -e styles.ts | sed 's/\.ts$//' | tr '\n' ' ')"
+echo "Copied into $DEST: aba-kit/ and $(ls tenants | grep -v -e index.ts -e types.ts -e endings.ts -e styles.ts -e skins.ts | sed 's/\.ts$//' | tr '\n' ' ')"

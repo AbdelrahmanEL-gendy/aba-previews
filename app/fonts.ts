@@ -8,11 +8,11 @@ export const body = Atkinson_Hyperlegible_Next({
 });
 
 const lexend = Lexend({ subsets: ["latin"], variable: "--ff-display", weight: ["500", "600", "700"], display: "swap" });
-const poppins = Poppins({ subsets: ["latin"], variable: "--ff-display", weight: ["500", "600", "700"], display: "swap" });
+const poppins = Poppins({ subsets: ["latin"], variable: "--ff-display", weight: ["500", "600", "700"], style: ["normal", "italic"], display: "swap" });
 
 const nunito = Nunito({ subsets: ["latin"], variable: "--ff-display", weight: ["600", "700", "800"], display: "swap" });
 const fredoka = Fredoka({ subsets: ["latin"], variable: "--ff-display", weight: ["500", "600", "700"], display: "swap" });
-const outfit = Outfit({ subsets: ["latin"], variable: "--ff-display", weight: ["500", "600", "700"], display: "swap" });
+const outfit = Outfit({ subsets: ["latin"], variable: "--ff-display", weight: ["400", "500", "600", "700"], display: "swap" });
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--ff-display", weight: ["500", "600", "700"], display: "swap" });
 const quicksand = Quicksand({ subsets: ["latin"], variable: "--ff-display", weight: ["500", "600", "700"], display: "swap" });
 const dmsans = DM_Sans({ subsets: ["latin"], variable: "--ff-display", weight: ["500", "600", "700"], display: "swap" });
