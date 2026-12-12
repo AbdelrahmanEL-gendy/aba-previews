@@ -181,7 +181,50 @@ function HeroMosaic({ t }: { t: Tenant }) {
   );
 }
 
+/* Headline and finder across the top, a wide panoramic photo underneath, with small inset photos riding on it */
+function HeroStage({ t }: { t: Tenant }) {
+  const bg = t.hero.background;
+  const insets = (t.hero.photos ?? []).slice(0, 2);
+  return (
+    <section id="top" className="on-dark relative isolate overflow-hidden bg-brand text-on-brand">
+      <div className={`pb-12 pt-10 lg:pb-16 lg:pt-16 ${wrap}`}>
+        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
+          <div>
+            <h1 className="max-w-[17ch] text-[clamp(2.6rem,5.2vw,5rem)] font-bold leading-[1.02]">
+              {t.hero.lead}{" "}
+              <span className="relative inline-block whitespace-nowrap">
+                {t.hero.highlight}
+                {t.motif === "chalk" ? <ChalkUnderline color={t.theme.accent} /> : t.motif === "plain" ? <PlainUnderline color={t.theme.accent} /> : <StepsUnderline />}
+              </span>
+              {t.hero.tail ? ` ${t.hero.tail}` : ""}
+            </h1>
+            <p className="mt-6 max-w-[44ch] text-[1.15rem] leading-relaxed text-on-brand-muted">{t.hero.sub}</p>
+          </div>
+          <div>
+            <AreaFinder t={t} />
+          </div>
+        </div>
+        <div className="relative mt-10 lg:mt-14">
+          <div className="relative h-[38svh] overflow-hidden rounded-[2rem] lg:h-[min(30rem,52svh)]">
+            <img src={asset(bg.src)} alt={bg.alt} className="hero-photo absolute inset-0 size-full object-cover" style={{ objectPosition: bg.position ?? "center" }} fetchPriority="high" />
+          </div>
+          {insets.length > 0 && (
+            <div className="absolute -bottom-6 right-4 hidden gap-4 lg:right-8 lg:flex">
+              {insets.map((p, i) => (
+                <figure key={p.src} className="relative h-44 w-40 overflow-hidden rounded-[1.25rem] border-4 border-brand shadow-xl xl:h-52 xl:w-48">
+                  <img src={asset(p.src)} alt={p.alt} className="hero-photo absolute inset-0 size-full object-cover" style={{ ...pos(p), animationDelay: `${0.15 * (i + 1)}s` }} />
+                </figure>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Hero({ t }: { t: Tenant }) {
+  if (t.hero.layout === "stage") return <HeroStage t={t} />;
   if (t.hero.layout === "split") return <HeroSplit t={t} />;
   if (t.hero.layout === "mosaic") return <HeroMosaic t={t} />;
   const chalk = t.motif === "chalk";

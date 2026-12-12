@@ -1,4 +1,4 @@
-import { Atkinson_Hyperlegible_Next, Lexend, Poppins } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, DM_Sans, Fraunces, Fredoka, Lexend, Nunito, Outfit, Poppins, Quicksand } from "next/font/google";
 
 export const body = Atkinson_Hyperlegible_Next({
   subsets: ["latin"],
@@ -10,4 +10,12 @@ export const body = Atkinson_Hyperlegible_Next({
 const lexend = Lexend({ subsets: ["latin"], variable: "--ff-display", weight: ["500", "600", "700"], display: "swap" });
 const poppins = Poppins({ subsets: ["latin"], variable: "--ff-display", weight: ["500", "600", "700"], display: "swap" });
 
-export const display = { lexend, poppins } as const;
+const nunito = Nunito({ subsets: ["latin"], variable: "--ff-display", weight: ["600", "700", "800"], display: "swap" });
+const fredoka = Fredoka({ subsets: ["latin"], variable: "--ff-display", weight: ["500", "600", "700"], display: "swap" });
+const outfit = Outfit({ subsets: ["latin"], variable: "--ff-display", weight: ["500", "600", "700"], display: "swap" });
+const fraunces = Fraunces({ subsets: ["latin"], variable: "--ff-display", weight: ["500", "600", "700"], display: "swap" });
+const quicksand = Quicksand({ subsets: ["latin"], variable: "--ff-display", weight: ["500", "600", "700"], display: "swap" });
+const dmsans = DM_Sans({ subsets: ["latin"], variable: "--ff-display", weight: ["500", "600", "700"], display: "swap" });
+
+/** Display faces a tenant can pick so the previews don't all share one voice */
+export const display = { lexend, poppins, nunito, fredoka, outfit, fraunces, quicksand, dmsans } as const;

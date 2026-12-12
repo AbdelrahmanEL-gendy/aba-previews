@@ -85,7 +85,8 @@ export type Tenant = {
   /** Visual signature drawn from the practice's own identity */
   /** steps = Next Level's rainbow bars, chalk = ATP's chalkboard, plain = neutral, uses the accent colour */
   motif: "steps" | "chalk" | "plain";
-  font: "lexend" | "poppins";
+  /** lexend/outfit/dmsans = clean, nunito/quicksand = soft and rounded, fredoka = playful, fraunces = warm serif, poppins = geometric */
+  font: "lexend" | "poppins" | "nunito" | "fredoka" | "outfit" | "fraunces" | "quicksand" | "dmsans";
   theme: Theme;
 
   contact: {
@@ -114,8 +115,9 @@ export type Tenant = {
      * full = photo fills the hero behind the copy (default)
      * split = copy on the brand colour, one large framed photo beside it
      * mosaic = copy beside a collage of three of the practice's own photos (`photos`)
+     * stage = headline and finder across the top, a wide panoramic photo below with up to two small inset photos (`photos`)
      */
-    layout?: "full" | "split" | "mosaic";
+    layout?: "full" | "split" | "mosaic" | "stage";
     photos?: Photo[];
   };
 
