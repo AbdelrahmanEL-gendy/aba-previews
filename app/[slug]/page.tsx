@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Mail, MapPin, Phone, Printer, Quote } from "lucide-react";
 import { asset, getTenant, tenants } from "@/tenants";
 import type { Photo, SectionKey, Tenant, Theme } from "@/tenants/types";
+import { FAQ_COPY, endingsFor } from "@/tenants/endings";
 import { AreaFinder, CallbackForm, MobileMenu } from "../client";
 import { ServiceStack } from "../stack";
 import { Motion } from "../motion";
@@ -440,7 +441,7 @@ function Reviews({ t }: { t: Tenant }) {
   );
 }
 
-function How({ t }: { t: Tenant }) {
+function HowStairs({ t }: { t: Tenant }) {
   // "plain" practices get the same staircase, capped in their own accent colour
   const steps = t.motif !== "chalk";
   const n = t.steps.items.length;
@@ -668,15 +669,13 @@ function Team({ t }: { t: Tenant }) {
   );
 }
 
-function Faq({ t }: { t: Tenant }) {
+function FaqSplit({ t }: { t: Tenant }) {
   return (
     <section id="faq" className="bg-white">
       <div className={`grid gap-12 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:py-28 ${wrap}`}>
         <div>
-          <h2 className={`max-w-[14ch] ${h2}`}>Questions families ask us</h2>
-          <p className="mt-5 max-w-[40ch] text-lg text-ink-2">
-            Starting therapy comes with a lot of questions. If yours isn&apos;t here, we&apos;re always happy to talk.
-          </p>
+          <h2 className={`max-w-[14ch] ${h2}`}>{faqCopy(t)[0]}</h2>
+          <p className="mt-5 max-w-[40ch] text-lg text-ink-2">{faqCopy(t)[1]}</p>
           {t.contact.phone ? (
             <a href={t.contact.phoneHref} className="mt-6 inline-flex items-center gap-2 font-semibold text-brand-deep underline decoration-brand-deep/30 hover:decoration-brand-deep">
               <Phone aria-hidden className="size-4" /> <span className="tabular">{t.contact.phone}</span>
@@ -707,7 +706,7 @@ function Faq({ t }: { t: Tenant }) {
   );
 }
 
-function Start({ t }: { t: Tenant }) {
+function StartBand({ t }: { t: Tenant }) {
   const chalk = t.motif === "chalk";
   return (
     <section id="start" className="on-dark relative overflow-hidden bg-brand text-on-brand">
@@ -749,7 +748,7 @@ function Start({ t }: { t: Tenant }) {
   );
 }
 
-function Footer({ t }: { t: Tenant }) {
+function FooterDeep({ t }: { t: Tenant }) {
   return (
     <footer className="on-dark bg-deep text-white">
       <div className={`py-16 ${wrap}`}>
@@ -791,6 +790,398 @@ function Footer({ t }: { t: Tenant }) {
       </div>
     </footer>
   );
+}
+
+/* ───────────── Page endings: several designs per section, picked per tenant (tenants/endings.ts) ───────────── */
+
+const faqCopy = (t: Tenant) => FAQ_COPY[endingsFor(t.slug).faqCopy % FAQ_COPY.length];
+
+function CtaRow({ t, tone, className = "" }: { t: Tenant; tone: "dark" | "light"; className?: string }) {
+  return (
+    <div data-reveal className={`flex flex-col gap-3 sm:flex-row ${className}`}>
+      <a href="#start" className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 font-semibold text-on-accent transition-colors hover:bg-accent-hover">
+        {t.primaryAction}
+        <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+      </a>
+      {t.contact.phone && (
+        <a
+          href={t.contact.phoneHref}
+          className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full border px-6 font-semibold transition-colors ${tone === "dark" ? "border-white/30 hover:border-white" : "border-line text-ink hover:border-ink-2"}`}
+        >
+          <Phone aria-hidden className="size-4" /> Call <span className="tabular">{t.contact.phone}</span>
+        </a>
+      )}
+    </div>
+  );
+}
+
+/** Sticky title on the left, the steps strung down a vertical line on the right */
+function HowTimeline({ t }: { t: Tenant }) {
+  return (
+    <section id="how" className="bg-white">
+      <div className={`grid gap-12 py-20 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20 lg:py-28 ${wrap}`}>
+        <div className="self-start lg:sticky lg:top-28">
+          <h2 className={`max-w-[14ch] ${h2}`}>{t.steps.title}</h2>
+          <p className="mt-5 max-w-[42ch] text-lg text-ink-2">{t.steps.intro}</p>
+          <CtaRow t={t} tone="light" className="mt-9" />
+        </div>
+        <ol className="relative">
+          <span aria-hidden className="absolute bottom-6 left-[1.6rem] top-6 w-0.5 bg-line" />
+          {t.steps.items.map((s, i) => (
+            <li key={s.title} className="relative flex gap-7 pb-12 last:pb-0">
+              <span className="tabular relative z-10 grid size-[3.2rem] shrink-0 place-items-center rounded-full bg-brand font-display text-xl font-bold text-on-brand ring-8 ring-white">
+                {i + 1}
+              </span>
+              <div className="pt-2.5">
+                <h3 className="text-[1.5rem] font-semibold">{s.title}</h3>
+                <p className="mt-2.5 max-w-[50ch] text-[1.05rem] text-ink-2">{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/** Centred heading, the steps in a row joined by a line through their numbers */
+function HowRail({ t }: { t: Tenant }) {
+  const n = t.steps.items.length;
+  return (
+    <section id="how" className="bg-soft">
+      <div className={`py-20 lg:py-28 ${wrap}`}>
+        <div className="mx-auto max-w-[46rem] text-center">
+          <h2 className={`mx-auto max-w-[18ch] ${h2}`}>{t.steps.title}</h2>
+          <p className="mx-auto mt-5 max-w-[48ch] text-lg text-ink-2">{t.steps.intro}</p>
+        </div>
+        <ol className={`relative mt-16 grid gap-10 sm:grid-cols-2 ${n === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} lg:gap-8`}>
+          <span aria-hidden className="absolute top-7 hidden h-0.5 bg-brand/25 lg:block" style={{ left: `${50 / n}%`, right: `${50 / n}%` }} />
+          {t.steps.items.map((s, i) => (
+            <li key={s.title} className="relative text-center">
+              <span className="tabular relative z-10 mx-auto grid size-14 place-items-center rounded-full border-2 border-brand bg-soft font-display text-xl font-bold text-brand-deep">
+                {i + 1}
+              </span>
+              <h3 className="mt-6 text-[1.4rem] font-semibold">{s.title}</h3>
+              <p className="mx-auto mt-2.5 max-w-[34ch] text-ink-2">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+        <CtaRow t={t} tone="light" className="mt-14 justify-center" />
+      </div>
+    </section>
+  );
+}
+
+/** Rows on the brand colour: a large number, the step, then what happens */
+function HowLedger({ t }: { t: Tenant }) {
+  return (
+    <section id="how" className="on-dark bg-brand text-on-brand">
+      <div className={`py-20 lg:py-28 ${wrap}`}>
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <h2 className={`max-w-[16ch] ${h2}`}>{t.steps.title}</h2>
+          <p className="max-w-[46ch] text-lg text-on-brand-muted">{t.steps.intro}</p>
+        </div>
+        <ol className="mt-14 border-t border-white/20">
+          {t.steps.items.map((s, i) => (
+            <li key={s.title} className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-x-6 gap-y-2 border-b border-white/20 py-8 lg:grid-cols-[9rem_minmax(0,0.85fr)_minmax(0,1fr)] lg:gap-x-10">
+              <span className="tabular font-display text-[clamp(2.6rem,4.6vw,4.2rem)] font-bold leading-none text-white/40">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="text-[1.55rem] font-semibold">{s.title}</h3>
+              <p className="col-start-2 max-w-[52ch] text-[1.05rem] text-on-brand-muted lg:col-start-3">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+        <CtaRow t={t} tone="dark" className="mt-12" />
+      </div>
+    </section>
+  );
+}
+
+function How({ t }: { t: Tenant }) {
+  const v = endingsFor(t.slug).how;
+  if (v === "timeline") return <HowTimeline t={t} />;
+  if (v === "rail") return <HowRail t={t} />;
+  if (v === "ledger") return <HowLedger t={t} />;
+  return <HowStairs t={t} />;
+}
+
+function FaqItems({ t, cards = false }: { t: Tenant; cards?: boolean }) {
+  return (
+    <div className={cards ? "grid gap-3" : "divide-y divide-line border-y border-line"}>
+      {t.faqs.map((f) => (
+        <details key={f.q} className={`group ${cards ? "rounded-2xl bg-white px-6 ring-1 ring-line" : ""}`}>
+          <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-[1.2rem] font-semibold tracking-tight transition-colors hover:text-brand-deep">
+            {f.q}
+            <span className={`faq-icon grid size-9 shrink-0 place-items-center rounded-full text-brand-deep ${cards ? "bg-accent-soft" : "bg-soft"}`} aria-hidden>
+              <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d="M8 3v10M3 8h10" />
+              </svg>
+            </span>
+          </summary>
+          <p className="max-w-[62ch] pb-6 text-lg text-ink-2">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+function PhoneLink({ t, className = "" }: { t: Tenant; className?: string }) {
+  const cls = `inline-flex items-center gap-2 font-semibold text-brand-deep underline decoration-brand-deep/30 hover:decoration-brand-deep ${className}`;
+  return t.contact.phone ? (
+    <a href={t.contact.phoneHref} className={cls}><Phone aria-hidden className="size-4" /> <span className="tabular">{t.contact.phone}</span></a>
+  ) : (
+    <a href="#start" className={cls}>{t.primaryAction} <ArrowRight aria-hidden className="size-4" /></a>
+  );
+}
+
+/** Centred heading over a single column of white question cards */
+function FaqCards({ t }: { t: Tenant }) {
+  const [title, intro] = faqCopy(t);
+  return (
+    <section id="faq" className="bg-soft">
+      <div className={`py-20 lg:py-28 ${wrap}`}>
+        <div className="mx-auto max-w-[48rem] text-center">
+          <h2 className={`mx-auto max-w-[16ch] ${h2}`}>{title}</h2>
+          <p className="mx-auto mt-5 max-w-[46ch] text-lg text-ink-2">{intro}</p>
+          <PhoneLink t={t} className="mt-6" />
+        </div>
+        <div className="mx-auto mt-12 max-w-[52rem]">
+          <FaqItems t={t} cards />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Every answer visible at once, two columns, numbered */
+function FaqOpen({ t }: { t: Tenant }) {
+  const [title, intro] = faqCopy(t);
+  return (
+    <section id="faq" className="bg-accent-soft">
+      <div className={`py-20 lg:py-28 ${wrap}`}>
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <h2 className={`max-w-[15ch] ${h2}`}>{title}</h2>
+          <div className="max-w-[44ch]">
+            <p className="text-lg text-ink-2">{intro}</p>
+            <PhoneLink t={t} className="mt-4" />
+          </div>
+        </div>
+        <dl className="mt-14 grid gap-x-14 gap-y-11 md:grid-cols-2">
+          {t.faqs.map((f, i) => (
+            <div key={f.q} className="border-t-2 border-brand pt-6">
+              <dt className="font-display text-[1.3rem] font-semibold leading-snug tracking-tight">
+                <span className="tabular mr-3 text-brand-deep/60">{String(i + 1).padStart(2, "0")}</span>
+                {f.q}
+              </dt>
+              <dd className="mt-3 max-w-[56ch] text-[1.05rem] text-ink-2">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+/** The accordion with a contact card beside it */
+function FaqAside({ t }: { t: Tenant }) {
+  const [title, intro] = faqCopy(t);
+  return (
+    <section id="faq" className="bg-white">
+      <div className={`grid gap-12 py-20 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-16 lg:py-28 ${wrap}`}>
+        <div>
+          <h2 className={`max-w-[16ch] ${h2}`}>{title}</h2>
+          <p className="mt-5 max-w-[48ch] text-lg text-ink-2">{intro}</p>
+          <div className="mt-10"><FaqItems t={t} /></div>
+        </div>
+        <aside className="on-dark self-start rounded-[var(--radius-card)] bg-brand p-8 text-on-brand lg:sticky lg:top-28 lg:mt-24 lg:p-10">
+          <p className="font-display text-[1.7rem] font-semibold leading-tight">Still wondering about something?</p>
+          <p className="mt-3 text-on-brand-muted">Call or send us a note and someone from the {t.name} team will get back to you.</p>
+          <div className="mt-7 grid gap-3">
+            {t.contact.phone && (
+              <a href={t.contact.phoneHref} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 font-semibold text-on-accent transition-colors hover:bg-accent-hover">
+                <Phone aria-hidden className="size-4" /> <span className="tabular">{t.contact.phone}</span>
+              </a>
+            )}
+            <a href="#start" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 px-6 font-semibold transition-colors hover:border-white">
+              {t.primaryAction} <ArrowRight aria-hidden className="size-4" />
+            </a>
+          </div>
+          {t.contact.email && (
+            <a href={`mailto:${t.contact.email}`} className="mt-5 inline-flex items-center gap-2 break-all text-on-brand-muted hover:text-white hover:underline">
+              <Mail aria-hidden className="size-4 shrink-0" /> {t.contact.email}
+            </a>
+          )}
+        </aside>
+      </div>
+    </section>
+  );
+}
+
+function Faq({ t }: { t: Tenant }) {
+  const v = endingsFor(t.slug).faq;
+  if (v === "cards") return <FaqCards t={t} />;
+  if (v === "open") return <FaqOpen t={t} />;
+  if (v === "aside") return <FaqAside t={t} />;
+  return <FaqSplit t={t} />;
+}
+
+function ContactList({ t, tone }: { t: Tenant; tone: "dark" | "light" }) {
+  if (!t.contact.phone && !t.contact.email) return null;
+  const chip = tone === "dark" ? "bg-white/12" : "bg-soft text-brand-deep";
+  return (
+    <ul className="mt-8 grid gap-3 text-[1.05rem]">
+      {t.contact.phone && (
+        <li>
+          <a href={t.contact.phoneHref} className="inline-flex items-center gap-3 font-semibold hover:underline">
+            <span className={`grid size-10 place-items-center rounded-full ${chip}`}><Phone aria-hidden className="size-4" /></span>
+            <span className="tabular">{t.contact.phone}</span>
+          </a>
+        </li>
+      )}
+      {t.contact.email && (
+        <li>
+          <a href={`mailto:${t.contact.email}`} className="inline-flex items-center gap-3 break-all font-semibold hover:underline">
+            <span className={`grid size-10 shrink-0 place-items-center rounded-full ${chip}`}><Mail aria-hidden className="size-4" /></span>
+            {t.contact.email}
+          </a>
+        </li>
+      )}
+    </ul>
+  );
+}
+
+/** A rounded brand-colour card sitting on white */
+function StartPanel({ t }: { t: Tenant }) {
+  return (
+    <section id="start" className="bg-white">
+      <div className={`py-16 lg:py-24 ${wrap}`}>
+        <div className="on-dark relative isolate grid items-center gap-12 overflow-hidden rounded-[calc(var(--radius-card)*1.6)] bg-brand px-6 py-12 text-on-brand sm:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:p-16">
+          <span aria-hidden className="absolute -bottom-40 -left-32 -z-10 size-[28rem] rounded-full bg-white/[0.06]" />
+          <span aria-hidden className="absolute -right-20 -top-24 -z-10 size-72 rounded-full bg-white/[0.05]" />
+          <div>
+            <h2 className="max-w-[15ch] text-[clamp(2.2rem,4vw,3.6rem)] font-bold">{t.start.title}</h2>
+            <p className="mt-5 max-w-[44ch] text-[1.15rem] text-on-brand-muted">{t.start.body}</p>
+            <ContactList t={t} tone="dark" />
+          </div>
+          <CallbackForm t={t} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** The form first, then what happens after you send it */
+function StartDeep({ t }: { t: Tenant }) {
+  return (
+    <section id="start" className="on-dark bg-deep text-white">
+      <div className={`grid items-start gap-12 py-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16 lg:py-28 ${wrap}`}>
+        <div className="lg:order-2">
+          <h2 className="max-w-[15ch] text-[clamp(2.3rem,4.2vw,3.9rem)] font-bold">{t.start.title}</h2>
+          <p className="mt-5 max-w-[44ch] text-[1.15rem] text-on-deep-muted">{t.start.body}</p>
+          <p className="mt-10 text-sm font-semibold uppercase tracking-[0.14em] text-on-deep-muted">After you send it</p>
+          <ol className="mt-4 grid gap-3">
+            {t.steps.items.slice(0, 4).map((s, i) => (
+              <li key={s.title} className="flex items-center gap-4 text-[1.08rem] font-semibold">
+                <span className="tabular grid size-8 shrink-0 place-items-center rounded-full bg-accent text-sm font-bold text-on-accent">{i + 1}</span>
+                {s.title}
+              </li>
+            ))}
+          </ol>
+          <ContactList t={t} tone="dark" />
+        </div>
+        <div className="lg:order-1"><CallbackForm t={t} /></div>
+      </div>
+    </section>
+  );
+}
+
+/** Centred heading, contact chips, the form below on the soft tint */
+function StartCenter({ t }: { t: Tenant }) {
+  return (
+    <section id="start" className="bg-soft">
+      <div className={`py-20 lg:py-28 ${wrap}`}>
+        <div className="mx-auto max-w-[46rem] text-center">
+          <h2 className="mx-auto max-w-[16ch] text-[clamp(2.3rem,4.2vw,3.9rem)] font-bold">{t.start.title}</h2>
+          <p className="mx-auto mt-5 max-w-[48ch] text-[1.15rem] text-ink-2">{t.start.body}</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            {t.contact.phone && (
+              <a href={t.contact.phoneHref} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 font-semibold ring-1 ring-line transition-shadow hover:ring-ink-2">
+                <Phone aria-hidden className="size-4 text-brand-deep" /> <span className="tabular">{t.contact.phone}</span>
+              </a>
+            )}
+            {t.contact.email && (
+              <a href={`mailto:${t.contact.email}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 font-semibold ring-1 ring-line transition-shadow hover:ring-ink-2">
+                <Mail aria-hidden className="size-4 text-brand-deep" /> {t.contact.email}
+              </a>
+            )}
+          </div>
+        </div>
+        <div className="mx-auto mt-12 max-w-[46rem]"><CallbackForm t={t} /></div>
+      </div>
+    </section>
+  );
+}
+
+function Start({ t }: { t: Tenant }) {
+  const v = endingsFor(t.slug).start;
+  if (v === "panel") return <StartPanel t={t} />;
+  if (v === "deep") return <StartDeep t={t} />;
+  if (v === "center") return <StartCenter t={t} />;
+  return <StartBand t={t} />;
+}
+
+/** Light or brand-colour footer; deep is the original */
+function FooterTinted({ t, tone }: { t: Tenant; tone: "light" | "brand" }) {
+  const light = tone === "light";
+  const muted = light ? "text-ink-2" : "text-on-brand-muted";
+  const hover = light ? "hover:text-ink" : "hover:text-white";
+  const icon = light ? "text-brand-deep" : "text-accent";
+  return (
+    <footer className={light ? "border-t border-line bg-white text-ink" : "on-dark bg-brand text-on-brand"}>
+      <div className={`py-16 ${wrap}`}>
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_repeat(3,minmax(0,1fr))]">
+          <div>
+            <Logo t={t} onDark={!light} />
+            <ul className={`mt-6 grid gap-2.5 ${muted}`}>
+              {t.contact.phone && (
+                <li><a href={t.contact.phoneHref} className={`inline-flex items-center gap-2.5 ${hover} hover:underline`}><Phone aria-hidden className={`size-4 ${icon}`} /> <span className="tabular">{t.contact.phone}</span></a></li>
+              )}
+              {t.contact.fax && (
+                <li className="inline-flex items-center gap-2.5"><Printer aria-hidden className={`size-4 ${icon}`} /> Fax <span className="tabular">{t.contact.fax}</span></li>
+              )}
+              {t.contact.email && (
+                <li><a href={`mailto:${t.contact.email}`} className={`inline-flex items-center gap-2.5 break-all ${hover} hover:underline`}><Mail aria-hidden className={`size-4 shrink-0 ${icon}`} /> {t.contact.email}</a></li>
+              )}
+              {!t.contact.phone && (
+                <li><a href="#start" className={`inline-flex items-center gap-2.5 ${hover} hover:underline`}><ArrowRight aria-hidden className={`size-4 ${icon}`} /> {t.primaryAction}</a></li>
+              )}
+            </ul>
+          </div>
+          {t.footer.map(([h, items]) => (
+            <div key={h}>
+              <h2 className="font-display text-lg font-semibold">{h}</h2>
+              <ul className={`mt-4 grid gap-2 ${muted}`}>
+                {items.map((x) => (
+                  <li key={x}><a href={anchorFor(t, x)} className={`${hover} hover:underline`}>{x}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className={`mt-14 flex flex-col justify-between gap-3 border-t pt-6 text-[0.9rem] sm:flex-row ${light ? "border-line" : "border-white/15"} ${muted}`}>
+          <p>© 2026 {t.copyrightName}. All rights reserved.</p>
+          <p className="sm:max-w-[60%] sm:text-right">
+            Homepage design preview prepared by Growna for {t.name}.{t.previewNote ? ` ${t.previewNote}` : ""}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function Footer({ t }: { t: Tenant }) {
+  const v = endingsFor(t.slug).footer;
+  if (v === "light" || v === "brand") return <FooterTinted t={t} tone={v} />;
+  return <FooterDeep t={t} />;
 }
 
 const SECTIONS: Record<SectionKey, (p: { t: Tenant }) => React.ReactNode> = {

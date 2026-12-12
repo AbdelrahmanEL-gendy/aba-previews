@@ -1,0 +1,68 @@
+// Picks a distinct ending (steps, FAQ, contact, footer designs) for every tenant, so no two previews
+// finish the same way and no two neighbouring sections share a background. Writes ENDINGS into
+// tenants/endings.ts. Run: node scripts/assign-endings.mjs
+import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+
+const DEFAULT = ["proofs", "approach", "gallery", "values", "services", "how", "story", "voice", "where", "team", "reviews", "faq", "start"];
+const FIXED_BG = { hero: "brand", proofs: "white", approach: "white", gallery: "white", values: "brand", services: "soft", story: "accent", voice: "accent", where: "white", team: "soft", reviews: "soft" };
+const BG = {
+  how: { stairs: "deep", timeline: "white", rail: "soft", ledger: "brand" },
+  faq: { split: "white", cards: "soft", open: "accent", aside: "white" },
+  start: { band: "brand", panel: "white", deep: "deep", center: "soft" },
+  footer: { deep: "deep", light: "white", brand: "brand" },
+};
+// Beyond ABA is in a live conversation (Jon): keep the ending he has already seen.
+const KEEP = { "beyond-aba": { how: "stairs", faq: "split", start: "band", footer: "deep", faqCopy: 0 } };
+
+const tenants = readdirSync("tenants").filter((f) => f.endsWith(".ts") && !["types.ts", "index.ts", "endings.ts"].includes(f)).map((f) => {
+  const src = readFileSync(`tenants/${f}`, "utf8");
+  const m = src.match(/order: \[([^\]]*)\]/);
+  const has = (k) => new RegExp(`^  ${k}:`, "m").test(src);
+  const order = m ? [...m[1].matchAll(/"(\w+)"/g)].map((x) => x[1]) : DEFAULT.filter((k) => !["gallery", "values", "story", "voice", "team", "reviews"].includes(k) || has(k));
+  return { slug: f.replace(/\.ts$/, ""), order };
+});
+
+const combos = [];
+for (const how of Object.keys(BG.how)) for (const faq of Object.keys(BG.faq)) for (const start of Object.keys(BG.start)) for (const footer of Object.keys(BG.footer)) combos.push({ how, faq, start, footer });
+
+const ok = (t, c) => {
+  const seq = ["hero", ...t.order, "footer"].map((k) => (BG[k] ? BG[k][c[k]] : FIXED_BG[k]));
+  for (let i = 1; i < seq.length; i++) {
+    const pair = [t.order[i - 2], t.order[i - 1]];
+    if (seq[i] === seq[i - 1] && seq[i] !== undefined) {
+      // proofs carries a bottom border, so white after it is fine
+      if ((i === 2 || pair[0] === "proofs") && seq[i] === "white") continue;
+      const keys = ["hero", ...t.order, "footer"];
+      if (["how", "faq", "start", "footer"].some((k) => k === keys[i] || k === keys[i - 1])) return false;
+    }
+  }
+  return true;
+};
+const dist = (a, b) => ["how", "faq", "start", "footer"].filter((k) => a[k] !== b[k]).length;
+
+const out = {};
+const used = { how: {}, faq: {}, start: {}, footer: {} };
+const bump = (c) => ["how", "faq", "start", "footer"].forEach((k) => (used[k][c[k]] = (used[k][c[k]] || 0) + 1));
+for (const [s, c] of Object.entries(KEEP)) { out[s] = c; bump(c); }
+let copy = 1;
+for (const t of tenants.filter((t) => !KEEP[t.slug])) {
+  let best = null, bestScore = -Infinity;
+  for (const c of combos) {
+    if (!ok(t, c)) continue;
+    const others = Object.values(out);
+    const minD = others.length ? Math.min(...others.map((o) => dist(o, c))) : 4;
+    if (minD === 0) continue;
+    const load = ["how", "faq", "start", "footer"].reduce((a, k) => a + (used[k][c[k]] || 0), 0);
+    const score = minD * 6 - load;
+    if (score > bestScore) { bestScore = score; best = c; }
+  }
+  if (!best) throw new Error(`no ending fits ${t.slug}`);
+  out[t.slug] = { ...best, faqCopy: copy++ % 5 };
+  bump(best);
+}
+
+const body = Object.entries(out).sort().map(([s, c]) => `  "${s}": ${JSON.stringify(c).replace(/"(\w+)":/g, "$1: ").replace(/,/g, ", ")},`).join("\n");
+const p = "tenants/endings.ts";
+writeFileSync(p, readFileSync(p, "utf8").replace(/export const ENDINGS: Record<string, Endings> = \{[\s\S]*?\n\};|export const ENDINGS: Record<string, Endings> = \{\};/, `export const ENDINGS: Record<string, Endings> = {\n${body}\n};`));
+console.log(body);
+console.log(used);
