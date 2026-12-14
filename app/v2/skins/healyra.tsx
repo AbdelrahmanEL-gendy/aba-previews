@@ -170,11 +170,12 @@ function HeroFinder({ t }: { t: Tenant }) {
    copy on the deep brand field, the photo whole in a lavender frame beside it */
 function HeroSplit({ t }: { t: Tenant }) {
   const bg = t.hero.background;
+  const wide = Boolean(bg.aspect);
   return (
     <section id="top" className="relative">
       <div className="relative isolate overflow-hidden rounded-b-[2rem] bg-brand text-on-brand sm:rounded-b-[2.75rem]">
         <div aria-hidden className="absolute -right-40 -top-40 -z-10 size-[36rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--t-accent)_26%,transparent),transparent)]" />
-        <div className={`${wrap} grid items-center gap-12 pb-28 pt-32 sm:pb-32 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16 lg:pb-36 lg:pt-40`}>
+        <div className={`${wrap} grid items-center gap-12 pb-28 pt-32 sm:pb-32 ${wide ? "lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]" : "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]"} lg:gap-16 lg:pb-36 lg:pt-40`}>
           <div>
             <HeroTitle t={t} className="max-w-[12ch] text-[clamp(3rem,6.2vw,5.6rem)]" />
             <p className="mt-8 max-w-[34rem] text-[1.1rem] leading-relaxed text-on-brand-muted">{t.hero.sub}</p>
@@ -185,8 +186,8 @@ function HeroSplit({ t }: { t: Tenant }) {
               <img
                 src={asset(bg.src)}
                 alt={bg.alt}
-                className="hero-photo aspect-[10/11] w-full object-cover lg:w-[min(36rem,40vw)]"
-                style={{ objectPosition: bg.position ?? "center" }}
+                className={`hero-photo w-full object-cover ${wide ? "lg:w-[min(42rem,46vw)]" : "aspect-[10/11] lg:w-[min(36rem,40vw)]"}`}
+                style={{ objectPosition: bg.position ?? "center", aspectRatio: bg.aspect }}
                 fetchPriority="high"
               />
             </figure>

@@ -107,7 +107,7 @@ export type Tenant = {
     tail?: string;
     sub: string;
     /** Full-bleed hero photo; `position` is the CSS object-position that keeps the people in view */
-    background: { src: string; alt: string; position?: string; mobilePosition?: string };
+    background: { src: string; alt: string; position?: string; mobilePosition?: string; /** v2 split hero: frame ratio, e.g. "3 / 2" for a landscape group photo */ aspect?: string };
     /** Optional muted looping video over the photo (the photo is its poster) */
     video?: string;
     finderTitle: string;

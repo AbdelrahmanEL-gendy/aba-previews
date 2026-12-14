@@ -10,11 +10,11 @@ import type { Service, Tenant } from "./types";
 // Ages are left out: the homepage says 1 to 22+, /services says "beginning at age 2".
 // Photos: the outdoor photo on their homepage (Dina, her daughter Emilia and Kerri Brown, identified by
 // matching faces to the /about-us headshots) and the four /about-us headshots are their own. The homepage
-// banner, the /services photos and the /resources images are stock and are not used. The outdoor photo is
-// cropped to Dina and Emilia (modesty rule), and Kerri's headshot is padded onto its own black background
+// banner, the /services photos and the /resources images are stock and are not used. The outdoor photo runs
+// whole in the hero (Dec 14, at the owner's request: the earlier crop to Dina and Emilia cut Kerri off), and Kerri's headshot is padded onto its own black background
 // to make the 3:2 approach photo. No reviews are published on their site, so there is no reviews section.
 //
-// v2 (Dec 14), moved onto the healyra skin. The portrait family photo runs in the split hero so it is
+// v2 (Dec 14), moved onto the healyra skin. The full three-person photo runs in the split hero so it is
 // shown whole. The services grid uses five free Unsplash stock photos, each labelled as stock in its alt
 // text and in previewNote (Unsplash photo IDs: stock-numbers 1771765767087-ce71e4a7916a, stock-table-dad
 // 1714646793453-e17fece09c2c, stock-reading 1583468982228-19f19164aee2, stock-reading-2
@@ -27,7 +27,7 @@ import type { Service, Tenant } from "./types";
 // the home page footer (badge-*). Socials: Facebook and LinkedIn, linked from the home page footer.
 
 const t = (p: string) => `/t/aba-helps/${p}`;
-const hero = t("hero-dina-emilia.jpg");
+const hero = t("hero-family.jpg");
 // Services carry an object-position for the skin; built here so the extra field type-checks
 const svc = (s: Service & { position?: string }) => s;
 
@@ -80,8 +80,9 @@ export const abaHelps: Tenant = {
     sub: "In-home and community ABA therapy for families in Massachusetts and New Hampshire, founded by a mom who has walked the autism journey with her own daughter.",
     background: {
       src: hero,
-      alt: "Founder Dina Gray outdoors in autumn with her daughter Emilia",
-      position: "50% 25%",
+      alt: "Founder Dina Gray, her daughter Emilia and co-founder Kerri Brown outdoors in autumn",
+      position: "50% 40%",
+      aspect: "1989 / 1355",
     },
     finderTitle: "Find your area",
   },
