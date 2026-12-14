@@ -17,6 +17,8 @@ const SENT = ["next-level-aba", "aba-therapy-partners", "beyond-aba", "epicenter
 const KEEP = Object.fromEntries(SENT.map((s) => [s, ORIGINAL]));
 // Batch 3, sent Dec 12 2026: each keeps the ending it already had when its owner got the link.
 const SENT_B3 = ["evergreen-aba", "monark-aba", "arches-aba", "ahead-aba", "best-buds-aba", "amaze-aba", "magnet-aba", "avenues-aba", "sunshine-aba", "edenpath-aba", "aba-path", "admire-aba", "connect-aba"];
+// Batch 4 (v2 skins), sent by InMail Dec 14 2026: pinned the same way.
+SENT_B3.push("key-steps-aba", "prince-aba", "lama-therapy", "social-space-aba", "basics-aba", "aba-helps", "enc-aba", "seacoast-aba", "hummingbird-aba", "progressive-aba", "path-2-potential", "crown-aba", "brite-aba", "social-circle-aba", "steps-bh", "therapy-smarts", "belay-on-aba", "steinberg-aba", "breakthrough-aba");
 {
   const cur = readFileSync("tenants/endings.ts", "utf8");
   for (const s of SENT_B3) {
