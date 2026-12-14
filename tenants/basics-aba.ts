@@ -89,9 +89,9 @@ export const basicsAba: Tenant = {
   ],
 
   proofs: [
-    { icon: "award", label: "BHCOE Accredited, 2021" },
+    { icon: "award", label: "Over 20 years in ABA, and a BCBA for 15" },
     { icon: "heart", label: "Led by a Certified Clinical Trauma Professional" },
-    { icon: "shield", label: "Accepts HSCSN, Aetna, United, AmeriHealth and more" },
+    { icon: "users", label: "Children and young adults, ages 2 to 26" },
     { icon: "sparkles", label: "OSSE certified to provide CEU trainings for schools" },
   ],
 
@@ -105,6 +105,7 @@ export const basicsAba: Tenant = {
       "Data graphed daily",
       "Autistic voices matter",
       "Neurodivergence is celebrated",
+      "Culturally competent, anti-racist programming",
     ],
   },
 
@@ -134,7 +135,7 @@ export const basicsAba: Tenant = {
         short: "Trauma-informed ABA",
         title: "Trauma-informed ABA at home and by telehealth",
         body: "Well-trained ABA therapists carry out a program written by your BCBA, with facilitated playdates with peers and group outings to restaurants, museums, parks and libraries to practice new skills.",
-        photo: t("svc-aba.jpg"),
+        photo: "",
         alt: "Saundra Bishop in a rainbow face mask handing a toy piece across the living room floor",
       },
       {
@@ -142,7 +143,7 @@ export const basicsAba: Tenant = {
         short: "School support",
         title: "Support in daycare and private school",
         body: "We join your child in daycare, private school or a homeschool program, giving 1:1 support alongside teachers with behavior, language and social skills, half day or full day if clinically appropriate.",
-        photo: t("svc-school.jpg"),
+        photo: "",
         alt: "A young man in a cap and a child working through worksheets together at a table",
       },
       {
@@ -150,7 +151,7 @@ export const basicsAba: Tenant = {
         short: "Parent consulting",
         title: "Parent coaching and consulting",
         body: "For families facing big tantrums, hitting siblings, threats or yelling. Saundra assesses, writes a behavior plan that is realistic for your family, then coaches you through it, ideally in less than 10 sessions.",
-        photo: t("svc-parents.jpg"),
+        photo: "",
         alt: "Saundra Bishop laughing with a young woman as they cook together at the stove",
       },
     ],
@@ -163,7 +164,7 @@ export const basicsAba: Tenant = {
       "Saundra Bishop founded BASICS ABA Therapy in Washington, DC. She has over 20 years of experience in Applied Behavior Analysis and with Autistic people, and has been a BCBA for 15 years.",
       "She is especially passionate about trauma-informed behavior management and about teaching models that focus on self advocacy rather than compliance. She is a Certified Clinical Trauma Professional and is Level 1 PRT certified.",
       "In the District, most BASICS clients are boys and young men of color, so the team teaches social and communication skills that fit the communities those students live in. Before any program starts, they check with parents that the goal is being taught the way they want it taught.",
-      "Saundra was a foster parent for 7 years and now has 4 daughters, with and without special needs.",
+      "She is licensed in Virginia and Maryland, certified to give trainings for Type-2 CEUs, DC Public Schools CEUs and CFSA foster parent hours, and a frequent conference speaker. She was a foster parent for 7 years and now has 4 daughters, with and without special needs.",
     ],
     photo: {
       src: t("story-saundra.jpg"),
@@ -183,24 +184,18 @@ export const basicsAba: Tenant = {
     ],
   },
 
-  team: {
-    title: "Meet our CEO and Clinical Director",
-    intro: "The founder behind every BASICS program, and the trainer behind its trauma-informed approach.",
-    style: "portrait",
-    people: [
-      {
-        name: "Saundra Bishop, MS, BCBA, LBA, CCTP",
-        role: "Founder, CEO and Clinical Director",
-        photo: t("team-saundra.jpg"),
-        alt: "Saundra Bishop",
-        bio: "Licensed in Virginia and Maryland, certified to give trainings for Type-2 CEUs, DC Public Schools CEUs and CFSA foster parent hours, and a frequent conference speaker. She enjoys biking and competitive storytelling.",
-      },
-    ],
-  },
-
   where: {
     title: "In your home and your child's school, across DC",
     body: "BASICS ABA Therapy provides services in-home, at school and in after-school programs in the District of Columbia, and by telehealth. We also join children in their daycare, private school and homeschool programs.",
+    // "Place: detail" lines render as one row each
+    office: {
+      label: "Where therapy happens",
+      lines: [
+        "Washington, DC: In homes, at school and in after-school programs across the District",
+        "Daycare and private school: 1:1 support alongside teachers, if clinically appropriate",
+        "Telehealth: ABA and parent coaching by telehealth",
+      ],
+    },
     extra: "Therapy hours are Monday to Friday, 9:00 am to 7:30 pm, and Saturday, 9:00 am to 3:00 pm.",
   },
 
@@ -230,7 +225,7 @@ export const basicsAba: Tenant = {
     role: "CEO and Clinical Director",
   },
 
-  order: ["proofs", "approach", "where", "story", "services", "how", "team", "reviews", "voice", "faq", "start"],
+  order: ["proofs", "approach", "where", "story", "services", "how", "reviews", "voice", "faq", "start"],
 
   faqs: [
     {
@@ -276,5 +271,22 @@ export const basicsAba: Tenant = {
     ["More", ["Trainings", "Blog", "Careers", "Contact"]],
   ],
   copyrightName: "BASICS ABA Therapy, LLC",
+
+  // Home page: "We accept HSCSN, Aetna, United, Careerist and Ameri-Health." /our-policies: "Amerihealth
+  // and HSCN". "Careerist" cannot be matched to a real insurer, so it is covered by "among others".
+  // Their site shows no insurer logos, so these render as wordmarks.
+  insurance: {
+    title: "Insurance we accept",
+    intro: "We accept HSCSN, Aetna, United and AmeriHealth, among others.",
+    items: [{ name: "HSCSN" }, { name: "Aetna" }, { name: "United" }, { name: "AmeriHealth" }],
+    note: "Email info@basicsaba.com and we will check your plan.",
+  },
+  // Linked in their site footer
+  socials: [
+    { network: "facebook", href: "https://www.facebook.com/BASICS-ABA-Therapy-147692491913101" },
+    { network: "linkedin", href: "https://www.linkedin.com/company/b.a.s.i.c.s.-aba-therapy-llc/" },
+  ],
+  // The BHCOE seal in their site-wide footer
+  badges: [{ name: "BHCOE Accredited", logo: t("badge-bhcoe.png"), detail: "2021" }],
   previewNote: "Every photo and the logo are from your own website.",
 };

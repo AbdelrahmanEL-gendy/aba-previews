@@ -11,6 +11,14 @@ import type { Tenant } from "./types";
 // home 1714646793000-45fb6d9816a6, parents 1758687126448-df2ab9d1eda9, social 1788882681162-41c2fc0d7594.
 // Family quotes are copied exactly from their testimonials page. Service descriptions are condensed
 // from their pages for them to review.
+// Dec 14 (v2, paedia skin): the approach photo was a crop of the hero photo, so it is now an Unsplash placeholder
+// (photo-1560328055-e938bb2ed50a, a boy on his father's shoulders), and the BCBA supervision card no longer repeats
+// Jason (he is in the team and the founders photo): Unsplash photo-1508774101194-35d66eccbf63, cropped above the
+// adult's face. Badges are the homepage "Featured on" row (CBS, 25 ABC, ABC, Autism Advocate Parenting Magazine),
+// the "Our Partnerships & Endorsements" row (Progressive Pediatric Therapy, Forward Function, Love Serving Autism,
+// Play4Autism) and the footer logos (Path 4 ABA, BACB ACE, Autism Speaks), all harvested from path2potential.org.
+// The footer BBB seal image currently loads as a blank 1x1 pixel, so no BBB claim is made. Socials are the five
+// footer icons. The homepage reviews widget shows Google, Facebook and Yelp, 4.8 overall (read Dec 14 2026).
 
 const t = (p: string) => `/t/path-2-potential/${p}`;
 
@@ -91,8 +99,8 @@ export const path2Potential: Tenant = {
     title: "Every child can reach their full potential",
     body: "With evidence-based practices and qualified professionals trained in ABA, we believe therapy can make a real difference in how your child develops and communicates. Each program is individualized to your child, and we use your child's strengths to help teach and overcome their challenges. From day one we work with you to assemble the right therapist and the right tools for your child and your family.",
     photo: {
-      src: t("approach-kids.jpg"),
-      alt: "Children at a classroom visit, smiling and holding up blue Angels 4 Autism bags",
+      src: t("approach-shoulders.jpg"),
+      alt: "A small boy riding on his father's shoulders against a bright sky (placeholder photo)",
     },
     points: [
       ["Your child comes first", "Every decision at Path 2 Potential is weighed first on how it affects your child's skills, challenging behaviors and your satisfaction as a parent."],
@@ -137,8 +145,8 @@ export const path2Potential: Tenant = {
         short: "BCBA supervision",
         title: "BCBA and BCaBA supervision online",
         body: "Remote, low-cost supervision with a monthly payment plan. Our specialists help you prepare for the certification exam and meet your supervised fieldwork requirements.",
-        photo: t("svc-supervision.jpg"),
-        alt: "Jason Lantier, L-BCBA, co-founder of Path 2 Potential",
+        photo: t("svc-supervision-maze.jpg"),
+        alt: "Hands working through a pencil maze on paper at a wooden table (placeholder photo)",
       },
     ],
   },
@@ -235,7 +243,7 @@ export const path2Potential: Tenant = {
 
   reviews: {
     title: "In our families' words",
-    intro: "Reviews from parents, copied from our testimonials page.",
+    intro: "Families rate us 4.8 out of 5 across Google, Facebook and Yelp. A few of their words, copied from our testimonials page.",
     items: [
       {
         quote: "P2P has been our son’s ABA provider for nearly 3 years now and without a doubt they are the best behavioral therapy provider we have worked with. Their staffing is consistent without the consistent RBT turnover that we have experienced with previous providers which is important for establishing strong working relationships with clients. Our RBT and BCBA do a great job of establishing both short & long term goals for my son that are manageable and set us up for success. I highly recommend them",
@@ -310,5 +318,40 @@ export const path2Potential: Tenant = {
     ["About", ["P2P core values", "Meet the team", "Insurance plans", "Testimonials", "Careers", "Blog"]],
   ],
   copyrightName: "Path 2 Potential",
-  previewNote: "The logo, the team headshots and the event photos are from your own website. The ABA at home, parent training and social skills photos are placeholders from Unsplash.",
+  insurance: {
+    title: "Insurance plans we accept",
+    intro: "We are in network with these plans. We do not currently take Medicaid or any Medicaid managed care plan. If your plan is not listed, reach out and we will see how we can work together.",
+    items: [
+      { name: "Aetna" },
+      { name: "Anthem Blue Cross" },
+      { name: "Cigna" },
+      { name: "Emblem" },
+      { name: "Empire BCBS" },
+      { name: "GHI" },
+      { name: "Optum" },
+      { name: "Oxford" },
+      { name: "United HealthCare" },
+    ],
+  },
+  badges: [
+    { name: "CBS", logo: t("badge-cbs.png"), detail: "Featured on" },
+    { name: "25 ABC", logo: t("badge-abc-25.png"), detail: "Featured on" },
+    { name: "ABC", logo: t("badge-abc.png"), detail: "Featured on" },
+    { name: "Autism Advocate Parenting Magazine", logo: t("badge-autism-advocate.png"), detail: "Featured on" },
+    { name: "Progressive Pediatric Therapy", logo: t("badge-progressive-pediatric-therapy.png"), detail: "Partnerships and endorsements" },
+    { name: "Forward Function", logo: t("badge-forward-function.png"), detail: "Partnerships and endorsements" },
+    { name: "Love Serving Autism", logo: t("badge-love-serving-autism.jpg"), detail: "Partnerships and endorsements" },
+    { name: "Play4Autism", logo: t("badge-play4autism.png"), detail: "Partnerships and endorsements" },
+    { name: "Path 4 ABA", logo: t("badge-path4aba.png"), detail: "Partnerships and endorsements" },
+    { name: "BACB Authorized Continuing Education provider", logo: t("badge-bacb-ace.png"), detail: "Partnerships and endorsements" },
+    { name: "Autism Speaks", logo: t("badge-autism-speaks.png"), detail: "Partnerships and endorsements" },
+  ],
+  socials: [
+    { network: "facebook", href: "https://www.facebook.com/path2potential/" },
+    { network: "instagram", href: "https://www.instagram.com/p2potential/" },
+    { network: "linkedin", href: "https://www.linkedin.com/company/path-2-potential/" },
+    { network: "tiktok", href: "https://www.tiktok.com/@path2potential?lang=en" },
+    { network: "youtube", href: "https://www.youtube.com/channel/UC_26tjtdKDVsd0ca1B6F59A" },
+  ],
+  previewNote: "The logo, the team headshots and the event photos are from your own website. The approach, ABA at home, parent training, social skills and supervision photos are placeholders from Unsplash. The press and partner logos are the ones on your site.",
 };

@@ -17,6 +17,11 @@ import type { Tenant } from "./types";
 // No reviews or family quotes on their site, so no reviews section. Team is left out: Jackie is the only
 // person named, and she is in the story.
 // Colours: the navy, blue and yellow of their logo dots and wordmark.
+// Dec 14 (v2, paedia skin): stock-table.jpg added beside the values list (Unsplash photo-1758598737505-90a3084105ac,
+// carried in hero.photos[0], which this skin reads as the values photo). svc-community-54.jpg and svc-ot-54.jpg are
+// 5:4 crops of the same placeholders so heads stay in frame. Socials are the three icons in their site footer
+// (keystepsaba.com, every page). The Resources link on their live site points at a leftover mybluehost address;
+// that page is their About page, so nothing on it is lost here.
 
 const t = (p: string) => `/t/key-steps-aba/${p}`;
 
@@ -63,7 +68,7 @@ export const keyStepsAba: Tenant = {
   ],
 
   hero: {
-    layout: "split",
+    layout: "full",
     // Echoes their homepage headline, "Empowering exceptional people to take a big leap."
     lead: "Key steps toward",
     highlight: "a big leap",
@@ -71,8 +76,17 @@ export const keyStepsAba: Tenant = {
     background: {
       src: t("hero.jpg"),
       alt: "A smiling boy in a blue sweater sitting on the floor with a pile of colorful building bricks (placeholder photo)",
-      position: "50% 35%",
+      position: "50% 10%",
+      mobilePosition: "50% 16%",
     },
+    // Read by the paedia skin as the photo beside the values list
+    photos: [
+      {
+        src: t("stock-table.jpg"),
+        alt: "A boy drawing with markers at a low table while a woman sits beside him and helps (placeholder photo)",
+        position: "64% 50%",
+      },
+    ],
     finderTitle: "Check if we serve your town",
   },
 
@@ -164,7 +178,7 @@ export const keyStepsAba: Tenant = {
         short: "Community-based ABA",
         title: "Skills that carry into your community",
         body: "We help your child and your family navigate challenges outside your home, and carry the skills learned at home into the community: coping and tolerance, safety, play and leisure, self-advocacy and independence.",
-        photo: t("svc-community.jpg"),
+        photo: t("svc-community-54.jpg"),
         alt: "A father and his young son walking hand in hand along a leafy park path (placeholder photo)",
       },
       {
@@ -180,7 +194,7 @@ export const keyStepsAba: Tenant = {
         short: "Occupational therapy",
         title: "Occupational therapy alongside ABA",
         body: "Individualized occupational therapy that supports your child within the ABA setting: daily living activities, self-regulation, feeding, fine motor skills, strengthening, play skills and visual motor integration.",
-        photo: t("svc-ot.jpg"),
+        photo: t("svc-ot-54.jpg"),
         alt: "A boy leaning over a table, carefully coloring a picture with a pencil (placeholder photo)",
       },
     ],
@@ -226,6 +240,10 @@ export const keyStepsAba: Tenant = {
 
   faqs: [
     {
+      q: "What is ABA therapy?",
+      a: "Applied Behavior Analysis (ABA) is an evidence-based therapy that helps children with autism improve communication, behavior, social interaction and daily living skills through individualized treatment plans.",
+    },
+    {
       q: "Do I need an autism diagnosis before contacting you?",
       a: "No. You are welcome to contact us with questions even if your child has not yet received an autism diagnosis. We can guide you through the next steps and the resources available for your child's situation.",
     },
@@ -257,7 +275,8 @@ export const keyStepsAba: Tenant = {
 
   start: {
     title: "Schedule a free consultation",
-    body: "Whether your child has just received a diagnosis or you are exploring your options, we will answer your questions, explain the intake process and help you find the next step.",
+    // Homepage: "Your child just received a diagnosis of Autism Spectrum Disorder (ASD)?"
+    body: "Has your child just received an autism diagnosis? You may have countless questions, and it is not always clear where to start. Get in touch and we will help you find the right resources and answers, guide you in the right direction and design an individualized treatment plan for your child.",
     formTitle: "Contact us",
     formIntro: "Tell us a little about your child and we will get back to you.",
   },
@@ -268,5 +287,10 @@ export const keyStepsAba: Tenant = {
     ["About", ["Meet Jackie", "Why Key Steps", "Our process", "About ABA", "Resources", "FAQ", "Careers", "Contact"]],
   ],
   copyrightName: "Key Steps ABA Therapy",
-  previewNote: "Jackie's photo and the service-area map are your own. Because you don't post staff or client photos, the hero, approach and service photos are Unsplash placeholders, marked in their alt text. The words come from your own pages, and Jackie's story is from Meet Us.",
+  socials: [
+    { network: "facebook", href: "https://www.facebook.com/keystepsaba" },
+    { network: "instagram", href: "https://www.instagram.com/keystepsaba/" },
+    { network: "linkedin", href: "https://www.linkedin.com/company/key-steps-aba-therapy" },
+  ],
+  previewNote: "Jackie's photo and the service-area map are your own. Because you don't post staff or client photos, the hero, approach, service and values photos are Unsplash placeholders, marked in their alt text. The words come from your own pages, and Jackie's story is from Meet Us.",
 };

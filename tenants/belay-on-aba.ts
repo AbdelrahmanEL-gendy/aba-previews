@@ -69,7 +69,7 @@ export const belayOnAba: Tenant = {
     background: {
       src: t("hero-climbing.jpg"),
       alt: "A boy in a helmet and harness smiling on an indoor climbing wall while a man below holds the rope (placeholder photo)",
-      position: "50% 40%",
+      position: "86% 32%",
     },
     photos: [
       { src: t("hero-inset-boys.jpg"), alt: "Two young boys shaping modeling clay at a table", position: "55% 40%" },
@@ -191,34 +191,30 @@ export const belayOnAba: Tenant = {
       "ABA is the bedrock of Belay On. We follow best practices and gold-standard techniques, and our primary focus is to deliver therapy in the way that best serves each individual child. Today that means therapy in your home, with community treatment centers and in-school therapy on the way.",
     ],
     photo: { src: t("team-derek-barrows.jpg"), alt: "Derek Barrows, founder and CEO of Belay On Autism Services", caption: "Derek Barrows, founder" },
-    signoff: { name: "Derek Barrows", role: "Founder and CEO" },
+    signoff: { name: "Derek Barrows", role: "Founder and CEO. A husband and father with a background in pediatric healthcare, ABA therapy and therapy operations." },
   },
 
   // Jenna Martin's staff page, "What's your personal motto?"
   voice: { quote: "Celebrate your tiny victories.", name: "Jenna Martin", role: "BCBA at Belay On" },
 
+  // Derek's headshot already leads the story above, so the grid is the five BCBAs (one photo once per
+  // page). Bios are trimmed to the same length from each person's own staff page.
   team: {
     title: "Meet the Belay On team",
-    intro: "The people behind your child's care: our founder and the Board Certified Behavior Analysts who design and guide each plan, two of whom started at Belay On as behavior technicians.",
+    intro: "The Board Certified Behavior Analysts who design and guide each child's plan, led by our Regional Clinical Director. Two of them started at Belay On as behavior technicians.",
     style: "round",
     people: [
-      {
-        name: "Derek Barrows",
-        role: "Founder and CEO",
-        photo: t("team-derek-barrows.jpg"),
-        bio: "A husband and father with a background in pediatric healthcare, ABA therapy, private duty nursing and therapy operations. His personal motto: follow your heart.",
-      },
       {
         name: "Lissa Bonnstetter",
         role: "Regional Clinical Director, MS, BCBA, LBA",
         photo: t("team-lissa-bonnstetter.jpg"),
-        bio: "More than 10 years of ABA experience with children, teens and adults. She builds consistent care teams for each client, and was a competitive gymnast for 18 years.",
+        bio: "More than 10 years of ABA with children, teens and adults. She builds consistent care teams for each client, and was a competitive gymnast for 18 years.",
       },
       {
         name: "Alisha Arattuculam",
         role: "BCBA, MS, LBA",
         photo: t("team-alisha-arattuculam.jpg"),
-        bio: "Advanced at Belay On from Registered Behavior Technician to Lead Therapist and now BCBA, with a Master's in ABA from Monash University.",
+        bio: "Over four years in ABA, advancing at Belay On from Registered Behavior Technician to Lead Therapist to BCBA. Master's in ABA from Monash University.",
       },
       {
         name: "Anna Arn",
@@ -230,16 +226,42 @@ export const belayOnAba: Tenant = {
         name: "Jenna Martin",
         role: "BCBA, LBA",
         photo: t("team-jenna-martin.jpg"),
-        bio: "Started at Belay On as a lead RBT and is now a BCBA, with a passion for social skills, life skills and helping each child grow in autonomy.",
+        bio: "Began in ABA in 2020 as an RBT and grew at Belay On from lead RBT to BCBA. Passionate about social skills, life skills and each child's autonomy.",
       },
       {
         name: "Holland Thompson",
         role: "BCBA, M.Ed., LBA",
         photo: t("team-holland-thompson.jpg"),
-        bio: "Over a decade in ABA, which began in an inclusive preschool where she saw the impact of early intervention firsthand. Experienced in clinic and home settings.",
+        bio: "Over a decade in ABA, which began in an inclusive preschool where she saw the impact of early intervention. Experienced in clinic and home settings.",
       },
     ],
   },
+
+  // Home page: "Belay On is currently in network with all major insurance providers in North Texas, including
+  // ...", with these eight logos (harvested from /wp-content/uploads/2024/08/, white knocked out), and the
+  // complimentary benefits check (home, /insurance). Claims help: /faq.
+  insurance: {
+    title: "In network with all major North Texas insurers",
+    intro: "We offer a complimentary insurance benefits check, with a clear breakdown of what your plan covers and any out-of-pocket expenses you may incur. We also help with the insurance process, including submitting claims.",
+    items: [
+      { name: "Blue Cross Blue Shield", logo: t("ins-bcbs.png") },
+      { name: "Cigna", logo: t("ins-cigna.png") },
+      { name: "UnitedHealthcare", logo: t("ins-uhc.png") },
+      { name: "Aetna", logo: t("ins-aetna.png") },
+      { name: "Magellan Health", logo: t("ins-magellan.png") },
+      { name: "Tricare", logo: t("ins-tricare.png") },
+      { name: "Superior HealthPlan", logo: t("ins-superior.png") },
+      { name: "Texas Medicaid & Healthcare Partnership", logo: t("ins-tmhp.png") },
+    ],
+    note: "Most private health insurers cover ABA therapy. Every plan is different, so ask us for your free benefits check before you start.",
+  },
+
+  // Footer social icons on every page of belayonautismservices.com
+  socials: [
+    { network: "linkedin", href: "https://www.linkedin.com/company/belay-on-autism-services/" },
+    { network: "instagram", href: "https://www.instagram.com/belayonautism/" },
+    { network: "facebook", href: "https://www.facebook.com/profile.php?id=100089180837758" },
+  ],
 
   order: ["proofs", "services", "where", "approach", "story", "voice", "team", "how", "start", "faq"],
 
@@ -291,5 +313,5 @@ export const belayOnAba: Tenant = {
     ["About", ["Our story", "Our team", "Careers", "Blog"]],
   ],
   copyrightName: "Belay On Autism Services, LLC",
-  previewNote: "The team photos, logo and words are your own. The climbing photo at the top is an Unsplash placeholder, and the other activity photos are the licensed stock images already on your current site, until we use photos of your own sessions.",
+  previewNote: "The team photos, logo and words are your own, and the insurer logos are the ones on your current homepage. The climbing photo at the top is an Unsplash placeholder, and the other activity photos are the licensed stock images already on your current site, until we use photos of your own sessions.",
 };

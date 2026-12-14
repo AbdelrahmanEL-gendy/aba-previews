@@ -11,7 +11,19 @@ import type { Tenant } from "./types";
 // Family quotes are copied exactly from their site, trimmed before an exclamation mark where needed.
 // Program descriptions are condensed from their pages for them to review.
 
+// v2 (Dec 14): insurers from /insurance (no logos there, so wordmarks); socials from the footer of every
+// page (Facebook, Instagram, LinkedIn, TikTok); the five "Our ABA Therapy Services" on the home page
+// (Quality Care, Evaluations, Planning, Implementation, Education) are the approach cards, condensed from
+// their /services/* pages. Their home page shows no badges or awards.
+
 const t = (p: string) => `/t/steps-bh/${p}`;
+
+// Kept outside the tenant literal so the extra object-position the skin reads type-checks
+const gym = {
+  src: t("approach-gym.jpg"),
+  alt: "The sensory gym at a STEPS clinic, with a climbing wall, a swing and crash pads under the STEPS logo",
+  position: "40% 0%",
+};
 
 export const stepsBh: Tenant = {
   slug: "steps-bh",
@@ -86,15 +98,13 @@ export const stepsBh: Tenant = {
   approach: {
     title: "Strengthening skills one step at a time",
     body: "Every plan starts with your family. We use the science of learning to build communication, social and everyday living skills, and we keep adjusting the plan as your child grows.",
-    photo: {
-      src: t("approach-gym.jpg"),
-      alt: "The sensory gym at a STEPS clinic, with a climbing wall, a swing and crash pads under the STEPS logo",
-    },
+    photo: gym,
     points: [
-      ["A unified team", "Parents, teachers, BCBAs and RBTs each share what they see, and the team keeps re-evaluating progress together."],
-      ["Built around your child", "Goals are based on your child's abilities and your input. Activities and rewards are based on what your child enjoys."],
-      ["Therapy that feels like play", "Board games for turn-taking, unpacking a backpack, sorting laundry, riding bikes or dancing. We make therapy enjoyable while your child learns."],
-      ["Parents learn it too", "Your BCBA trains you in the strategies your child is practicing, including by telehealth at times that suit your work schedule."],
+      ["Quality care from a unified team", "Parents, teachers, BCBAs and RBTs each share what they see, and the team keeps communicating and re-evaluating progress together."],
+      ["Evaluations that find the why", "Observation, interviews and data, with tools like the FBA, ABLLS-R and VB-MAPP, show where your child needs support and the reason behind behaviors."],
+      ["A plan with goals you can measure", "Your BCBA writes realistic, measurable goals across communication, pre-academic, life and social skills, and decides with you on one-on-one or group work."],
+      ["Implementation that feels like play", "Board games for turn-taking, unpacking a backpack, sorting laundry, riding bikes or dancing, all chosen around what your child enjoys."],
+      ["Education for families and schools", "Your BCBA trains you in the strategies your child is practicing, and we run trainings and workshops for teachers and school teams."],
     ],
   },
 
@@ -199,7 +209,7 @@ export const stepsBh: Tenant = {
       src: t("story-shirt.jpg"),
       alt: "The back of a STEPS team shirt reading We take STEPS toward brighter",
       caption: "Stepping towards a brighter future",
-      position: "50% 40%",
+      position: "50% 60%",
     },
   },
 
@@ -331,5 +341,24 @@ export const stepsBh: Tenant = {
     ["About", ["About us", "Our team", "Careers", "Blog"]],
   ],
   copyrightName: "STEPS Behavioral Health",
+
+  insurance: {
+    title: "Insurance we work with",
+    intro: "We help your family obtain coverage for ABA services, and a private pay option is available. Don't see your plan? Let us know, as we keep adding in-network providers.",
+    items: [
+      { name: "CareFirst BlueCross BlueShield" },
+      { name: "Magellan Behavioral Health" },
+      { name: "United Healthcare" },
+      { name: "Cigna" },
+      { name: "Aetna" },
+      { name: "Medicaid" },
+    ],
+  },
+  socials: [
+    { network: "facebook", href: "https://www.facebook.com/stepsbcba/" },
+    { network: "instagram", href: "https://www.instagram.com/stepsbehavioralhealth/" },
+    { network: "linkedin", href: "https://www.linkedin.com/company/steps-behavioral-health/" },
+    { network: "tiktok", href: "https://www.tiktok.com/@stepsbh" },
+  ],
   previewNote: "All photos and the logo are from your own website: your home page, clinic pages, careers page and About Us headshots.",
 };

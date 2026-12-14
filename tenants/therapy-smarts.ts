@@ -90,10 +90,11 @@ export const therapySmarts: Tenant = {
     { icon: "clock", label: "Monday to Friday, 8 am to 5 pm" },
   ],
 
+  // The awards have their own row under the hero (badges), so these stay on the practice itself
   proofs: [
     { icon: "heart", label: "Therapist-led and family-owned since 2016" },
-    { icon: "award", label: "Best of Durham and Best of Chapel Hill 2026" },
-    { icon: "sparkles", label: "No. 1,792 on the Inc. 5000" },
+    { icon: "sparkles", label: "Speech, OT, PT, feeding and ABA under one roof" },
+    { icon: "pin", label: "Clinics in South Durham and Chapel Hill" },
     { icon: "shield", label: "In network with NC Medicaid, BCBS, Aetna, Cigna and UnitedHealthcare" },
   ],
 
@@ -186,7 +187,6 @@ export const therapySmarts: Tenant = {
         role: "Founder & CEO, Multilingual SLP",
         photo: t("team-avani.jpg"),
         alt: "Avani Shah",
-        bio: "A speech-language pathologist who built Therapy Smarts around one promise: to love every child like our own.",
       },
       { name: "Sarup Shah", role: "Chief Financial and Operations Officer", photo: t("team-sarup.jpg"), alt: "Sarup Shah" },
       { name: "Ms. Lindsey", role: "ABA Clinic Manager & BCBA", photo: t("team-lindsey.jpg"), alt: "Ms. Lindsey" },
@@ -276,7 +276,54 @@ export const therapySmarts: Tenant = {
 
   order: ["proofs", "services", "where", "reviews", "values", "gallery", "approach", "story", "voice", "team", "how", "start", "faq"],
 
+  // Home "We've got you covered!" block shows these nine logos (/wp-content/uploads/2023/06/Picture-1..9.png,
+  // white knocked out); the plan names without a logo are from /billing and /faq. Superbills: home.
+  insurance: {
+    title: "Insurance we accept",
+    intro: "We are in network and file claims for these plans, and we verify your coverage and give you a clear cost estimate before services begin.",
+    items: [
+      { name: "NC Medicaid", logo: t("ins-nc-medicaid.png") },
+      { name: "Blue Cross NC", logo: t("ins-bcbs-nc.png") },
+      { name: "UnitedHealthcare", logo: t("ins-uhc.png") },
+      { name: "Aetna", logo: t("ins-aetna.png") },
+      { name: "Cigna", logo: t("ins-cigna.png") },
+      { name: "AmeriHealth Caritas North Carolina", logo: t("ins-amerihealth.png") },
+      { name: "Carolina Complete Health", logo: t("ins-carolina-complete.png") },
+      { name: "UnitedHealthcare Community Plan", logo: t("ins-uhc-community.png") },
+      { name: "WellCare", logo: t("ins-wellcare.png") },
+      { name: "UMR" },
+      { name: "Healthy Blue" },
+      { name: "Alliance" },
+      { name: "Vaya Health" },
+      { name: "Trillium" },
+      { name: "Partners" },
+    ],
+    note: "BCBS covers all plans except Blue Home, and Aetna all except Duke Select. With an out-of-network plan, we offer superbills you can submit yourself, and we also have a private pay rate.",
+  },
+
+  // Recognition named on /our-team, the speech and OT pages and /in-the-media (Awards and Recognitions).
+  // No badge or logo artwork exists on their site (only photo posters), so these are set as type.
+  badges: [
+    { name: "Inc. 5000", detail: "No. 1,792 in 2025 and No. 1,218 in 2026 among America's fastest-growing companies" },
+    { name: "Best of Durham 2026", detail: "A community favorite, voted by local readers" },
+    { name: "Best of Chapel Hill 2026", detail: "A community favorite, voted by local readers" },
+    { name: "FAST 100 honoree, 2026", detail: "Fastest-growing Asian American-owned businesses, USPAACC" },
+  ],
+
+  // Footer icons on every page, plus the Google listing the homepage reviews link to
+  socials: [
+    { network: "facebook", href: "https://www.facebook.com/therapysmarts" },
+    { network: "youtube", href: "https://www.youtube.com/@therapysmartsinc" },
+    { network: "linkedin", href: "https://www.linkedin.com/company/therapysmarts/" },
+    { network: "instagram", href: "https://www.instagram.com/therapysmarts/" },
+    { network: "google", href: "https://maps.app.goo.gl/KZC4Yi6niDgbewji8" },
+  ],
+
   faqs: [
+    {
+      q: "Is my little one's development on track?",
+      a: "Early intervention is key. Our online milestone check lets you look at your child's developmental progress from ages 1 to 6, and you can call us at (919) 378-1340 to talk through anything you notice.",
+    },
     {
       q: "What ages do you work with?",
       a: "Children from infancy through adolescence. Speech, OT and PT are available from birth to 21. Our full-day ABA program is for ages 2 to 5, and our afterschool ABA program is for ages 6 to 13.",
@@ -324,5 +371,5 @@ export const therapySmarts: Tenant = {
     ["About", ["Our team", "Our promise", "FAQ", "Contact"]],
   ],
   copyrightName: "Therapy Smarts, Inc",
-  previewNote: "Every photo here is your own, from your homepage, service, clinic and team pages. The parent quotes are copied exactly from your testimonials page and homepage reviews.",
+  previewNote: "Every photo here is your own, from your homepage, service, clinic and team pages. The parent quotes are copied exactly from your testimonials page and homepage reviews, and the insurer logos are the ones on your homepage.",
 };

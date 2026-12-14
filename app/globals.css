@@ -226,3 +226,36 @@ details[open] .faq-icon { transform: rotate(45deg); }
   --font-sans: var(--ff-body), ui-sans-serif, system-ui, sans-serif;
   font-family: var(--font-sans);
 }
+
+/* ───────── v2 (batch 4 rework, app/v2): only pages carrying data-v2 get any of this ───────── */
+[data-v2] .ins-track { animation: ins-marquee 38s linear infinite; }
+[data-v2] .ins-strip:hover .ins-track { animation-play-state: paused; }
+@keyframes ins-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  [data-v2] .ins-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  [data-v2] .ins-track > [aria-hidden] { display: none; }
+  [data-v2] .ins-track > li { padding-inline: 0.875rem; }
+  [data-v2] .ins-track img { max-width: 7.5rem; }
+}
+
+/* Buttons and button-like links: a small lift and shadow on hover, a firm press, the arrow leans
+   toward where it goes, and a visible ring for keyboard focus. Text links keep their underline. */
+[data-v2] :is(a, button)[class*="rounded"]:is([class*="bg-"], [class*="border"]):not([data-plain]) {
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 220ms ease-out, background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out;
+}
+@media (hover: hover) {
+  [data-v2] :is(a, button)[class*="rounded"][class*="bg-"]:not([data-plain]):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -12px color-mix(in oklab, var(--t-ink) 55%, transparent);
+  }
+}
+[data-v2] :is(a, button)[class*="rounded"]:is([class*="bg-"], [class*="border"]):not([data-plain]):active { transform: translateY(0) scale(0.97); box-shadow: none; transition-duration: 90ms; }
+[data-v2] :is(a, button) svg.lucide-arrow-right, [data-v2] :is(a, button) svg.lucide-arrow-up-right, [data-v2] :is(a, button) svg.lucide-chevron-right { transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (hover: hover) {
+  [data-v2] :is(a, button):hover svg.lucide-arrow-right, [data-v2] :is(a, button):hover svg.lucide-chevron-right { transform: translateX(3px); }
+  [data-v2] :is(a, button):hover svg.lucide-arrow-up-right { transform: translate(2px, -2px); }
+}
+[data-v2] :is(a, button, summary, input, select, textarea):focus-visible { outline: 2px solid var(--t-accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  [data-v2] :is(a, button) { transition: none !important; transform: none !important; }
+}

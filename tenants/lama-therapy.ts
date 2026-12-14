@@ -10,6 +10,10 @@ import type { Tenant } from "./types";
 // Photos: all are their own. The six office photos on /new-patients and the staff headshots on /meet-the-team
 // and /aba. The service photos on their homepage and service pages are licensed stock and are not used.
 // Headshots are cropped to head and shoulders.
+// Dec 14 (v2, paedia skin): insurer logos from /insurance-fees (Aetna.jpg, Cigna.jpg, FloridaBlue.jpg,
+// UnitedHealthcare.jpg) and the homepage badge row (ASHA certified member, NBCOT, Tampa Bay Chamber 2025 Small
+// Business of the Year finalist, 2026 People's Choice Best of the Best bronze) harvested into ins-* and badge-*.
+// Socials: the Facebook and Instagram links on every page.
 
 const t = (p: string) => `/t/lama-therapy/${p}`;
 
@@ -302,6 +306,26 @@ export const lamaTherapy: Tenant = {
     ["About", ["Meet the team", "Carrollwood", "Lutz", "Blog"]],
   ],
   copyrightName: "Lama Pediatric Therapy",
+  insurance: {
+    title: "Insurance we accept for ABA",
+    intro: "We are not a Medicaid provider for ABA. Private pay rates are available, and we are a direct provider of the Family Empowerment Scholarship.",
+    items: [
+      { name: "Aetna", logo: t("ins-aetna.png") },
+      { name: "Cigna", logo: t("ins-cigna.png") },
+      { name: "Florida Blue", logo: t("ins-florida-blue.png") },
+      { name: "UnitedHealthcare", logo: t("ins-unitedhealthcare.png") },
+    ],
+  },
+  badges: [
+    { name: "People's Choice Best of the Best 2026, Bronze", logo: t("badge-best-of-the-best.png"), detail: "Memberships and awards" },
+    { name: "Tampa Bay Chamber 2025 Small Business of the Year finalist", logo: t("badge-tampa-bay-chamber.png"), detail: "Memberships and awards" },
+    { name: "American Speech-Language-Hearing Association, certified member", logo: t("badge-asha.png"), detail: "Memberships and awards" },
+    { name: "National Board for Certification in Occupational Therapy", logo: t("badge-nbcot.png"), detail: "Memberships and awards" },
+  ],
+  socials: [
+    { network: "facebook", href: "https://www.facebook.com/speechtherapytampa" },
+    { network: "instagram", href: "https://www.instagram.com/lamapediatrictherapy" },
+  ],
   previewNote:
-    "Every photo on this page is your own: your clinic rooms and building from your New Patients page, and your team headshots. No stock photos are used.",
+    "Every photo on this page is your own: your clinic rooms and building from your New Patients page, and your team headshots. The insurer logos and badges are the ones on your site. No stock photos are used.",
 };

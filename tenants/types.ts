@@ -194,4 +194,19 @@ export type Tenant = {
   copyrightName: string;
   /** Shown in the footer, e.g. which photos are placeholders */
   previewNote?: string;
+
+  /** v2 (batch 4): insurers or funders the practice names on its own site, shown as a logo marquee */
+  insurance?: {
+    title: string;
+    intro?: string;
+    /** logo: a file under public/t/<slug>/ harvested from their site; without one the name is set as a wordmark */
+    items: { name: string; logo?: string }[];
+    note?: string;
+  };
+  /** v2: every social profile linked from their site. Never drop one. */
+  socials?: { network: SocialNetwork; href: string }[];
+  /** v2: badges, awards, accreditations or memberships shown on their homepage */
+  badges?: { name: string; logo?: string; detail?: string }[];
 };
+
+export type SocialNetwork = "facebook" | "instagram" | "linkedin" | "youtube" | "tiktok" | "x" | "pinterest" | "google";

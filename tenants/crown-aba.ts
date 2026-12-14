@@ -8,8 +8,10 @@ import type { Tenant } from "./types";
 // No team, no family reviews and no gallery: the site names nobody but the founder, and the
 // New Hampshire page's "What Families Are Saying" block is empty. The story is the founder letter on
 // /about-us, lightly trimmed, with the one line used as the `voice` quote copied exactly.
-// Insurers are not listed: the New Hampshire page names Horizon NJ Health and Fidelis Care (New Jersey
-// and New York plans), so only their own line "Most major insurances accepted" is used.
+// Insurers (Dec 14 v2): the homepage insurer logo row shows Aetna, UnitedHealthcare Community Plan, Fidelis Care,
+// Horizon NJ Health, Wellpoint and Medicaid (crownabatherapy.com, logos harvested into ins-*.png). All six are
+// listed because their homepage shows all six, even though Fidelis (NY) and Horizon NJ Health (NJ) look carried over.
+// Socials: Facebook, Instagram and LinkedIn icons in the site footer.
 // Photos: every image on their site is stock (cut-outs inside brand shapes, blog covers with the logo
 // on them, a tinted WhatsApp background), so every photo here is an Unsplash placeholder, labelled
 // in its alt text and in previewNote. Unsplash IDs (short / image): hero ZToiambLRzU
@@ -19,6 +21,10 @@ import type { Tenant } from "./types";
 // bpyZPBzn9cQ (photo-1786290595171-fbbcb3b01ae1), parents T6pS-Dr8ams (photo-1758687126227-48c2fa04b653),
 // communication 3Xa4JziXxa0 (photo-1759678444821-565ff103465c), daily living Rx3hQk-d6F8
 // (photo-1651146494264-1b3a54f71175).
+// Dec 14 (v2, paedia skin): stock-hands.jpg (Unsplash photo-1495900593237-22dc861b231d) is cropped below the
+// boy's face into svc-inhome-hands.jpg for the in-home card; the old in-home photo (svc-home.jpg, a boy at a puzzle)
+// moves beside the values list as values-puzzle.jpg, cropped above the adult hand. svc-parents-54 and
+// svc-daily-living-54 are 5:4 crops so every face stays in frame. Core values carry their own lines from /about-us.
 // Logo: their own Crown-Logo-01-scaled.png (transparent, trimmed). Colours are theirs: #2e4ca0 blue
 // (logo wordmark and site CSS), #00aa8c teal (the child in the logo) and #ebc257 crown yellow.
 
@@ -77,8 +83,16 @@ export const crownAba: Tenant = {
       src: t("hero-puzzle.jpg"),
       alt: "A young boy at a kitchen table working on a puzzle and looking up (placeholder photo)",
       position: "70% 40%",
-      mobilePosition: "65% 35%",
+      mobilePosition: "47% 30%",
     },
+    // Read by the paedia skin as the photo beside the values list
+    photos: [
+      {
+        src: t("values-puzzle.jpg"),
+        alt: "A boy kneeling on a living room carpet, fitting puzzle pieces into a box (placeholder photo)",
+        position: "50% 0%",
+      },
+    ],
     finderTitle: "Find in-home ABA near you",
   },
 
@@ -117,8 +131,8 @@ export const crownAba: Tenant = {
         short: "In-home ABA therapy",
         title: "In-home ABA therapy",
         body: "We bring therapy to your home, where your child feels most safe and comfortable. No long drives or missed appointments, just consistent care that works around your family's schedule.",
-        photo: t("svc-home.jpg"),
-        alt: "A boy kneeling on a living room carpet, fitting puzzle pieces into a box (placeholder photo)",
+        photo: t("svc-inhome-hands.jpg"),
+        alt: "A boy's hands holding small colorful building blocks as he sits on a sofa at home (placeholder photo)",
       },
       {
         id: "school",
@@ -141,7 +155,7 @@ export const crownAba: Tenant = {
         short: "Parent training",
         title: "Parent training, step by step",
         body: "Our BCBAs meet with you regularly to walk through strategies you can use at home, at the grocery store or during a tough bedtime routine, so you can support your child's growth with confidence.",
-        photo: t("svc-parents.jpg"),
+        photo: t("svc-parents-54.jpg"),
         alt: "A father, mother and son building with colorful toy blocks on the floor (placeholder photo)",
       },
       {
@@ -157,7 +171,7 @@ export const crownAba: Tenant = {
         short: "Daily living skills",
         title: "Daily living skills",
         body: "From brushing teeth to getting dressed, kids take charge of their routine, building the independence and confidence that carry into school, home and beyond.",
-        photo: t("svc-daily-living.jpg"),
+        photo: t("svc-daily-living-54.jpg"),
         alt: "An older boy helping a younger boy brush his teeth (placeholder photo)",
       },
     ],
@@ -165,16 +179,17 @@ export const crownAba: Tenant = {
 
   approach: {
     title: "Support that's effective and enjoyable",
-    body: "Our philosophy is rooted in positivity and engagement. We make sure your child enjoys their time with us while making meaningful strides forward, breaking big skills into small, manageable steps.",
+    // Homepage: "What Is ABA?", the eight skill areas and "Why Choose Crown ABA"
+    body: "ABA breaks big skills into small, manageable steps, and we customize it to fit your child. Together we work on daily living, communication, behavior, sensory integration, social skills, executive function, emotional regulation and confidence, in sessions your child enjoys.",
     photo: {
       src: t("approach-puzzle.jpg"),
       alt: "A child's hands fitting together the pieces of a colorful animal puzzle (placeholder photo)",
     },
     points: [
-      ["Personalized therapy", "Every child is wonderfully unique, so we dive deep to understand what motivates your child and how they learn best, then tailor each session to fit."],
-      ["Passionate therapists", "Our certified BCBAs and RBTs are committed to the highest standards of care and dedicated to helping every child learn, grow and thrive."],
-      ["Play-based learning", "Games, interactive tasks and hands-on activities keep your child motivated, so therapy is something they look forward to."],
-      ["Regular monitoring", "If your child excels in one area, we shift the focus to keep momentum. If they're struggling, we adjust strategies to give more support."],
+      ["Personalized therapy", "Every child is wonderfully unique, and their therapy should be too, so we create sessions tailored just for them."],
+      ["Passionate therapists", "Our therapists don't just show up, they show heart. They're committed to the highest standards of care and to helping every child learn, grow and thrive."],
+      ["Play-based learning", "Learning should be fun. Engaging activities and creative approaches make therapy something your child can look forward to."],
+      ["Parent training", "Our parent training brings you right into the care team, step by step, so you can confidently support your child's growth and celebrate their success."],
     ],
   },
 
@@ -207,17 +222,24 @@ export const crownAba: Tenant = {
 
   values: {
     title: "Our core values",
-    items: ["Personalized care", "Engagement and fun", "Regular monitoring", "Expert team", "Family partnership"],
+    // /about-us "Our Core Values", each with its own line
+    items: [
+      "Personalized care: When we say personalized therapy, we mean it. We dive deep to understand what motivates your child and how they learn best.",
+      "Engagement and fun: Therapy should never feel like a chore. Play-based learning and creative strategies keep sessions enjoyable and your child motivated and excited to learn.",
+      "Regular monitoring: If your child excels in one area, we shift the focus to keep momentum. If they're struggling, we adjust strategies to give more support.",
+      "Expert team: Our certified BCBAs and RBTs are passionate about helping your child succeed, using proven ABA methods so each step is effective, positive and lasting.",
+      "Family partnership: We work closely with families, so your child's therapy is personalized, effective and part of everyday life.",
+    ],
   },
 
   where: {
     title: "In-home ABA across Maryland and New Hampshire",
     body: "Sessions happen in your living room, your kitchen or your backyard, wherever your child learns best. We also work with children at school and in approved daycare programs.",
     office: {
-      label: "Maryland office",
-      lines: ["12530 Fairwood Parkway Suite 102", "Bowie, MD 20720"],
+      label: "Our offices",
+      lines: ["Maryland: 12530 Fairwood Parkway Suite 102, Bowie, MD 20720", "New Hampshire: 20 Foundry St, Concord, NH 03301, (603) 686-7600"],
     },
-    extra: "Our New Hampshire office is at 20 Foundry St, Concord, NH 03301, (603) 686-7600, serving Nashua, Concord, Manchester, Salem and nearby communities. In Maryland we also serve Carroll, Charles, Dorchester, Garrett, Harford, Somerset, St. Mary's, Washington and Worcester counties.",
+    extra: "In Maryland we also serve Carroll, Charles, Dorchester, Garrett, Harford, Somerset, St. Mary's, Washington and Worcester counties. In New Hampshire we also serve Salem and nearby communities.",
   },
 
   voice: {
@@ -276,5 +298,22 @@ export const crownAba: Tenant = {
     ["About", ["About us", "Resources", "Join our team", "FAQs", "Contact us"]],
   ],
   copyrightName: "Crown ABA Therapy",
-  previewNote: "Every photo here is an Unsplash placeholder (the hero, the founder letter photo, the approach photo and the six service photos), because the images on your current site are stock. The logo, the words, Ari's letter and the FAQs come from your own pages.",
+  insurance: {
+    title: "Insurance we accept",
+    intro: "Most major insurances accepted, and in most cases ABA is covered by Medicaid too. Our billing team checks your benefits before your first session, so you know what to expect.",
+    items: [
+      { name: "Aetna", logo: t("ins-aetna.png") },
+      { name: "UnitedHealthcare Community Plan", logo: t("ins-uhc-community-plan.png") },
+      { name: "Wellpoint", logo: t("ins-wellpoint.png") },
+      { name: "Medicaid", logo: t("ins-medicaid.png") },
+      { name: "Horizon NJ Health", logo: t("ins-horizon-nj-health.png") },
+      { name: "Fidelis Care", logo: t("ins-fidelis-care.png") },
+    ],
+  },
+  socials: [
+    { network: "facebook", href: "https://www.facebook.com/profile.php?id=61573020854506" },
+    { network: "instagram", href: "https://www.instagram.com/crownaba/" },
+    { network: "linkedin", href: "https://www.linkedin.com/company/crown-aba" },
+  ],
+  previewNote: "Every photo here is an Unsplash placeholder (the hero, the founder letter photo, the approach photo, the values photo and the six service photos), because the images on your current site are stock. The logo, the insurer logos, the words, Ari's letter and the FAQs come from your own pages.",
 };

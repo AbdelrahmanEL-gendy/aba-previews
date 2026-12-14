@@ -15,6 +15,9 @@ import { Icon } from "../icons";
 import { Logo, PhoneLink, anchorFor, pos } from "../kit";
 import { skinFor } from "@/tenants/skins";
 import { SKINS } from "../skins";
+import { SKINS_V2 } from "../v2/skins";
+import { MotionV2 } from "../v2/motion";
+import { v2SkinFor } from "@/tenants/v2";
 import { ChalkDefs, ChalkPlanet, ChalkStar, ChalkUnderline, PlainUnderline, STEP_COLORS, StepsBars, StepsUnderline } from "../motifs";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -1224,6 +1227,21 @@ export default async function TenantPage({ params }: Props) {
   const t = getTenant((await params).slug);
   if (!t) notFound();
   const font = display[t.font];
+  const v2 = v2SkinFor(t.slug);
+  if (v2) {
+    const SkinV2 = SKINS_V2[v2];
+    return (
+      <div data-skin={v2} data-v2="" className={`${body.variable} ${font.variable} font-sans`}>
+        <style>{themeCss(t.theme)}</style>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
+          Skip to content
+        </a>
+        <SkinV2 t={t} />
+        <MotionV2 />
+        <Track site={t.slug} />
+      </div>
+    );
+  }
   const skin = skinFor(t.slug);
   const Skin = skin ? SKINS[skin] : undefined;
   return (

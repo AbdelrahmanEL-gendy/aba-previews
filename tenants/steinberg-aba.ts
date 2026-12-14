@@ -6,11 +6,12 @@ import type { Tenant } from "./types";
 // (social skills, school consultations, behavior plans & parent coaching, feeding, potty training, sleep).
 // Areas: the homepage "ABA Therapy in Chicago" paragraph. Insurance: /insurance (BCBS of Illinois PPO and BCBS HMO,
 // single-case agreements, Missing Piece billing). Award: the 2019 Best of Skokie badge in the site footer.
-// Story: /about "About our founder". Team: /about/our-team, leadership and behavior analysts only (the 11 ABA
-// therapists are mentioned in the intro, not pictured). Reviews: copied word for word from /aba-services/feeding-therapy
+// Story: /about "About our founder". Team: /about/our-team, leadership and behavior analysts pictured; the 11 ABA
+// therapists listed by name only. Socials: every page footer (Facebook, X, LinkedIn) and /contact (Pinterest).
+// Badges: the site footer (2019 Best of Skokie award, BACB ACE provider logo). Reviews: copied word for word from /aba-services/feeding-therapy
 // (Jill Harte), /professionals (Gail) and /aba-services/social-skills (Lakey Silber).
 // Photos: every photo is their own. The team night photo is on /abacareers; the founder photo is on /about; the
-// headshots are the round cut-outs on /about/our-team, padded to 4:5 with their own teal. The three event booth
+// headshots are the round cut-outs on /about/our-team, cropped inside the circle (head-*.jpg). The three event booth
 // photos are from their WordPress uploads (2018/04 and 2020/01) and are not shown on a live page today.
 // The service photos on their live site are Shutterstock images, so none of them are used.
 // Service descriptions are condensed from their pages for them to review.
@@ -133,7 +134,6 @@ export const steinbergAba: Tenant = {
     paragraphs: [
       "Sarah grew up with a younger brother with autism. Today she is a wife and the mother of seven young children, and she brings the heart of a sister and a mother to every family she meets.",
       "She received her Masters in Psychology: Applied Behavior Analysis from California State University, Los Angeles, and is a Board Certified Behavior Analyst with over 15 years of experience in home, school and clinical settings.",
-      "At Steinberg Behavior Solutions, the whole team shares the same mission: connect to each child and family with the brain of a behavior analyst and the heart of a friend.",
     ],
     photo: {
       src: t("story-sarah.jpg"),
@@ -215,29 +215,37 @@ export const steinbergAba: Tenant = {
 
   team: {
     title: "Get to know our team",
-    intro: "Our leadership and behavior analysts, handpicked and highly skilled. Alongside them, eleven ABA therapists work directly with children every week.",
+    intro: "A handpicked team of highly skilled professionals: our leadership and behavior analysts, and the ABA therapists who work one-on-one with children.",
     style: "round",
+    // Headshots are their own round cut-outs from /about/our-team, cropped inside the circle so only the photo shows.
+    // The ABA therapists are listed by name only. Safia Sultana's card on their site uses a stock silhouette
+    // (girl-employee-placeholder), so no therapist photos are shown and nobody is given a placeholder face.
     people: [
-      {
-        name: "Sarah Steinberg",
-        role: "MS, BCBA, LBA-IL · Founder & President",
-        photo: t("team-sarah.jpg"),
-        alt: "Sarah Steinberg",
-        bio: "A BCBA with over 15 years of experience in home, school and clinical settings, who grew up with a younger brother with autism.",
-      },
-      { name: "Jill Hollederer", role: "MS, BCBA, LBA-IL · Clinical Director", photo: t("team-jill.jpg"), alt: "Jill Hollederer" },
-      { name: "Jennifer Negrete", role: "Client Services Coordinator", photo: t("team-jennifer.jpg"), alt: "Jennifer Negrete" },
-      { name: "Dan Lynch", role: "MS, BCBA, LBA-IL · Clinical Lead Supervisor", photo: t("team-dan.jpg"), alt: "Dan Lynch" },
-      { name: "Brendan Birmingham", role: "MS, BCBA, LBA-IL · BCBA", photo: t("team-brendan.jpg"), alt: "Brendan Birmingham" },
-      { name: "Elena Molloy", role: "MA, BCBA, LBA-IL · BCBA", photo: t("team-elena.jpg"), alt: "Elena Molloy" },
-      { name: "Faith Cardenas", role: "MA, BCaBA, LBA-IL · BCaBA", photo: t("team-faith.jpg"), alt: "Faith Cardenas" },
+      { name: "Sarah Steinberg", role: "MS, BCBA, LBA-IL · Founder & President", photo: t("head-sarah.jpg"), alt: "Sarah Steinberg" },
+      { name: "Jill Hollederer", role: "MS, BCBA, LBA-IL · Clinical Director", photo: t("head-jill.jpg"), alt: "Jill Hollederer" },
+      { name: "Jennifer Negrete", role: "Client Services Coordinator", photo: t("head-jennifer.jpg"), alt: "Jennifer Negrete" },
+      { name: "Dan Lynch", role: "MS, BCBA, LBA-IL · BCBA, Clinical Lead Supervisor", photo: t("head-dan.jpg"), alt: "Dan Lynch" },
+      { name: "Brendan Birmingham", role: "MS, BCBA, LBA-IL · BCBA", photo: t("head-brendan.jpg"), alt: "Brendan Birmingham" },
+      { name: "Elena Molloy", role: "MA, BCBA, LBA-IL · BCBA", photo: t("head-elena.jpg"), alt: "Elena Molloy" },
+      { name: "Faith Cardenas", role: "MA, BCaBA, LBA-IL · BCaBA", photo: t("head-faith.jpg"), alt: "Faith Cardenas" },
+      { name: "Uche Chinweokwu", role: "ABA Therapist" },
+      { name: "Grace Coyne", role: "ABA Therapist" },
+      { name: "Tucker Felts", role: "ABA Therapist" },
+      { name: "Dora Herrera", role: "ABA Therapist" },
+      { name: "Cassie Jao", role: "ABA Therapist" },
+      { name: "Alexa Karp", role: "ABA Therapist" },
+      { name: "Esther (Esti) Kohn", role: "ABA Therapist" },
+      { name: "Mahreen Qureshi", role: "ABA Therapist" },
+      { name: "Safia Sultana", role: "ABA Therapist" },
+      { name: "Alexandra Szarej", role: "ABA Therapist" },
+      { name: "Miranda Yasak", role: "ABA Therapist" },
     ],
   },
 
   // /aba-therapy "How ABA Therapy Works at SBS" and /what-is-aba-therapy/in-home-aba-therapy
   steps: {
     title: "How ABA therapy works at SBS",
-    intro: "We make all the calls and do the legwork with your insurance, so you can focus on your child.",
+    intro: "From the first call to weekly supervision meetings, a Board Certified Behavior Analyst guides your child's program.",
     items: [
       { title: "Consultation and assessment", body: "Call 847.676.5398 or fill out our form. A BCBA meets with you and evaluates your child's needs, behaviors and goals at home or at school." },
       { title: "A personalized plan", body: "Your BCBA writes a treatment plan that targets every area of your child's development." },
@@ -320,6 +328,27 @@ export const steinbergAba: Tenant = {
     formIntro: "Leave your details and our intake coordinator will be in touch.",
   },
 
+  // /insurance (plans, single-case agreements, Missing Piece) and the homepage "Insurance" and "No Paperwork" blocks.
+  // Their site shows no insurer logos, so the names render as wordmarks.
+  insurance: {
+    title: "Insurance we accept",
+    intro: "We make all the calls and do all the legwork to get the insurance coverage you need, and we handle all of the paperwork, including authorization and appeals.",
+    items: [{ name: "Blue Cross Blue Shield of Illinois PPO" }, { name: "Blue Cross Blue Shield HMO" }],
+    note: "If your carrier is not listed, ask us about a single-case agreement to be covered as in-network. We work with Missing Piece Billing and Consultation Services on everything from eligibility and authorizations to exclusions and denials.",
+  },
+  // Footer of every page (Facebook, X, LinkedIn) and /contact (Pinterest)
+  socials: [
+    { network: "facebook", href: "https://www.facebook.com/SteinbergBehaviorSolutions" },
+    { network: "x", href: "https://twitter.com/ChildBehaviors" },
+    { network: "linkedin", href: "https://www.linkedin.com/company/steinberg-behavior-solutions" },
+    { network: "pinterest", href: "https://www.pinterest.com/SteinbergBS/" },
+  ],
+  // Site footer: the 2019 Best of Skokie award and the BACB ACE provider logo (files from their uploads)
+  badges: [
+    { name: "2019 Best of Skokie Award, Educational Consultant", logo: t("badge-best-of-skokie-2019.png"), detail: "Best of Skokie 2019" },
+    { name: "BACB Authorized Continuing Education (ACE) Provider", logo: t("badge-bacb-ace.png"), detail: "BACB ACE Provider" },
+  ],
+
   footer: [
     ["Services", ["ABA therapy", "Parent coaching", "School consultations", "Social skills", "Feeding therapy", "Potty training", "Sleep support"]],
     ["Families", ["What is ABA therapy?", "In-home ABA therapy", "Insurance", "Books", "Blog", "Contact"]],
@@ -327,5 +356,5 @@ export const steinbergAba: Tenant = {
   ],
   copyrightName: "Steinberg Behavior Solutions",
   previewNote:
-    "Every photo and the logo are your own: your team night photo, event booth photos from your site's uploads, Sarah's About page photo and your team headshots. No stock or placeholder photos are used.",
+    "Every photo and the logo are your own: your team night photo, event booth photos from your site's uploads, Sarah's About page photo and your team headshots, cropped inside their circles. ABA therapists are listed by name, so the placeholder silhouette on your team page is not shown. No stock photos are used.",
 };

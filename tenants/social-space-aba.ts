@@ -79,7 +79,8 @@ export const socialSpaceAba: Tenant = {
   proofs: [
     { icon: "users", label: "A one-on-one therapist for every child, all day" },
     { icon: "heart", label: "ABA and family mental health counseling together" },
-    { icon: "sparkles", label: "Autism day program for ages 2 to 8" },
+    // "No Waitlist!" is the title of their home page
+    { icon: "clock", label: "No waitlist" },
     { icon: "shield", label: "Locally owned in Arkansas, not a national chain" },
   ],
 
@@ -116,7 +117,7 @@ export const socialSpaceAba: Tenant = {
         id: "in-school",
         short: "In-school ABA",
         title: "In-school ABA therapy",
-        body: "Our Registered Behavior Technicians work with your child one-on-one in the classroom, to stay engaged, make friends and learn during group instruction.",
+        body: "Our Registered Behavior Technicians work with your child one-on-one in the classroom, to stay engaged, make friends and learn during group instruction. Kids can join our social clubs too: Video Games, Art and Design, Sports and Fitness, Board Games and more.",
         photo: t("svc-in-school.jpg"),
         alt: "A boy in glasses drawing at a classroom desk beside a classmate (placeholder photo)",
       },
@@ -170,17 +171,11 @@ export const socialSpaceAba: Tenant = {
   },
 
   team: {
-    title: "Meet the team",
-    intro: "The people behind Social Space ABA Therapy, from clinical care to outreach.",
+    // Brandon (CEO) is left out here because his photo already leads the founder story above
+    title: "Meet the leadership team",
+    intro: "Alongside founder Brandon Sikes, these are the people leading operations, clinical care and outreach.",
     style: "portrait",
     people: [
-      {
-        name: "Brandon Sikes, MS, BCBA",
-        role: "CEO",
-        photo: t("team-brandon-sikes.jpg"),
-        alt: "Brandon Sikes",
-        bio: "ABA startup expert and founder of Social Space ABA, with a track record of launching 6 successful ABA programs in underserved areas.",
-      },
       { name: "Jason Weatherford", role: "COO", photo: t("team-jason-weatherford.jpg"), alt: "Jason Weatherford" },
       { name: "Paige Sikes, MS, BCBA", role: "Clinical Director", photo: t("team-paige-sikes.jpg"), alt: "Paige Sikes" },
       { name: "Tamela Hedrick, LMSW", role: "CMO", photo: t("team-tamela-hedrick.jpg"), alt: "Tamela Hedrick" },
@@ -242,6 +237,12 @@ export const socialSpaceAba: Tenant = {
     formTitle: "Get in touch",
     formIntro: "Leave your details and our team will contact you.",
   },
+
+  // Footer links on every page of their site
+  socials: [
+    { network: "facebook", href: "https://www.facebook.com/profile.php?id=100090497711463" },
+    { network: "instagram", href: "https://www.instagram.com/socialspaceaba/" },
+  ],
 
   footer: [
     ["Programs", ["Autism Day Program", "In-school ABA", "Parent and family training"]],

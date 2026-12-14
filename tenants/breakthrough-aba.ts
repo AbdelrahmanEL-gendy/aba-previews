@@ -11,6 +11,11 @@ import type { Tenant } from "./types";
 // The values list is the "Our Values" wall in their Cypress lobby, as shown in the tour.
 // Gallery captions are the tour's own on-screen titles. The site has no reviews and no team page.
 // Service descriptions are condensed from their pages for them to review.
+// v2 (Dec 14): insurers from /autism-therapy-enrollment-process/autism-therapy-insurance-funding/ (no logos
+// on their site, so wordmarks); socials from the footer of every page (Facebook, Instagram, LinkedIn) plus
+// their YouTube channel @BreakthroughABA, whose two videos are embedded on the home page. FAQ additions:
+// "What is Autism?" and the Surgeon General / CDC line from the home page, assessment tools from
+// /autism-early-intervention-developmental-screening/, school support from /autism-education-services-teacher-training/.
 
 const t = (p: string) => `/t/breakthrough-aba/${p}`;
 
@@ -268,7 +273,11 @@ export const breakthroughAba: Tenant = {
   faqs: [
     {
       q: "What is ABA therapy?",
-      a: "Applied Behavior Analysis is an evidence-based, scientific approach used to improve behavior and build learning and everyday skills. Children practice those skills in therapy and then use them at home, at school and in the community.",
+      a: "Applied Behavior Analysis is the leading, evidence-based approach to the social, communication and behavior challenges associated with autism, endorsed by the U.S. Surgeon General and the CDC. Children practice new skills in therapy and then use them at home, at school and in the community.",
+    },
+    {
+      q: "What is autism?",
+      a: "Autism spectrum disorder is a developmental disorder that often appears in early childhood, with challenges in repetitive behaviors, social interaction and communication. The strengths and challenges of each child vary greatly, and every child has their own gifts and abilities.",
     },
     {
       q: "What ages do you work with?",
@@ -285,6 +294,14 @@ export const breakthroughAba: Tenant = {
     {
       q: "Which insurance do you accept?",
       a: "We are in-network with Blue Cross Blue Shield, UnitedHealthcare (Optum), Carelon Behavioral Health, Magellan, Aetna and Tricare. Our intake specialist checks your benefits for you, and private pay options are also available.",
+    },
+    {
+      q: "How do you assess my child?",
+      a: "A BCBA uses tools matched to your child's age and skills, such as the ABLLS-R, VB-MAPP, AFLS, ESDM and CALS, and may run a Functional Behavior Assessment to understand the causes of challenging behavior. The results set the starting point for your child's plan.",
+    },
+    {
+      q: "Can you support my child at school?",
+      a: "Yes. We coordinate with teachers and school districts, support children in the classroom, in virtual school and in preschool and daycare settings, and run an After School Program where school-age children learn and practice social skills with peers.",
     },
     {
       q: "Do you serve families outside Houston?",
@@ -305,6 +322,25 @@ export const breakthroughAba: Tenant = {
     ["About", ["Our founder", "Our values", "FAQ", "Careers", "Contact"]],
   ],
   copyrightName: "Breakthrough ABA",
+
+  insurance: {
+    title: "Insurance we accept",
+    intro: "We are in-network with these plans, and our intake specialist checks your benefits for you. Private pay options are also available.",
+    items: [
+      { name: "Blue Cross Blue Shield" },
+      { name: "UnitedHealthcare (Optum)" },
+      { name: "Carelon Behavioral Health" },
+      { name: "Magellan" },
+      { name: "Aetna" },
+      { name: "Tricare" },
+    ],
+  },
+  socials: [
+    { network: "facebook", href: "https://www.facebook.com/Breakthrough-ABA-107924405191065" },
+    { network: "instagram", href: "https://www.instagram.com/breakthrough_aba/" },
+    { network: "linkedin", href: "https://www.linkedin.com/company/breakthrough-aba" },
+    { network: "youtube", href: "https://www.youtube.com/@BreakthroughABA" },
+  ],
   previewNote:
     "Every photo is your own: stills from your Cypress clinic tour and your founder welcome video on YouTube. The words come from your own pages, and the mission line is quoted exactly from your About page.",
 };

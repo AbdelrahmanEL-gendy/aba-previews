@@ -68,9 +68,9 @@ export const socialCircleAba: Tenant = {
     },
     photos: [
       {
-        src: t("hero-climbing-wall.jpg"),
-        alt: "Two boys on the climbing wall at the Social Circle ABA center",
-        position: "50% 30%",
+        src: t("stock-puzzle.jpg"),
+        alt: "A child fitting pieces into a colourful wooden number puzzle (placeholder photo)",
+        position: "40% 50%",
       },
     ],
     finderTitle: "Where we provide care",
@@ -111,8 +111,8 @@ export const socialCircleAba: Tenant = {
     title: "Why Social Circle ABA?",
     body: "We prioritize the well-being and progress of each child. Our team takes the time to understand your family's needs, so every decision is driven by what is best for your child, in a warm, family-friendly space where parents' voices are heard.",
     photo: {
-      src: t("center-tracing.jpg"),
-      alt: "A child tracing shapes with a marker at a table by the window at the Social Circle ABA center",
+      src: t("stock-stacking.jpg"),
+      alt: "A child stacking cardboard picture blocks into a tower (placeholder photo)",
     },
     points: [
       ["Experienced BCBAs", "BCBAs who understand what each child should work on assess your child and build a plan around their unique abilities."],
@@ -182,13 +182,7 @@ export const socialCircleAba: Tenant = {
         src: t("hero-climbing-wall.jpg"),
         alt: "Two boys on the climbing wall at the Social Circle ABA center",
         caption: "Climbing wall",
-        position: "50% 35%",
-      },
-      {
-        src: t("center-book.jpg"),
-        alt: "A smiling boy turning the pages of a picture book",
-        caption: "Story time",
-        position: "50% 30%",
+        position: "50% 22%",
       },
       {
         src: t("center-tracing.jpg"),
@@ -200,11 +194,7 @@ export const socialCircleAba: Tenant = {
         src: t("center-blocks.jpg"),
         alt: "A boy building with colourful blocks beside his therapist",
         caption: "1:1 therapy",
-      },
-      {
-        src: t("center-shape-tiles.jpg"),
-        alt: "Three children building with shape tiles together on the floor",
-        caption: "Playing with peers",
+        position: "60% 40%",
       },
     ],
   },
@@ -243,14 +233,51 @@ export const socialCircleAba: Tenant = {
     role: "Passaic, New Jersey",
   },
 
+  // Their home page list "ABA Therapy can help your child improve", word for word (details split with ";")
   values: {
-    title: "Every child is cherished here",
-    items: ["Personalized care", "Experienced BCBAs", "The right therapist for each child", "Parents' voices heard", "Progress checked every session", "A family-friendly team"],
+    title: "ABA therapy can help your child improve",
+    items: [
+      "Communication: Understanding and following directions; Requesting desires; Expressing feelings",
+      "Social: Interacting with peers; Parallel play; Turn taking",
+      "Behavior: Decreasing negative behavior; Increasing functionally appropriate behavior",
+      "Functional: Safety skills; Toilet training; Eating with utensils",
+    ],
   },
 
-  order: ["proofs", "approach", "services", "how", "gallery", "where", "story", "voice", "values", "faq", "start"],
+  order: ["proofs", "approach", "values", "services", "how", "gallery", "where", "story", "voice", "faq", "start"],
+
+  // Logos and list from the insurance block on their home page (https://socialcircleaba.com/, read Dec 14 2026).
+  // Logo files were fetched there in the browser, trimmed and their white background made transparent.
+  insurance: {
+    title: "Medicaid and most major insurance accepted",
+    intro: "We accept NJ FamilyCare (Medicaid) and most major plans, and we handle the insurance for you.",
+    items: [
+      { name: "NJ FamilyCare (Medicaid)" },
+      { name: "Horizon NJ Health", logo: t("ins-horizon.png") },
+      { name: "Aetna Better Health of New Jersey", logo: t("ins-aetna-better-health.png") },
+      { name: "Wellpoint", logo: t("ins-wellpoint.png") },
+      { name: "Horizon BCBS" },
+      { name: "Blue Cross Blue Shield", logo: t("ins-bcbs.png") },
+      { name: "Anthem" },
+      { name: "Independence" },
+      { name: "Aetna", logo: t("ins-aetna.png") },
+      { name: "Meritain Health", logo: t("ins-meritain.png") },
+    ],
+    note: "Don't see your insurance? No worries. We can explore out-of-network billing or help you find other payment options.",
+  },
+
+  // Footer links on every page of their site
+  socials: [
+    { network: "facebook", href: "https://www.facebook.com/socialcircleaba" },
+    { network: "instagram", href: "https://www.instagram.com/socialcircleaba/" },
+    { network: "linkedin", href: "https://www.linkedin.com/company/social-circle-aba/" },
+  ],
 
   faqs: [
+    {
+      q: "What is ABA therapy?",
+      a: "Applied Behavior Analysis (ABA) therapy is grounded in the science of learning and behavior. It is commonly used to support individuals diagnosed with Autism Spectrum Disorder (ASD), helping with communication, behavior and social skills.",
+    },
     {
       q: "Which insurance plans do you accept? Do you take Medicaid?",
       a: "We accept NJ FamilyCare (Medicaid) through Horizon NJ Health, Aetna Better Health of NJ and Wellpoint. We also accept Horizon BCBS, Anthem, Independence and other Blue plans, Aetna and Meritain. If you don't see your plan, contact us and we can explore out-of-network billing or other payment options.",
@@ -298,5 +325,5 @@ export const socialCircleAba: Tenant = {
     ["About", ["About us", "Our center", "Careers"]],
   ],
   copyrightName: "Social Circle ABA",
-  previewNote: "The logo and the center and founder photos are from your own website. The photos on the home-based, assessment and parent training cards are the ones your site uses on its home and careers pages.",
+  previewNote: "The logo, insurance logos and the center and founder photos are from your own website. The photos on the home-based, assessment and parent training cards are the ones your site uses on its home and careers pages. The number puzzle photo by the opening headline and the stacking blocks photo are Unsplash placeholders.",
 };

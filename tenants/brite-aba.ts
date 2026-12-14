@@ -65,9 +65,9 @@ export const briteAba: Tenant = {
       alt: "A boy and a girl playing a pop-up pirate game together on the floor of a therapy room",
       position: "50% center",
     },
+    // One inset only: the site has five clinic photos and each appears once on the page
     photos: [
       { src: t("coloring.jpg"), alt: "A child with curly hair coloring a holiday coloring page beside a tray of colored pencils", position: "40% 60%" },
-      { src: t("sticker-activity.jpg"), alt: "Two children working on a sticker activity together", position: "center 40%" },
     ],
     finderTitle: "Where therapy happens",
   },
@@ -180,8 +180,8 @@ export const briteAba: Tenant = {
       "Our vision is an environment where every individual, whatever their unique challenges, can thrive.",
     ],
     photo: {
-      src: t("craft-table.jpg"),
-      alt: "A boy painting a craft project at a table in the Brite center",
+      src: t("sticker-activity.jpg"),
+      alt: "Two children working side by side on a sticker activity at the Brite center",
       caption: "Always centered",
       position: "center 40%",
     },
@@ -195,22 +195,23 @@ export const briteAba: Tenant = {
 
   values: {
     title: "What guides our work",
-    items: ["Shared stewardship", "Meaningful impact", "Cultivating joy"],
+    // Value name, then the first line of its description on /about-us
+    items: [
+      "Shared stewardship. Every member of our team shares responsibility for the quality of each client's care.",
+      "Meaningful impact. We focus our time, skills and decisions on progress that is meaningful to each client.",
+      "Cultivating joy. We create opportunities for play, connection, encouragement and celebration, so clients can enjoy being children.",
+    ],
   },
 
   gallery: {
-    eyebrow: "At the center and beyond",
-    title: "Life at Brite",
-    intro: "Busy hands at our center, and our Brite Up for Autism egg hunt, which raised scholarship funds to help children on the autism spectrum access specialized education.",
+    eyebrow: "Events",
+    title: "Brite Up for Autism",
+    intro: "Our 2nd Annual Adult Easter Egg Hunt raised scholarship funds to help children on the autism spectrum access specialized education.",
     items: [
-      { src: t("coloring.jpg"), alt: "A child coloring a holiday coloring page", caption: "Coloring time", position: "40% 60%" },
-      { src: t("clinic-blocks.jpg"), alt: "A boy looking toward a table of colorful building toys", caption: "Building at the center" },
-      { src: t("craft-table.jpg"), alt: "A boy painting a craft project at a table", caption: "Craft table" },
-      { src: t("sticker-activity.jpg"), alt: "Two children working on a sticker activity together", caption: "Working side by side", position: "center 40%" },
-      { src: t("event-egg-hunt.jpg"), alt: "A smiling man holding a handful of painted eggs on the lawn", caption: "2nd Annual Adult Easter Egg Hunt", position: "center 35%" },
+      { src: t("event-save-the-date.jpg"), alt: "Pastel eggs on the lawn beside a Brite ABA Therapy save the date sign", caption: "Save the date" },
       { src: t("event-painted-eggs.jpg"), alt: "Hand-painted eggs hidden in the grass", caption: "Hidden in the grass" },
       { src: t("event-blue-eggs.jpg"), alt: "A bin full of blue and gold plastic eggs", caption: "Eggs ready for the hunt" },
-      { src: t("event-save-the-date.jpg"), alt: "Pastel eggs on the lawn beside a Brite ABA Therapy save the date sign", caption: "Brite Up for Autism" },
+      { src: t("event-egg-hunt.jpg"), alt: "A smiling man holding a handful of painted eggs on the lawn", caption: "A full hand of eggs", position: "center 30%" },
     ],
   },
 
@@ -298,5 +299,25 @@ export const briteAba: Tenant = {
     ["About", ["Who we are", "Our team", "Join our team", "Contact us"]],
   ],
   copyrightName: "Brite ABA Therapy",
-  previewNote: "Every photo and the logo are from your own website, including your team headshots and your egg hunt.",
+
+  // Homepage "We Are In-Network With These Insurance Carriers" logo row (page-1..10.png), trimmed
+  insurance: {
+    title: "We are in-network with these insurance carriers",
+    intro: "We also have out-of-network and private pay options. Contact us to verify your insurance benefits.",
+    items: [
+      { name: "Louisiana Healthcare Connections", logo: t("ins-louisiana-healthcare-connections.png") },
+      { name: "UnitedHealthcare Community Plan", logo: t("ins-uhc-community-plan.png") },
+      { name: "Aetna Better Health of Louisiana", logo: t("ins-aetna-better-health-louisiana.png") },
+      { name: "Healthy Blue", logo: t("ins-healthy-blue.png") },
+      { name: "UnitedHealthcare", logo: t("ins-unitedhealthcare.png") },
+      { name: "AmeriHealth Caritas Louisiana", logo: t("ins-amerihealth-caritas-louisiana.png") },
+      { name: "Blue Cross Blue Shield of Louisiana", logo: t("ins-bcbs-louisiana.png") },
+      { name: "Aetna", logo: t("ins-aetna.png") },
+      { name: "Beacon Health Options", logo: t("ins-beacon-health-options.png") },
+      { name: "Anthem", logo: t("ins-anthem.png") },
+    ],
+  },
+  // Footer icons: only Facebook has a link. The Twitter, Instagram and YouTube icons have no href on their site.
+  socials: [{ network: "facebook", href: "https://www.facebook.com/BriteABATherapy/" }],
+  previewNote: "Every photo and the logo are from your own website, including your team headshots, your egg hunt and your insurance carrier logos.",
 };

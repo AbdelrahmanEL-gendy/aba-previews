@@ -26,7 +26,7 @@ const SENT_B3 = ["evergreen-aba", "monark-aba", "arches-aba", "ahead-aba", "best
   }
 }
 
-const tenants = readdirSync("tenants").filter((f) => f.endsWith(".ts") && !["types.ts", "index.ts", "endings.ts", "skins.ts", "styles.ts"].includes(f)).map((f) => {
+const tenants = readdirSync("tenants").filter((f) => f.endsWith(".ts") && !["types.ts", "index.ts", "endings.ts", "skins.ts", "styles.ts", "v2.ts"].includes(f)).map((f) => {
   const src = readFileSync(`tenants/${f}`, "utf8");
   const m = src.match(/order: \[([^\]]*)\]/);
   const has = (k) => new RegExp(`^  ${k}:`, "m").test(src);

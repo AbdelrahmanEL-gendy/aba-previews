@@ -211,7 +211,7 @@ export const princeAba: Tenant = {
     intro: "Three simple steps from first question to first session.",
     items: [
       { title: "Reach out", body: "Email our intake team at K.Ashlock@PrinceABA.com or call the clinic nearest you with your questions." },
-      { title: "Check your coverage", body: "We accept Aetna, BCBS of Oklahoma and Texas, Cigna, Tricare, Texas Medicaid and more.." },
+      { title: "Check your coverage", body: "We accept Aetna, BCBS of Oklahoma and Texas, Cigna, Tricare, Texas Medicaid and more. See every plan below." },
       { title: "Meet your team", body: "Your child's BCBA builds a plan around their goals, and our behavior technicians bring it to life, with caregiver guidance along the way." },
     ],
   },
@@ -223,10 +223,16 @@ export const princeAba: Tenant = {
       label: "Clinic phones",
       lines: ["Sherman, TX: 903-328-2025", "Durant, OK: 580-745-5891", "Purcell, OK: 405-442-0449", "Ardmore, OK: (580) 798-3967"],
     },
-    extra: "Now accepting: Aetna, Aetna Better Health, BCBS Oklahoma, BCBS Texas, Cigna, Humana Health Horizons, Magellan, Oklahoma Complete Health, Oklahoma HealthChoice, Optum (Oklahoma), Tricare and Texas Medicaid.",
+    extra: "For intakes or service questions, email our intake team at K.Ashlock@PrinceABA.com or call the clinic nearest you.",
   },
 
-  order: ["proofs", "approach", "services", "gallery", "how", "story", "voice", "team", "where", "faq", "start"],
+  // Homepage band: "EMPOWERING Children. SUPPORTING Families. BUILDING Brighter Futures."
+  values: {
+    title: "Empowering children. Supporting families. Building brighter futures.",
+    items: ["Empowering children", "Supporting families", "Building brighter futures"],
+  },
+
+  order: ["proofs", "values", "approach", "services", "gallery", "how", "story", "voice", "team", "where", "faq", "start"],
 
   faqs: [
     {
@@ -268,5 +274,32 @@ export const princeAba: Tenant = {
     ["About us", ["Our founder's story", "Meet the team", "Resources", "Contact us"]],
   ],
   copyrightName: "Prince ABA Consulting LLC",
+
+  // Site-wide footer: "Now accepting: ..." (text only, no logos on the site, so these render as wordmarks)
+  insurance: {
+    title: "Insurance we accept",
+    intro: "Now accepting the plans below. Call the clinic nearest you to check your benefits.",
+    items: [
+      { name: "Aetna" },
+      { name: "Aetna Better Health" },
+      { name: "BCBS Oklahoma" },
+      { name: "BCBS Texas" },
+      { name: "Cigna" },
+      { name: "Humana Health Horizons" },
+      { name: "Magellan" },
+      { name: "Oklahoma Complete Health" },
+      { name: "Oklahoma HealthChoice" },
+      { name: "Optum (Oklahoma)" },
+      { name: "Tricare" },
+      { name: "Texas Medicaid" },
+    ],
+  },
+  // Footer icons on every page. Their LinkedIn icon points at the company's admin dashboard
+  // (linkedin.com/company/97198918/admin/dashboard/); the public page of the same company is used here.
+  socials: [
+    { network: "facebook", href: "https://www.facebook.com/Prince-ABA-Consulting-108856398297964" },
+    { network: "instagram", href: "https://www.instagram.com/prince.aba.consulting.llc/" },
+    { network: "linkedin", href: "https://www.linkedin.com/company/97198918/" },
+  ],
   previewNote: "Every photo, the logo and the words are your own. The getting-started steps are our draft.",
 };

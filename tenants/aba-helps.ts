@@ -1,4 +1,4 @@
-import type { Tenant } from "./types";
+import type { Service, Tenant } from "./types";
 
 // Facts read from www.abahelps.com (a Google Sites build; the bare domain does not load) on Dec 12 2026:
 // home, /about-us, /services, /locations, /funding, /contact-us, /intake-form, /resources and /careers.
@@ -13,9 +13,23 @@ import type { Tenant } from "./types";
 // banner, the /services photos and the /resources images are stock and are not used. The outdoor photo is
 // cropped to Dina and Emilia (modesty rule), and Kerri's headshot is padded onto its own black background
 // to make the 3:2 approach photo. No reviews are published on their site, so there is no reviews section.
+//
+// v2 (Dec 14), moved onto the healyra skin. The portrait family photo runs in the split hero so it is
+// shown whole. The services grid uses five free Unsplash stock photos, each labelled as stock in its alt
+// text and in previewNote (Unsplash photo IDs: stock-numbers 1771765767087-ce71e4a7916a, stock-table-dad
+// 1714646793453-e17fece09c2c, stock-reading 1583468982228-19f19164aee2, stock-reading-2
+// 1583468991267-3f068b607ae1, stock-blocks 1501686637-b7aa9c48a882). No photo is used twice on the page:
+// Dina's headshot sits with her story, so the team grid shows the other three leaders, and the approach
+// grid ends in a call-to-action card instead of repeating Kerri's headshot.
+// Insurers: /funding (in-network with MassHealth; accepted funders Masshealth, Tufts, Beacon, Optum, Blue
+// Cross Blue Shield, Cigna). Logos cropped from the /funding logo collages (ins-*.png); MassHealth has no
+// logo there, so it is set as a wordmark. Badges: the BACB ACE, HIPAA Verified and CASP member logos in
+// the home page footer (badge-*). Socials: Facebook and LinkedIn, linked from the home page footer.
 
 const t = (p: string) => `/t/aba-helps/${p}`;
 const hero = t("hero-dina-emilia.jpg");
+// Services carry an object-position for the skin; built here so the extra field type-checks
+const svc = (s: Service & { position?: string }) => s;
 
 export const abaHelps: Tenant = {
   slug: "aba-helps",
@@ -67,7 +81,7 @@ export const abaHelps: Tenant = {
     background: {
       src: hero,
       alt: "Founder Dina Gray outdoors in autumn with her daughter Emilia",
-      position: "50% 30%",
+      position: "50% 25%",
     },
     finderTitle: "Find your area",
   },
@@ -99,11 +113,9 @@ export const abaHelps: Tenant = {
   // Homepage "Our Mission", "Collaboration" and "Community Outings"; /services "Family Support Services"
   approach: {
     title: "Collaboration, cooperation and coordination",
-    body: "Our approach brings everyone around your child together. We work in your home and community, teaching skills across many areas so your child can be more independent day to day, with care individualized to your child's needs.",
-    photo: {
-      src: t("approach-kerri.jpg"),
-      alt: "Kerri Brown, BCBA, co-founder and Chief Clinical Officer of ABA Helps",
-    },
+    body: "We bring everyone around your child together, at home and out in the community, to teach the skills that make each day more independent.",
+    // No photo: every one of their own photos already appears elsewhere on the page, so the skin shows a call-to-action card here
+    photo: { src: "", alt: "" },
     points: [
       ["Your child's whole team", "We work alongside speech language pathologists, occupational therapists, nutritionists, neurologists, pediatricians, special education teachers and more."],
       ["Improvement through involvement", "Caregivers know their children best. Regular caregiver training keeps you up to date on progress and helps new skills carry over."],
@@ -124,71 +136,70 @@ export const abaHelps: Tenant = {
     photo: {
       src: t("team-dina-gray.jpg"),
       alt: "Dina Gray, founder and Chief Executive Officer of ABA Helps",
-      position: "50% 30%",
+      position: "50% 22%",
+      caption: "Dina Gray, founder and CEO",
     },
     signoff: { name: "Dina Gray", role: "Founder and Chief Executive Officer" },
   },
 
-  // /services. The skin shows no service photos; each card points at the hero photo so nothing is repeated
+  // /services. Photos are labelled Unsplash stock, one per card
   services: {
     title: "How we can help",
     intro: "Family-centered ABA at home, in the community and alongside your child's school and medical teams.",
     items: [
-      {
+      svc({
         id: "home",
         short: "Home-based therapy",
         title: "Home-based therapy",
         body: "Individualized ABA in your home, overseen by a BCBA and a team of therapists, building language, play, adaptive, executive function, cognitive and social skills and easing challenging behaviors.",
-        photo: hero,
-        alt: "Founder Dina Gray with her daughter Emilia",
-      },
-      {
+        photo: t("stock-blocks.jpg"),
+        alt: "Stock photo (Unsplash): a young boy stacking letter blocks at a table at home",
+        position: "50% 35%",
+      }),
+      svc({
         id: "family",
         short: "Family support",
         title: "Family support services",
         body: "Regular caregiver training, help with challenging behaviors, training for siblings and sitters, BCBA assistance at medical appointments, and resources for advocacy, financial aid and respite care.",
-        photo: hero,
-        alt: "Founder Dina Gray with her daughter Emilia",
-      },
-      {
+        photo: t("stock-table-dad.jpg"),
+        alt: "Stock photo (Unsplash): a man and a young boy making a paper craft together at a table",
+        position: "30% 40%",
+      }),
+      svc({
         id: "outings",
         short: "Community outings",
         title: "Community outings",
         body: "Your child's behavioral therapist joins your family at the restaurant, the grocery store or the playground, teaching the skills each place calls for. Our therapists are trained to be discreet.",
-        photo: hero,
-        alt: "Founder Dina Gray with her daughter Emilia",
-      },
-      {
+        photo: t("stock-reading-2.jpg"),
+        alt: "Stock photo (Unsplash): a woman reading a book with a young boy at a public library",
+        position: "60% 35%",
+      }),
+      svc({
         id: "social",
         short: "Social skills groups",
         title: "Social skills groups",
         body: "Small groups led by an experienced BCBA and behavioral therapist, where similarly aged peers practice social skills and make lasting friendships. All ages are welcome.",
-        photo: hero,
-        alt: "Founder Dina Gray with her daughter Emilia",
-      },
-      {
+        photo: t("stock-numbers.jpg"),
+        alt: "Stock photo (Unsplash): a teacher in a headscarf counting on her fingers with a boy in a busy classroom",
+        position: "46% 35%",
+      }),
+      svc({
         id: "school-medical",
         short: "School and medical consults",
         title: "School and medical consultations",
         body: "Our BCBAs can attend IEP meetings and align goals with your child's school team, and work with your child's medical team on things like medication changes, pill-swallowing or food selectivity.",
-        photo: hero,
-        alt: "Founder Dina Gray with her daughter Emilia",
-      },
+        photo: t("stock-reading.jpg"),
+        alt: "Stock photo (Unsplash): a teacher and a boy in a checked shirt reading together in a library",
+        position: "58% 30%",
+      }),
     ],
   },
 
   team: {
     title: "Meet our team",
-    intro: "A mom who built the practice she needed, a BCBA with more than 15 years in the field, and the people who keep every family's care running smoothly.",
+    intro: "Alongside our founder Dina Gray: a co-founder and BCBA with more than 15 years in the field, the person who keeps every family's care running smoothly, and the BCBA who trains our clinicians.",
     style: "portrait",
     people: [
-      {
-        name: "Dina Gray",
-        role: "Chief Executive Officer",
-        photo: t("team-dina-gray.jpg"),
-        alt: "Dina Gray, Chief Executive Officer",
-        bio: "A special-needs mother who left her executive corporate career to care for her family, and founded ABA Helps to support families hand in hand.",
-      },
       {
         name: "Kerri Brown, BCBA",
         role: "Chief Clinical Officer",
@@ -280,8 +291,31 @@ export const abaHelps: Tenant = {
   footer: [
     ["Services", ["Home-based therapy", "Family support", "Community outings", "Social skills groups", "School and medical consults"]],
     ["Locations", ["Greater Boston", "North Shore", "South Shore", "Worcester", "New Hampshire"]],
-    ["Company", ["Our team", "FAQ", "Contact us"]],
+    ["Company", ["Our story", "Our team", "Careers", "FAQ", "Contact us"]],
   ],
   copyrightName: "ABA Helps LLC",
-  previewNote: "All photos are your own, from your homepage and About page.",
+  previewNote:
+    "The family photo and the four headshots are your own, from your homepage and About page. The five photos in the services section are free Unsplash stock placeholders, to be swapped for your own.",
+
+  insurance: {
+    title: "Insurance we accept",
+    intro: "We are proud to be in-network with MassHealth, and we accept the funders below. We can accommodate several funding options, so contact us to talk through yours.",
+    items: [
+      { name: "MassHealth" },
+      { name: "Tufts Health Plan", logo: t("ins-tufts.png") },
+      { name: "Beacon Health Options", logo: t("ins-beacon.png") },
+      { name: "Optum", logo: t("ins-optum.png") },
+      { name: "Blue Cross Blue Shield", logo: t("ins-bcbs.png") },
+      { name: "Cigna", logo: t("ins-cigna.png") },
+    ],
+  },
+  socials: [
+    { network: "facebook", href: "https://www.facebook.com/ABAHelps" },
+    { network: "linkedin", href: "https://www.linkedin.com/company/abahelps/" },
+  ],
+  badges: [
+    { name: "BACB Authorized Continuing Education provider", logo: t("badge-ace.jpg") },
+    { name: "HIPAA Verified", logo: t("badge-hipaa.png"), detail: "Compliancy Group seal" },
+    { name: "Council of Autism Service Providers", logo: t("badge-casp.jpg"), detail: "Member" },
+  ],
 };

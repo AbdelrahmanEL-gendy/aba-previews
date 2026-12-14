@@ -16,6 +16,11 @@ import type { Tenant } from "./types";
 // Unsplash placeholder (kPkRpy6pIIg, photo-1761604478724-13fe879468cf). Logo: their
 // seacoastABA_white-04.jpeg with the white made transparent. Navy #4d5fab is their main site colour;
 // the pink is the logo's. Service, approach and step wording is condensed from their pages.
+// Dec 14 rework: every photo is used once. Two more Unsplash placeholders: the home card
+// (photo-1587323655395-b1c77a12c89a, an adult and a child colouring) and the approach photo
+// (photo-1675259425125-f8c8bcf097c8, a woman and a boy at a classroom table). The staff photo moves
+// to the story and the toy shelf photo sits behind the contact band. Insurer logos are the ten on
+// /aba-insurance (2024/11/1.png to 10.png, trimmed). Socials: Facebook and Instagram from the footer.
 
 const t = (p: string) => `/t/seacoast-aba/${p}`;
 const m = (p: string) => `/t/seacoast-aba/team/${p}`;
@@ -42,7 +47,7 @@ export const seacoastAba: Tenant = {
     ink: "#1d2238",
     ink2: "#4a5068",
     line: "#dde1f0",
-    deep: "#1f2650",
+    deep: "#121735",
     onDeepMuted: "#c3c9e8",
   },
 
@@ -97,8 +102,8 @@ export const seacoastAba: Tenant = {
     title: "Communication comes first",
     body: "Our program is primarily child-led, play-based and taught in the natural environment. Our primary focus is strong communication, honoring each child's requests whenever possible. When children have the right ways to get their wants and needs met, we find that challenging behaviors tend to diminish without placing emphasis on formal interventions to reduce them.",
     photo: {
-      src: t("approach-toys.jpg"),
-      alt: "Stacking toys, a toy shelf and a blue bean bag between therapy rooms 3 and 4 at the Barrington clinic, under a truck-shaped book shelf",
+      src: t("stock-classroom.jpg"),
+      alt: "A woman and a young boy working side by side at a classroom table (placeholder photo)",
     },
     points: [
       ["Relaxed, happy and engaged", "Children learn best when they are relaxed, happy and engaged, so sessions follow your child's lead."],
@@ -119,16 +124,16 @@ export const seacoastAba: Tenant = {
         short: "Clinic ABA",
         title: "Clinic day program for ages 2 to 6",
         body: "A partial or full-day program at our Barrington clinic. Alongside each child's own goals, the clinic lets us target social skills through contrived and naturally occurring opportunities, as well as small group instruction.",
-        photo: t("svc-clinic-swing.jpg"),
-        alt: "A round rainbow swing over green and blue play mats in a therapy room at the Barrington clinic, with a wooden climbing ramp and balloon wall decals",
+        photo: t("story-clinic.jpg"),
+        alt: "The main playroom at the Barrington clinic, with a climbing wall, a dotted rug, toy shelves and small green tables",
       },
       {
         id: "home",
         short: "Home ABA",
         title: "Home and community ABA",
         body: "Treatment goals designed where behaviors naturally occur, so new skills carry across home, community and school. If your child attends early intervention groups, outside therapies or summer programs, support can be provided on-site.",
-        photo: t("svc-home-team.jpg"),
-        alt: "Members of the Seacoast ABA team by the playground slide in their 2026 staff photo",
+        photo: t("stock-coloring.jpg"),
+        alt: "An adult and a young boy colouring with markers at a small table (placeholder photo)",
       },
       {
         id: "schools",
@@ -151,10 +156,10 @@ export const seacoastAba: Tenant = {
       "We are proud to be a part of this community and honored to be a part of your children's stories.",
     ],
     photo: {
-      src: t("story-clinic.jpg"),
-      alt: "The main playroom at the Barrington clinic, with a climbing wall, a dotted rug, toy shelves and small green tables",
-      caption: "Our Barrington clinic",
-      position: "32% center",
+      src: t("hero-team.jpg"),
+      alt: "The Seacoast ABA team gathered on a playground for their 2026 staff photo",
+      caption: "Our team, 2026",
+      position: "50% 50%",
     },
   },
 
@@ -224,8 +229,8 @@ export const seacoastAba: Tenant = {
     office: { label: "Clinic", lines: ["1037 Calef Hwy", "Barrington, NH 03825"] },
     extra: "Towns we serve include Barrington, Dover, Durham, Epping, Exeter, Greenland, Madbury, New Castle, Newington, Newmarket, North Hampton, Nottingham, Portsmouth, Rochester, Rollinsford, Rye, Somersworth and Stratham. If your town is not listed, please contact us. We are constantly expanding the locations we serve.",
     photo: {
-      src: t("story-clinic.jpg"),
-      alt: "The main playroom at the Barrington clinic",
+      src: t("approach-toys.jpg"),
+      alt: "A toy shelf and a blue bean bag between therapy rooms at the Barrington clinic",
     },
   },
 
@@ -297,5 +302,26 @@ export const seacoastAba: Tenant = {
     ["Families", ["Insurance", "Towns we serve", "Get started", "Contact us"]],
   ],
   copyrightName: "Seacoast ABA Therapy & Consulting, LLC",
-  previewNote: "The logo, the team photo, the clinic photos and the headshots are from your own website. The school card photo is an Unsplash placeholder.",
+  previewNote: "The logo, the team photo, the clinic photos, the insurer logos and the headshots are from your own website. The approach photo and the home and school card photos are Unsplash placeholders.",
+
+  insurance: {
+    title: "Insurance we accept",
+    intro: "Seacoast ABA works with these plans. If insurance is not an option for your family, ask us about our ABA Consulting Package.",
+    items: [
+      { name: "HPI", logo: t("ins-hpi.png") },
+      { name: "Aetna", logo: t("ins-aetna.png") },
+      { name: "BlueCross BlueShield", logo: t("ins-bcbs.png") },
+      { name: "Anthem", logo: t("ins-anthem.png") },
+      { name: "AmeriHealth Caritas New Hampshire", logo: t("ins-amerihealth.png") },
+      { name: "NH Healthy Families", logo: t("ins-nhhf.png") },
+      { name: "Harvard Pilgrim Health Care", logo: t("ins-harvard-pilgrim.png") },
+      { name: "WellSense Health Plan", logo: t("ins-wellsense.png") },
+      { name: "Tufts Health Plan", logo: t("ins-tufts.png") },
+      { name: "UnitedHealthcare", logo: t("ins-uhc.png") },
+    ],
+  },
+  socials: [
+    { network: "facebook", href: "https://www.facebook.com/seacoastaba" },
+    { network: "instagram", href: "https://www.instagram.com/seacoast_aba/" },
+  ],
 };

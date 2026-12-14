@@ -12,6 +12,9 @@ import type { Tenant } from "./types";
 // their headshots. Family quotes are copied exactly from /testimonials; two end at an earlier sentence.
 // The hero line is our own wording, built on their About page ("very capable of flying in their own way").
 // Service descriptions are condensed from their pages for them to review.
+// Dec 14 rework: insurer logos and the homepage membership badges (ACE, BACB, CASP, CEU, PA DHS, IBAO)
+// are the original Wix media behind the logos on their home page, trimmed. The site links no social
+// profile we can read (the home page only embeds a Facebook feed widget), so `socials` is left out.
 
 const t = (p: string) => `/t/hummingbird-aba/${p}`;
 
@@ -352,5 +355,30 @@ export const hummingbirdAba: Tenant = {
     ["About", ["About us", "Meet our team", "Testimonials", "Join our team", "Contact us"]],
   ],
   copyrightName: "Hummingbird ABA Therapy",
-  previewNote: "All photos and the logo are from your own website: your Meet Our Team, About Us and Resources pages, your service pages and your home page.",
+  previewNote: "All photos, the logo, the insurer logos and the badges are from your own website: your Meet Our Team, About Us and Resources pages, your service pages and your home page.",
+
+  insurance: {
+    title: "Insurance we accept",
+    intro: "For ABA we accept these plans, as well as PA Medical Assistance through Community Care Behavioral Health.",
+    items: [
+      { name: "Aetna", logo: t("ins-aetna.png") },
+      { name: "Geisinger", logo: t("ins-geisinger.png") },
+      { name: "Capital Blue Cross", logo: t("ins-capital.png") },
+      { name: "Highmark Blue Cross Blue Shield", logo: t("ins-highmark.png") },
+      { name: "UPMC", logo: t("ins-upmc.png") },
+      { name: "United Healthcare/Optum", logo: t("ins-uhc.png") },
+      { name: "Magellan", logo: t("ins-magellan.png") },
+      { name: "Community Care Behavioral Health (PA Medical Assistance)", logo: t("ins-ccbh.png") },
+    ],
+    note: "Without an autism diagnosis, commercial insurance does not typically cover ABA, but Medical Assistance will. Billing questions go to billing@hummingbirdaba.com.",
+  },
+  badges: [
+    { name: "ACE Provider", logo: t("badge-ace.png") },
+    { name: "BACB member", logo: t("badge-bacb.png") },
+    { name: "Council of Autism Service Providers member", logo: t("badge-casp.png") },
+    { name: "Certified CEU Provider", logo: t("badge-ceu.png") },
+    { name: "Pennsylvania Department of Human Services", logo: t("badge-dhs.png") },
+    { name: "IBAO", logo: t("badge-ibao.png") },
+    { name: "PA Women in Business, 50 to Follow", detail: "Women-Owned Businesses for 2024" },
+  ],
 };

@@ -87,7 +87,7 @@ export const encAba: Tenant = {
 
   proofs: [
     { icon: "pin", label: "Clinics in Morehead City, Bayboro and Hubert" },
-    { icon: "shield", label: "In-network with NC Medicaid, BCBS NC, Aetna, Cigna and Optum/UHC" },
+    { icon: "shield", label: "In-network with most major insurance funders" },
     { icon: "school", label: "Led by a BCBA and former special education teacher" },
     { icon: "award", label: "BACB Certified ACE Providers on staff" },
   ],
@@ -109,14 +109,29 @@ export const encAba: Tenant = {
 
   values: {
     title: "The values we work by",
-    items: ["Generosity", "Integrity", "Honor", "Connection", "Respect"],
+    // "Name: line" pairs; each line is condensed from that value's own sentence on their home page
+    items: [
+      "Generosity: We generously offer our time, knowledge and resources to enrich the lives of our learners and their families.",
+      "Integrity: We uphold the highest standards of honesty, ethics and transparency in all our actions.",
+      "Honor: We celebrate the unique qualities and strengths of each individual and honor their personal journey.",
+      "Connection: We cultivate strong, meaningful relationships among our clients, families and staff.",
+      "Respect: We treat everyone with dignity, empathy and understanding.",
+    ],
   },
 
   where: {
     title: "Clinics across coastal North Carolina",
     body: "Morehead City offers clinic-based services for families in Carteret County, Bayboro offers clinic and school-based services, and Hubert is our newest clinic, bringing clinic-based services to Onslow County.",
-    office: { label: "Morehead City clinic", lines: ["3710A John Platt Dr.", "Morehead City, NC 28557"] },
-    extra: "Bayboro: 14180 NC Hwy 55, Bayboro, NC 28515. Hubert: 1537 Freedom Way Suite 2, Hubert, NC 28539. Open Monday to Thursday 8:30am to 5:30pm and Friday 8:30am to 3:30pm.",
+    // "Place: detail" lines render as one row each
+    office: {
+      label: "Our clinics",
+      lines: [
+        "Morehead City: 3710A John Platt Dr., Morehead City, NC 28557",
+        "Bayboro: 14180 NC Hwy 55, Bayboro, NC 28515",
+        "Hubert: 1537 Freedom Way Suite 2, Hubert, NC 28539",
+      ],
+    },
+    extra: "Open Monday to Thursday 8:30am to 5:30pm, and Friday 8:30am to 3:30pm.",
   },
 
   story: {
@@ -184,19 +199,6 @@ export const encAba: Tenant = {
     ],
   },
 
-  gallery: {
-    eyebrow: "Our clinic",
-    title: "A place to play, learn and grow",
-    intro: "A look around the ENC ABA clinic, from the gym and swings to the sensory room and our mock classroom.",
-    items: [
-      { src: t("sensory-room.jpg"), alt: "A boy in a hanging pod swing in the sensory room, with jellyfish lights overhead", caption: "Sensory room", position: "center 70%" },
-      { src: t("gym.jpg"), alt: "A boy on stepping stones in the clinic gym, with a slide behind him", caption: "Gym", position: "center 45%" },
-      { src: t("swing.jpg"), alt: "A boy in a red hoodie smiling from a blue sensory swing", caption: "Swing", position: "center 45%" },
-      { src: t("sensory-walk.jpg"), alt: "A boy walking down the sensory walk past a painted rainbow", caption: "Sensory walk", position: "center 55%" },
-      { src: t("classroom.jpg"), alt: "The mock classroom with a circle time chart and an alphabet rug", caption: "Mock classroom", position: "center 40%" },
-    ],
-  },
-
   steps: {
     title: "Your enrollment checklist",
     intro: "Four steps to getting started, and we make most of the calls for you.",
@@ -242,7 +244,7 @@ export const encAba: Tenant = {
     role: "Owner and Executive Director",
   },
 
-  order: ["proofs", "approach", "values", "where", "story", "services", "gallery", "how", "team", "voice", "faq", "start"],
+  order: ["proofs", "approach", "values", "where", "story", "services", "how", "team", "voice", "faq", "start"],
 
   faqs: [
     {
@@ -288,5 +290,29 @@ export const encAba: Tenant = {
     ["ENC ABA", ["Our team", "FAQ", "Contact"]],
   ],
   copyrightName: "ENC ABA",
+
+  // From encaba.com/enrollment: the copy names NC Medicaid, BCBS NC, Aetna, Cigna (Evernorth) and
+  // Optum/UHC, and the logo strip on the same page adds Trillium. Logos are theirs, from that strip.
+  insurance: {
+    title: "Insurance we accept",
+    intro: "ABA services are now covered by all insurance funders for children and adolescents diagnosed with autism, and we are in-network with most major funders.",
+    items: [
+      { name: "NC Medicaid" },
+      { name: "BCBS NC", logo: t("ins-bcbs.png") },
+      { name: "Aetna", logo: t("ins-aetna.png") },
+      { name: "Cigna (Evernorth)", logo: t("ins-evernorth.png") },
+      { name: "Optum/UHC", logo: t("ins-optum.png") },
+      { name: "Trillium Health Resources", logo: t("ins-trillium.png") },
+    ],
+    note: "We contact your insurance provider for you to verify your benefits and request authorization.",
+  },
+  // Linked in their site header and footer
+  socials: [
+    { network: "facebook", href: "https://www.facebook.com/profile.php?id=100086381495473" },
+    { network: "instagram", href: "https://www.instagram.com/enc.aba/" },
+    { network: "linkedin", href: "https://www.linkedin.com/company/enc-aba/" },
+  ],
+  // The ACE seal in their home page footer
+  badges: [{ name: "BACB Authorized Continuing Education Provider", logo: t("badge-ace.png"), detail: "ACE Provider" }],
   previewNote: "Every photo here is from your current site.",
 };
