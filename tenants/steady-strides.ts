@@ -168,7 +168,8 @@ export const steadyStrides: Tenant = {
     body: "We serve Philadelphia and the surrounding counties, providing therapy where your child lives and learns: at home, at school and in the community, plus our center-based Early Learner Program for young children.",
     office: {
       label: "Support office",
-      lines: ["1410 N 31st Street, Unit A2, Philadelphia, PA", "Monday to Friday, 9 am to 4 pm"],
+      // The address shows right below in the contact lines, so the office card only adds the hours
+      lines: ["Open Monday to Friday, 9 am to 4 pm"],
     },
     photo: {
       src: t("where-booth.jpg"),

@@ -121,7 +121,8 @@ export const treeOfLifeAba: Tenant = {
     ],
   },
 
-  // /services-4, condensed lightly
+  // /services-4, condensed lightly. The center (coming soon) is left to the where note and the FAQ: as a fourth
+  // card it sat two columns wide with no photo and a large empty middle.
   services: {
     title: "Therapy where your child learns best",
     intro: "Your child learns and grows in different places, so we bring ABA to them. During the assessment, we decide together which setting fits your child and your family.",
@@ -151,14 +152,6 @@ export const treeOfLifeAba: Tenant = {
         photo: t("stock-park.jpg"),
         alt: "Children playing in a sandy park while a man watches (placeholder photo)",
       },
-      {
-        id: "center",
-        short: "Center-based ABA",
-        title: "Center-based ABA, coming soon",
-        body: "Our center will be a safe and fun place to learn, with a wide variety of learning materials and equipment, and other children to make friends and grow with.",
-        photo: t("stock-letter-cubes.jpg"),
-        alt: "Two toddlers playing with letter cubes on a rug (placeholder photo)",
-      },
     ],
   },
 
@@ -171,7 +164,7 @@ export const treeOfLifeAba: Tenant = {
       "We are a small business, growing organically and helping those we can. Our mission is to provide the best quality of applied behavior analysis to those with whom we work.",
       "Our founder, Samantha Sanchez, holds a master's degree in Special Education with an emphasis on Applied Behavior Analysis from Arizona State University, and became a Board Certified Behavior Analyst in August 2018. She brings more than 10 years of ABA experience in clinic, home, community, school, daycare and telehealth settings.",
     ],
-    photo: { src: t("stock-oak.jpg"), alt: "A wide old oak tree in full leaf on a green lawn (placeholder photo)", caption: "Happy, relaxed, engaged", position: "50% 40%" },
+    photo: { src: t("stock-oak.jpg"), alt: "A wide old oak tree in full leaf on a green lawn (placeholder photo)", caption: "A small, BCBA-led practice", position: "50% 40%" },
     signoff: { name: "Samantha Sanchez", role: "BCBA, Owner and Clinical Director" },
   },
 
@@ -262,7 +255,7 @@ export const treeOfLifeAba: Tenant = {
   },
 
   footer: [
-    ["Services", ["In-home ABA", "School-based ABA", "Community-based ABA", "Center-based ABA"]],
+    ["Services", ["In-home ABA", "School-based ABA", "Community-based ABA"]],
     ["Where we serve", ["Austin", "Round Rock", "Edinburg", "McAllen"]],
     ["About", ["Our story", "Our team", "FAQ", "Contact us"]],
   ],

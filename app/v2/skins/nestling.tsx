@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import type { CSSProperties, ReactNode } from "react";
+import { B5, wrapCls, EmailText } from "../b5";
 import {
   ArrowRight,
   Award,
@@ -356,7 +357,7 @@ function Badges({ t }: { t: Tenant }) {
   const words = b.filter((x) => !x.logo);
   return (
     <div className="mx-auto mt-14 max-w-[64rem] text-center">
-      <p className="text-[0.75rem] font-bold uppercase tracking-[0.2em] text-ink-2">Accredited, certified and recognized</p>
+      <p className="text-[0.75rem] font-bold uppercase tracking-[0.2em] text-ink-2">{B5.has(t.slug) && b.length === 1 ? "Accredited" : "Accredited, certified and recognized"}</p>
       {logos.length > 0 && (
         <ul className="mt-5 flex flex-wrap items-stretch justify-center gap-3">
           {logos.map((x) => (
@@ -889,7 +890,7 @@ function ContactLines({ t }: { t: Tenant }) {
         <li><a href={c.phoneHref} className={`${row} min-h-11 items-center font-semibold hover:text-white hover:underline`}><Phone aria-hidden className={ico} /> <span className="tabular">{c.phone}</span></a></li>
       )}
       {c.email && (
-        <li><a href={`mailto:${c.email}`} className={`${row} min-h-11 items-center break-all hover:text-white hover:underline`}><Mail aria-hidden className={ico} /> {c.email}</a></li>
+        <li><a href={`mailto:${c.email}`} className={`${row} min-h-11 items-center ${wrapCls(t.slug)} hover:text-white hover:underline`}><Mail aria-hidden className={ico} /> <EmailText email={c.email} slug={t.slug} /></a></li>
       )}
       {c.address && (
         <li className={`${row} items-start py-2`}><MapPin aria-hidden className={ico} /> <span>{c.address.join(", ")}</span></li>
@@ -952,7 +953,7 @@ function Footer({ t }: { t: Tenant }) {
             <Logo t={t} onDark />
             <ul className="mt-5 grid gap-1 text-on-deep-muted">
               {c.phone && <li><a href={c.phoneHref} className="inline-flex min-h-11 items-center gap-2.5 font-semibold text-white hover:underline"><Phone aria-hidden className="size-4 text-accent" /> <span className="tabular">{c.phone}</span></a></li>}
-              {c.email && <li><a href={`mailto:${c.email}`} className="inline-flex min-h-11 items-center gap-2.5 break-all hover:text-white hover:underline"><Mail aria-hidden className="size-4 shrink-0 text-accent" /> {c.email}</a></li>}
+              {c.email && <li><a href={`mailto:${c.email}`} className={`inline-flex min-h-11 items-center gap-2.5 ${wrapCls(t.slug)} hover:text-white hover:underline`}><Mail aria-hidden className="size-4 shrink-0 text-accent" /> <EmailText email={c.email} slug={t.slug} /></a></li>}
               {c.fax && <li className="inline-flex items-center gap-2.5"><Printer aria-hidden className="size-4 text-accent" /> Fax <span className="tabular">{c.fax}</span></li>}
               {c.address && <li className="flex items-start gap-2.5"><MapPin aria-hidden className="mt-1 size-4 shrink-0 text-accent" /> <span>{c.address.join(", ")}</span></li>}
               {!c.phone && <li><a href="#start" className="inline-flex items-center gap-2.5 hover:text-white hover:underline"><ArrowRight aria-hidden className="size-4 text-accent" /> {t.primaryAction}</a></li>}

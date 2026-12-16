@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { B5, wrapCls, EmailText } from "../b5";
 import {
   ArrowRight,
   Award,
@@ -567,8 +568,8 @@ function Areas({ t }: { t: Tenant }) {
                     </a>
                   )}
                   {t.contact.email && (
-                    <a href={`mailto:${t.contact.email}`} className="inline-flex min-h-11 items-center gap-2 break-all rounded-full bg-white px-5 font-display font-bold text-ink transition-colors hover:bg-brand hover:text-on-brand">
-                      <Mail aria-hidden className="size-4 shrink-0" /> {t.contact.email}
+                    <a href={`mailto:${t.contact.email}`} className={`${t.slug === "westside-behavior" ? "hidden sm:inline-flex" : "inline-flex"} min-h-11 items-center gap-2 ${wrapCls(t.slug)} rounded-full bg-white px-5 font-display font-bold text-ink transition-colors hover:bg-brand hover:text-on-brand`}>
+                      <Mail aria-hidden className="size-4 shrink-0" /> <EmailText email={t.contact.email} slug={t.slug} />
                     </a>
                   )}
                 </div>
@@ -844,7 +845,7 @@ function How({ t }: { t: Tenant }) {
 function ContactRows({ t }: { t: Tenant }) {
   const rows: { icon: LucideIcon; label: React.ReactNode; href?: string }[] = [];
   if (t.contact.phone) rows.push({ icon: Phone, label: <span className="tabular">{t.contact.phone}</span>, href: t.contact.phoneHref });
-  if (t.contact.email) rows.push({ icon: Mail, label: t.contact.email, href: `mailto:${t.contact.email}` });
+  if (t.contact.email) rows.push({ icon: Mail, label: <EmailText email={t.contact.email} slug={t.slug} />, href: `mailto:${t.contact.email}` });
   if (t.contact.address?.length) rows.push({ icon: MapPin, label: <span className="tabular">{t.contact.address.join(", ")}</span> });
   if (!rows.length) return null;
   return (
@@ -855,13 +856,13 @@ function ContactRows({ t }: { t: Tenant }) {
             <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-brand-deep ring-1 ring-line">
               <I aria-hidden className="size-[1.1rem]" />
             </span>
-            <span className="break-all">{label}</span>
+            <span className={`${wrapCls(t.slug)}`}>{label}</span>
           </>
         );
         return (
           <li key={i}>
             {href ? (
-              <a href={href} className="inline-flex items-center gap-3.5 text-[1.08rem] font-semibold text-ink hover:text-brand-deep hover:underline">{inner}</a>
+              <a href={href} className={`inline-flex items-center gap-3.5 ${B5.has(t.slug) ? "text-[0.98rem] sm:text-[1.08rem]" : "text-[1.08rem]"} font-semibold text-ink hover:text-brand-deep hover:underline`}>{inner}</a>
             ) : (
               <span className="inline-flex items-center gap-3.5 text-[1.08rem] font-semibold text-ink">{inner}</span>
             )}
@@ -950,7 +951,7 @@ function Footer({ t }: { t: Tenant }) {
           <p className="font-display text-[clamp(1.6rem,2.4vw,2.1rem)] font-extrabold leading-tight tracking-[-0.02em]">
             Talk to the <span className="text-accent">{t.name}</span> team
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className={`flex flex-col gap-3 sm:flex-row${B5.has(t.slug) ? " lg:shrink-0 [&>a]:whitespace-nowrap" : ""}`}>
             <StartButton t={t} />
             <CallButton t={t} tone="dark" />
           </div>
@@ -969,7 +970,7 @@ function Footer({ t }: { t: Tenant }) {
                 <li className="inline-flex items-center gap-2.5"><Printer aria-hidden className="size-4 text-accent" /> Fax <span className="tabular">{t.contact.fax}</span></li>
               )}
               {t.contact.email && (
-                <li><a href={`mailto:${t.contact.email}`} className="inline-flex items-center gap-2.5 break-all hover:text-white hover:underline"><Mail aria-hidden className="size-4 shrink-0 text-accent" /> {t.contact.email}</a></li>
+                <li><a href={`mailto:${t.contact.email}`} className={`inline-flex items-center gap-2.5 ${wrapCls(t.slug)} hover:text-white hover:underline`}><Mail aria-hidden className="size-4 shrink-0 text-accent" /> <EmailText email={t.contact.email} slug={t.slug} /></a></li>
               )}
               {t.contact.address?.length ? (
                 <li className="inline-flex items-start gap-2.5"><MapPin aria-hidden className="mt-1 size-4 shrink-0 text-accent" /> <span className="tabular">{t.contact.address.join(", ")}</span></li>

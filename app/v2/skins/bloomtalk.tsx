@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { wrapCls, EmailText } from "../b5";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -914,8 +915,8 @@ function Faq({ t }: { t: Tenant }) {
               )}
             </div>
             {t.contact.email && (
-              <a href={`mailto:${t.contact.email}`} className="mt-5 inline-flex items-center gap-2 break-all text-[0.95rem] font-semibold underline decoration-2 underline-offset-4">
-                <Mail aria-hidden className="size-4 shrink-0" /> {t.contact.email}
+              <a href={`mailto:${t.contact.email}`} className={`mt-5 inline-flex items-center gap-2 ${wrapCls(t.slug)} text-[0.95rem] font-semibold underline decoration-2 underline-offset-4`}>
+                <Mail aria-hidden className="size-4 shrink-0" /> <EmailText email={t.contact.email} slug={t.slug} />
               </a>
             )}
           </aside>
@@ -953,9 +954,9 @@ function Start({ t, sticker }: { t: Tenant; sticker?: Service }) {
                 )}
                 {t.contact.email && (
                   <li>
-                    <a href={`mailto:${t.contact.email}`} className="inline-flex min-h-11 items-center gap-3 break-all font-display text-[0.95rem] font-semibold text-ink hover:underline sm:text-[1.05rem]">
+                    <a href={`mailto:${t.contact.email}`} className={`inline-flex min-h-11 items-center gap-3 ${wrapCls(t.slug)} font-display text-[0.95rem] font-semibold text-ink hover:underline sm:text-[1.05rem]`}>
                       <span className="grid size-11 shrink-0 place-items-center rounded-full border-2 border-ink bg-white"><Mail aria-hidden className="size-4" /></span>
-                      {t.contact.email}
+                      <EmailText email={t.contact.email} slug={t.slug} />
                     </a>
                   </li>
                 )}
@@ -1050,8 +1051,8 @@ function Footer({ t }: { t: Tenant }) {
                 )}
                 {c.email && (
                   <li>
-                    <a href={`mailto:${c.email}`} className="inline-flex items-center gap-2.5 break-all hover:underline">
-                      <Mail aria-hidden className="size-4 shrink-0" /> {c.email}
+                    <a href={`mailto:${c.email}`} className={`inline-flex items-center gap-2.5 ${wrapCls(t.slug)} hover:underline`}>
+                      <Mail aria-hidden className="size-4 shrink-0" /> <EmailText email={c.email} slug={t.slug} />
                     </a>
                   </li>
                 )}

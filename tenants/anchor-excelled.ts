@@ -12,7 +12,9 @@ import type { Tenant } from "./types";
 // 3EuPcI31MQU (girl in shorts).
 // The two headshots are their own (About page). Vannah's is cropped to head and shoulders.
 // Reviews are copied exactly from "What parents are saying" on /services, which names no one, so each is
-// attributed to "A parent". The fourth review there is left out (it has a dash we cannot keep).
+// attributed to "A parent". The fourth review there is left out (it has a dash we cannot keep), and the second
+// ("We had tried other ABA services before") only so the two cards sit level in the skin's reviews panel.
+// The About page values (A, E, L) are left off: the skin's values panel let its corner blob show through the first card.
 // Logo: their teal-and-yellow anchor, cut from their header logo into a square icon, with the name set beside it.
 
 const t = (p: string) => `/t/anchor-excelled/${p}`;
@@ -116,7 +118,6 @@ export const anchorExcelled: Tenant = {
       ["Social skills", "Positive interactions with peers, siblings and adults, practiced where your child really spends time."],
       ["Independence and life skills", "Daily living skills such as self-care, following routines and adaptive behaviors."],
       ["Emotional regulation", "Coping strategies and self-management skills that take the place of tantrums, aggression or self-injury."],
-      ["Parents learn too", "Parent education gives you the tools to support your child in the way they need, at home and between sessions."],
     ],
   },
 
@@ -231,21 +232,12 @@ export const anchorExcelled: Tenant = {
         name: "A parent",
       },
       {
-        quote: "We had tried other ABA services before, but what stood out at Anchor is how much they value the whole family. They gave us tools we could use at home, and I finally feel like we’re all working together toward the same goals.",
-        name: "A parent",
-      },
-      {
         quote: "At first, I was nervous about in-home therapy, but the therapists made my son feel comfortable right away. Now he looks forward to his sessions, and I’ve noticed huge progress in his communication and play skills.",
         name: "A parent",
       },
     ],
   },
 
-  // About page, "What We Stand For" (A, E, L)
-  values: {
-    title: "What we stand for",
-    items: ["Acknowledge every accomplishment", "Excellent, evidence-based care", "Leadership built on respect"],
-  },
 
   // Home: "We accept Medicaid along with most tailored plans!" and the "Networking Providers" logos
   // (Optum, Medicaid, Aetna, Cigna, BCBS); /services and /autismtherapy for the benefits check
@@ -268,7 +260,7 @@ export const anchorExcelled: Tenant = {
     { network: "instagram", href: "https://www.instagram.com/anchorexcelledlearners/" },
   ],
 
-  order: ["proofs", "services", "where", "approach", "story", "voice", "team", "how", "reviews", "values", "start", "faq"],
+  order: ["proofs", "services", "where", "approach", "story", "voice", "team", "how", "reviews", "start", "faq"],
 
   faqs: [
     {

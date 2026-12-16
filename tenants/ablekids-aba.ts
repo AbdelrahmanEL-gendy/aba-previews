@@ -7,7 +7,7 @@ import type { Tenant } from "./types";
 // their media library). The logo mark is their own favicon artwork with rounded corners; the full logo file is
 // only 250x50, too small to stay sharp, so the name is set as a wordmark beside the mark.
 // Every other photo on their site is stock, so the hero, approach and service photos are Unsplash placeholders:
-// hero photo-1576108700272-8d9f86c51273, approach photo-1758612898788-38a249839c1d,
+// hero photo-1768061147139-3a0a8d1bb273 (Unsplash QyrxP0GqZ9E, Surya Teja), approach photo-1758612898788-38a249839c1d,
 // in-home photo-1714646793036-ae03830d3a8d, early intervention photo-1646984194087-9277f36d384c,
 // tele-ABA photo-1615961766467-198457a6c72f, family training photo-1758687126074-0a283a948730,
 // social skills photo-1533222535026-754c501569dd, educational therapy photo-1758687126375-e2c1683219e9,
@@ -66,10 +66,12 @@ export const ablekidsAba: Tenant = {
     highlight: "education",
     sub: "Evidence-based ABA therapy in Tucson, Phoenix and across Arizona, rooted in inclusive education, collaboration and a deep belief in every child's potential.",
     background: {
-      src: t("hero-reading.jpg"),
-      alt: "A smiling boy resting his chin in his hands as he reads a picture book (placeholder photo)",
-      position: "center 40%",
-      mobilePosition: "55% center",
+      // Review Dec 16: the old reading photo put the boy's face behind the headline on a phone (the full hero lays
+      // the copy over the lower two thirds). Here the boy walks away from the camera and his head sits in the top band, clear of the copy at every width.
+      src: t("hero-school-bus.jpg"),
+      alt: "A boy in a red school uniform with a backpack walking past a yellow school bus (placeholder photo)",
+      position: "70% 8%",
+      mobilePosition: "79% center",
     },
     finderTitle: "Where we provide ABA",
     photos: [
@@ -224,8 +226,9 @@ export const ablekidsAba: Tenant = {
     title: "ABA across Tucson, Phoenix and beyond",
     body: "We serve families in the greater Tucson and Phoenix areas. Therapy happens where your child lives and learns: at home, at school, in the community, or online with tele-ABA.",
     office: {
-      label: "Talk to our team",
-      lines: ["Phone and text: (520) 844-2200", "Toll free: (833) 765-4ABA", "Fax: (520) 652-1256"],
+      // The card's own call button already shows (520) 844-2200, so the lines carry the other numbers
+      label: "Call or text our team",
+      lines: ["Toll free: (833) 765-4ABA", "Fax: (520) 652-1256"],
     },
   },
 

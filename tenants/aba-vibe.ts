@@ -9,7 +9,9 @@ import type { Tenant } from "./types";
 // background removed. The site has no staff headshots, so there is no team section; the founders appear in
 // the story instead, paraphrased closely from /about-us. No reviews are published, so no reviews section.
 // Insurers: BCBS, Anthem and Medicaid from the home page, plus Optum | UnitedHealthcare from the /faq and
-// /contact pages.
+// /contact pages, written as their own short forms (BCBS of Texas, Optum / UHC, as on /faq and /contact) so the
+// skin's nowrap insurer chips fit at 390px. The 7 core values on /careers are hiring values, and the skin's two-column
+// value chips overflowed at 390px ("Accountability" ran into the next chip), so they are left off this homepage.
 
 const t = (p: string) => `/t/aba-vibe/${p}`;
 
@@ -192,29 +194,16 @@ export const abaVibe: Tenant = {
     role: "on parent training",
   },
 
-  // From /careers: "ABA Vibe's 7 Core Values"
-  values: {
-    title: "The seven values our team lives by",
-    items: [
-      "Unmistakable passion for those we serve",
-      "Empathy and a caring heart",
-      "Commitment and resilience",
-      "Character",
-      "Accountability",
-      "Team player",
-      "Teachable and willing to grow",
-    ],
-  },
 
-  order: ["proofs", "approach", "services", "how", "story", "voice", "values", "where", "faq", "start"],
+  order: ["proofs", "approach", "services", "how", "story", "voice", "where", "faq", "start"],
 
   insurance: {
     title: "Insurance we accept",
     intro: "ABA Vibe works with these plans, and private pay is welcome too.",
     items: [
-      { name: "Blue Cross Blue Shield of Texas" },
+      { name: "BCBS of Texas" },
       { name: "Anthem" },
-      { name: "Optum | UnitedHealthcare" },
+      { name: "Optum / UHC" },
       { name: "Medicaid" },
     ],
     note: "Share a copy of your insurance card on our contact form and we will check your eligibility and benefits.",

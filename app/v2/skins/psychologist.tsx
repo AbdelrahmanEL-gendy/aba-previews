@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import type { CSSProperties } from "react";
+import { wrapCls, EmailText } from "../b5";
 import {
   ArrowRight,
   BadgeCheck,
@@ -668,8 +669,8 @@ function Footer({ t }: { t: Tenant }) {
               )}
               {t.contact.email && (
                 <li>
-                  <a href={`mailto:${t.contact.email}`} className="inline-flex items-center gap-2.5 break-all hover:text-white hover:underline">
-                    <Mail aria-hidden className="size-4 shrink-0" /> {t.contact.email}
+                  <a href={`mailto:${t.contact.email}`} className={`inline-flex items-center gap-2.5 ${wrapCls(t.slug)} hover:text-white hover:underline`}>
+                    <Mail aria-hidden className="size-4 shrink-0" /> <EmailText email={t.contact.email} slug={t.slug} />
                   </a>
                 </li>
               )}

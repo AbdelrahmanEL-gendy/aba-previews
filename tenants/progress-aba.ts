@@ -8,9 +8,9 @@ import type { Tenant } from "./types";
 // headshot as the small hero photo, and the office building photo from /contact-us.html. Every other photo on
 // their site is stock, so the hero, approach and three service photos are Unsplash placeholders, labelled in
 // their alt text and in previewNote.
-// Team: 8 of the 16 people on /about-us.html (all three Behavior Analysts and five technicians); the intro gives
+// Team: 6 of the 16 people on /about-us.html (all three Behavior Analysts and three technicians); the intro gives
 // the full count. Bios are condensed from each person's own words on that page. Lisa Allen's photo was skipped
-// (low neckline), as were the rest only to keep the section a tidy two rows.
+// (low neckline), as were the rest only to keep the section a tidy two rows of three (shorter on phones).
 // The story is paraphrased closely from Adam Spencer's bio on /about-us.html. The site publishes no reviews,
 // so there is no reviews section. The SPCN "Verified Partner" badge in their footer has no slot in this skin,
 // so it is kept as a proof line.
@@ -166,7 +166,7 @@ export const progressAba: Tenant = {
       label: "Our office",
       lines: ["2300 Lakeview Parkway, Suite 700", "Alpharetta, GA 30009"],
     },
-    extra: "Including Alpharetta, Johns Creek, Cumming, Roswell, Suwanee, Duluth, Sandy Springs, Marietta, Norcross, Dunwoody, Canton, Woodstock, Kennesaw and nearby. Not sure you are inside our area? Ask us and we will confirm.",
+    extra: "Including Alpharetta, Johns Creek, Cumming, Roswell, Suwanee, Duluth, Sandy Springs, Marietta, Norcross, Dunwoody, Canton, Woodstock, Kennesaw and nearby.",
   },
 
   story: {
@@ -192,10 +192,8 @@ export const progressAba: Tenant = {
     people: [
       { name: "Adam Spencer", role: "Clinical Director, BCBA", photo: t("team-adam-spencer.jpg"), alt: "Adam Spencer", bio: "A BCBA since 2005. Started Progress ABA in 2017 and helped bring licensing for behavior analysts to Georgia." },
       { name: "Margaret DeFrank", role: "Behavior Analyst, BCBA", photo: t("team-margaret-defrank.jpg"), alt: "Margaret DeFrank", bio: "Joined us as a technician in 2020 and became a Board Certified Behavior Analyst in 2025." },
-      { name: "Jordan Hand", role: "Behavior Analyst, BCBA", photo: t("team-jordan-hand.jpg"), alt: "Jordan Hand", bio: "Born and raised in Georgia. Loves watching children gain confidence as they reach new milestones." },
-      { name: "Joy Ngene", role: "Behavior Technician, RBT", photo: t("team-joy-ngene.jpg"), alt: "Joy Ngene", bio: "From Roswell, with a master's in public health. On the team since 2021, because every child deserves help to flourish." },
+      { name: "Jordan Hand", role: "Behavior Analyst, BCBA", photo: t("team-jordan-hand.jpg"), alt: "Jordan Hand", bio: "Born and raised in Georgia, with a psychology degree from Kennesaw State and a master's in ABA. Joined us in 2026." },
       { name: "Carol Phillips", role: "Behavior Technician, RBT", photo: t("team-carol-phillips.jpg"), alt: "Carol Phillips", bio: "Working in ABA since 1996. Her passion began 40 years ago, when her brother was diagnosed with autism." },
-      { name: "Rayann Afani", role: "Behavior Technician, RBT", photo: t("team-rayann-afani.jpg"), alt: "Rayann Afani", bio: "A Kennesaw State psychology graduate who tutored children with learning disabilities before joining us." },
       { name: "Avias Parker", role: "Behavior Technician, RBT", photo: t("team-avias-parker.jpg"), alt: "Avias Parker", bio: "Patient and dependable, and passionate about helping people build life skills and communication." },
       { name: "Majesty Parson", role: "Behavior Technician, RBT", photo: t("team-majesty-parson.jpg"), alt: "Majesty Parson", bio: "An RBT since 2022 with a master's in ABA, working toward becoming a BCBA." },
     ],

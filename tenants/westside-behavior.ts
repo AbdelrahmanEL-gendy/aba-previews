@@ -10,6 +10,8 @@ import type { Tenant } from "./types";
 // The team grid shows the five clinical leads with bios; Kelsey leads the story instead (one photo per person
 // once). The eleven behavior technicians and the business manager are named in the team intro.
 // The site publishes no reviews or testimonials, so there is no reviews section.
+// The homepage Core Values are left off: in this skin they sat as a 3 + 2 grid under the corner blob
+// inside the centre band, and made the phone page much longer.
 // Logo: their own 400dpiLogoCropped.png (transparent), trimmed. Colours: the blue and orange puzzle pieces of
 // the logo, deepened where text sits on them.
 
@@ -256,17 +258,6 @@ export const westsideBehavior: Tenant = {
     ],
   },
 
-  // Core Values on the homepage
-  values: {
-    title: "Our core values",
-    items: [
-      "Ethics, integrity and data-driven practices",
-      "Accountability, trust and reliability",
-      "Compassion, connection, authenticity, care and safety",
-      "Support, collaboration and advocacy",
-      "Quality, dedication and creative problem-solving",
-    ],
-  },
 
   // /insurance, "In-Network Insurance Plans" (names only; the site shows no logos)
   insurance: {
@@ -300,7 +291,7 @@ export const westsideBehavior: Tenant = {
     { network: "google", href: "https://www.google.com/maps/place/Westside+Behavior+Therapy/@45.532117,-122.853877,17z" },
   ],
 
-  order: ["proofs", "services", "where", "approach", "story", "voice", "team", "how", "values", "start", "faq"],
+  order: ["proofs", "services", "where", "approach", "story", "voice", "team", "how", "start", "faq"],
 
   faqs: [
     {

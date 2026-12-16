@@ -69,12 +69,14 @@ export const neurospaceAba: Tenant = {
     finderTitle: "Counties we serve",
   },
 
+  // County names without "County": every heading around them already says counties, and the full names
+  // wrapped onto two lines in the two-column list on phones.
   areas: [
-    { name: "Huntingdon County" },
-    { name: "Blair County" },
-    { name: "Centre County" },
-    { name: "Mifflin County" },
-    { name: "Juniata County" },
+    { name: "Huntingdon" },
+    { name: "Blair" },
+    { name: "Centre" },
+    { name: "Mifflin" },
+    { name: "Juniata" },
   ],
   // /services "Who We Serve"
   settings: [
@@ -237,7 +239,7 @@ export const neurospaceAba: Tenant = {
 
   footer: [
     ["Who we serve", ["Early learners", "School-age children", "Adolescents", "Social skills group"]],
-    ["Counties", ["Huntingdon County", "Blair County", "Centre County", "Mifflin County", "Juniata County"]],
+    ["Counties", ["Huntingdon", "Blair", "Centre", "Mifflin", "Juniata"]],
     ["About", ["Our story", "FAQ", "Contact"]],
   ],
   copyrightName: "Neuro S.P.A.C.E. ABA LLC",

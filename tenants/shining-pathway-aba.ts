@@ -84,7 +84,8 @@ export const shiningPathwayAba: Tenant = {
   settings: [
     { icon: "heart", label: "At our clinic" },
     { icon: "users", label: "Parent training" },
-    { icon: "sparkles", label: "Early intervention, birth to four" },
+    // "birth to four" is in the proofs and services; the short label keeps the chip on one line
+    { icon: "sparkles", label: "Early intervention" },
   ],
 
   proofs: [
@@ -209,7 +210,7 @@ export const shiningPathwayAba: Tenant = {
       { src: t("team-3.jpg"), alt: "A smiling Shining Pathway ABA team member with long red hair", position: "center 30%" },
       { src: t("team-8.jpg"), alt: "A smiling Shining Pathway ABA team member in a maroon shirt", position: "center 25%" },
       { src: t("team-4.jpg"), alt: "A smiling Shining Pathway ABA team member in a light blue team shirt", position: "center 30%" },
-      { src: t("team-6.jpg"), alt: "A smiling Shining Pathway ABA team member in a tan team shirt", position: "center 32%" },
+      { src: t("team-6.jpg"), alt: "A smiling Shining Pathway ABA team member in a tan team shirt", position: "center 40%" },
       { src: t("team-7.jpg"), alt: "A smiling Shining Pathway ABA team member in a black shirt", position: "center 28%" },
       { src: t("team-5.jpg"), alt: "A smiling Shining Pathway ABA team member in a light blue team shirt", position: "center 28%" },
     ],

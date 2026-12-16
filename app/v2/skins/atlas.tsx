@@ -5,6 +5,7 @@ import type { IconName, Photo, Tenant } from "@/tenants/types";
 import { AreaFinder, CallbackForm, MobileMenu } from "../client";
 import { Icon } from "../icons";
 import { InsuranceStrip, Logo, Socials, anchorFor, pos } from "../kit";
+import { wrapCls, EmailText } from "../b5";
 
 /**
  * Atlas skin: a bright, friendly clinic page. A centred headline over a row of floating photos
@@ -847,9 +848,9 @@ function Start({ t }: { t: Tenant }) {
             )}
             {t.contact.email && (
               <li>
-                <a href={`mailto:${t.contact.email}`} className="inline-flex items-center gap-3 break-all font-semibold hover:underline">
+                <a href={`mailto:${t.contact.email}`} className={`inline-flex items-center gap-3 ${wrapCls(t.slug)} font-semibold hover:underline`}>
                   <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white/12"><Mail aria-hidden className="size-4" /></span>
-                  {t.contact.email}
+                  <EmailText email={t.contact.email} slug={t.slug} />
                 </a>
               </li>
             )}
@@ -901,7 +902,7 @@ function Footer({ t }: { t: Tenant }) {
                 <li className="inline-flex items-center gap-2.5"><Printer aria-hidden className="size-4 text-accent" /> Fax <span className="tabular">{t.contact.fax}</span></li>
               )}
               {t.contact.email && (
-                <li><a href={`mailto:${t.contact.email}`} className="inline-flex items-center gap-2.5 break-all hover:underline"><Mail aria-hidden className="size-4 shrink-0 text-accent" /> {t.contact.email}</a></li>
+                <li><a href={`mailto:${t.contact.email}`} className={`inline-flex items-center gap-2.5 ${wrapCls(t.slug)} hover:underline`}><Mail aria-hidden className="size-4 shrink-0 text-accent" /> <EmailText email={t.contact.email} slug={t.slug} /></a></li>
               )}
               {t.contact.address && (
                 <li className="flex items-start gap-2.5 font-normal text-on-deep-muted"><MapPin aria-hidden className="mt-1 size-4 shrink-0 text-accent" /> {t.contact.address.join(", ")}</li>

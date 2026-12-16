@@ -76,7 +76,7 @@ export const brightFuturesAba: Tenant = {
 
   proofs: [
     { icon: "award", label: "Every plan designed by a BCBA" },
-    { icon: "heart", label: "Early intervention for ages two to six" },
+    { icon: "heart", label: "Early intervention, ages 2 to 6" },
     { icon: "sparkles", label: "Our BCBA has worked in ABA since 2008" },
     { icon: "shield", label: "Tricare, BCBS of Alabama and Alabama Medicaid" },
   ],
@@ -165,11 +165,17 @@ export const brightFuturesAba: Tenant = {
   where: {
     title: "Serving families across the Wiregrass",
     body: "As more children are diagnosed with autism, we saw a heavy need for quality ABA providers in the Wiregrass. Our clinic is in Enterprise, and we serve families in Dothan, Enterprise, Fort Rucker and Ozark.",
+    // The address and phone follow in the contact lines below, so the office card carries only the hours
     office: {
       label: "Enterprise clinic",
-      lines: ["1016 Boll Weevil Cir, Enterprise, AL 36330", "Monday to Thursday, 8 am to 5 pm. Friday, 8 am to noon."],
+      lines: ["Monday to Thursday, 8 am to 5 pm", "Friday, 8 am to noon"],
     },
-    extra: "Office hours: Monday to Thursday, 8 am to 5 pm, and Friday, 8 am to noon.",
+    // A photo switches the section to the split layout: the four areas become a list instead of a 3+1 card grid
+    photo: {
+      src: t("where-park-walk.jpg"),
+      alt: "A man and a boy walk side by side down a sunlit park path (placeholder photo)",
+      position: "45% 60%",
+    } as { src: string; alt: string },
   },
 
   // "Who We Are" and "Hello, I'm Kelli Thornton" on the home page, told closely in their words
@@ -197,19 +203,18 @@ export const brightFuturesAba: Tenant = {
     role: "Bright Futures ABA Therapy",
   },
 
-  // "What ABA Treats: ABA Can Help With" on the home page, all nine
+  // "What ABA Treats: ABA Can Help With" on the home page. The four that already have a service card above
+  // (self-help, social skills and groups, play skills, preschool prep) are left out so the page does not repeat itself.
   values: {
-    title: "ABA can help with",
+    title: "What ABA treats",
     items: [
       "Social delay",
       "Communication delay",
-      "Repetitive and ritualistic behaviors",
-      "Tantrums",
       "Nonverbal behavior",
-      "Self-help skills",
-      "Social skills and groups",
-      "Play skills",
-      "Preschool prep",
+      // "Repetitive and ritualistic behaviors" on their site, split so the chip does not wrap on a phone
+      "Repetitive behaviors",
+      "Ritualistic behaviors",
+      "Tantrums",
     ],
   },
 
@@ -276,5 +281,5 @@ export const brightFuturesAba: Tenant = {
     note: "We can also set up private pay therapy services that are affordable.",
   },
   previewNote:
-    "The hero photo and Kelli's headshot come from your own site. The five service photos are Unsplash placeholders, ready to be swapped for photos of your own families and clinic.",
+    "The hero photo and Kelli's headshot come from your own site. The five service photos and the park photo by the areas are Unsplash placeholders, ready to be swapped for photos of your own families and clinic.",
 };

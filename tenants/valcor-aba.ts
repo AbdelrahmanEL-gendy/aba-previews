@@ -126,7 +126,8 @@ export const valcorAba: Tenant = {
     body: "Our Savannah center offers a structured, supportive space with dedicated play areas, individualized instruction and time with peers. We also bring therapy into homes across Savannah and work alongside teachers during the school day, serving families throughout Chatham County and nearby areas.",
     // "Place: detail" lines render as one row each
     office: {
-      label: "Where we work",
+      // The section eyebrow already says "Where we work", so the card gets its own label
+      label: "Three places we help",
       lines: [
         "Savannah center: 6409 Abercorn St., Savannah, GA 31405",
         "In your home: Across Savannah and Chatham County",

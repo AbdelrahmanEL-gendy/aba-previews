@@ -180,10 +180,10 @@ export const abaAdvantage: Tenant = {
     title: "Our Sensory Friendly Fall Festival",
     intro: "Every fall we open our Chandler clinic to the community for a free, sensory-friendly festival: bounce houses, face painting, slime making, a resource fair, local vendors and a quiet room inside the clinic for a calm reset.",
     items: [
-      { src: t("gal-festival-banner.jpg"), alt: "The Sensory Friendly Festival banner outside the ABA Advantage clinic in Chandler, with a team member welcoming guests", caption: "Festival day", position: "50% 50%" },
+      { src: t("gal-festival-banner.jpg"), alt: "The Sensory Friendly Festival banner outside the ABA Advantage clinic in Chandler, with a team member welcoming guests", position: "50% 50%" },
       { src: t("gal-karate-board.jpg"), alt: "A young boy faces a smiling martial arts instructor holding a board at the festival", position: "50% 30%" },
       { src: t("gal-face-painting.jpg"), alt: "A boy has his face painted at the festival", position: "60% 40%" },
-      { src: t("gal-slime.jpg"), alt: "A smiling girl stretches green slime between her hands", caption: "Slime corner", position: "50% 40%" },
+      { src: t("gal-slime.jpg"), alt: "A smiling girl stretches green slime between her hands", position: "50% 40%" },
       { src: t("gal-festival-table.jpg"), alt: "Festival guests laughing together at a table of toys and prizes", position: "50% 30%" },
       { src: t("gal-festival-booth.jpg"), alt: "Two team members at a table of games and prizes at the ABA Advantage festival", position: "50% 35%" },
     ],
@@ -332,5 +332,6 @@ export const abaAdvantage: Tenant = {
     { network: "tiktok", href: "https://www.tiktok.com/@abaadvantagellc" },
     { network: "youtube", href: "https://www.youtube.com/@ABAAdvantagellc" },
   ],
-  badges: [{ name: "BBB Accredited Business", logo: t("badge-bbb.jpg") }],
+  // The detail gives the lone, small BBB seal a readable label beside it on its tile
+  badges: [{ name: "BBB Accredited Business", logo: t("badge-bbb.jpg"), detail: "BBB Accredited Business" }],
 };

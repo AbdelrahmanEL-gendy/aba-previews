@@ -5,6 +5,7 @@ import type { Photo, Service, Tenant } from "@/tenants/types";
 import { AreaFinder, CallbackForm, MobileMenu } from "../client";
 import { Icon } from "../icons";
 import { InsuranceStrip, Logo, Socials, anchorFor, pos } from "../kit";
+import { B5, wrapCls, EmailText } from "../b5";
 
 /*
  * Paedia skin: a tidy, friendly clinic page. White canvas, a compact nav with a dark pill,
@@ -854,9 +855,9 @@ function Start({ t }: { t: Tenant }) {
               )}
               {t.contact.email && (
                 <li>
-                  <a href={`mailto:${t.contact.email}`} className="inline-flex min-h-11 items-center gap-3 break-all font-display text-[1.15rem] font-medium text-ink hover:underline">
+                  <a href={`mailto:${t.contact.email}`} className={`inline-flex min-h-11 items-center gap-3 ${wrapCls(t.slug)} font-display ${B5.has(t.slug) ? "text-[1rem] sm:text-[1.15rem]" : "text-[1.15rem]"} font-medium text-ink hover:underline`}>
                     <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-brand-deep"><Mail aria-hidden className="size-4" /></span>
-                    {t.contact.email}
+                    <EmailText email={t.contact.email} slug={t.slug} />
                   </a>
                 </li>
               )}
@@ -900,8 +901,8 @@ function Footer({ t }: { t: Tenant }) {
               )}
               {t.contact.email && (
                 <li>
-                  <a href={`mailto:${t.contact.email}`} className="inline-flex min-h-8 items-center gap-2.5 break-all hover:text-white hover:underline">
-                    <Mail aria-hidden className="size-4 shrink-0 text-accent" /> {t.contact.email}
+                  <a href={`mailto:${t.contact.email}`} className={`inline-flex min-h-8 items-center gap-2.5 ${wrapCls(t.slug)} hover:text-white hover:underline`}>
+                    <Mail aria-hidden className="size-4 shrink-0 text-accent" /> <EmailText email={t.contact.email} slug={t.slug} />
                   </a>
                 </li>
               )}
@@ -964,8 +965,9 @@ export function PaediaPageV2({ t }: { t: Tenant }) {
         <Gallery t={t} />
         <Team t={t} />
         <Story t={t} />
-        <Voice t={t} />
+        {t.story ? <Voice t={t} /> : null}
         <Values t={t} />
+        {t.story ? null : <Voice t={t} />}
         <How t={t} />
         <Reviews t={t} />
         <Where t={t} />

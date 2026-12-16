@@ -6,6 +6,7 @@ import type { Photo, SectionKey, Tenant } from "@/tenants/types";
 import { AreaFinder, CallbackForm, MobileMenu } from "../client";
 import { Icon } from "../icons";
 import { InsuranceStrip, Logo, Socials, anchorFor, pos } from "../kit";
+import { wrapCls, EmailText } from "../b5";
 
 /**
  * Blueberry skin: a crisp white consumer-health page. Deep navy type, solid navy rounded-rectangle
@@ -717,9 +718,9 @@ function Start({ t }: { t: Tenant }) {
               )}
               {c.email && (
                 <li>
-                  <a href={`mailto:${c.email}`} className="inline-flex items-center gap-3 break-all font-semibold text-ink hover:text-brand-deep">
+                  <a href={`mailto:${c.email}`} className={`inline-flex items-center gap-3 ${wrapCls(t.slug)} font-semibold text-ink hover:text-brand-deep`}>
                     <span className={disc}><Mail aria-hidden className="size-[1.1rem]" /></span>
-                    {c.email}
+                    <EmailText email={c.email} slug={t.slug} />
                   </a>
                 </li>
               )}
@@ -771,8 +772,8 @@ function Footer({ t }: { t: Tenant }) {
               )}
               {c.email && (
                 <li>
-                  <a href={`mailto:${c.email}`} className="inline-flex items-center gap-2.5 break-all hover:text-brand-deep hover:underline">
-                    <Mail aria-hidden className="size-4 shrink-0 text-brand-deep" /> {c.email}
+                  <a href={`mailto:${c.email}`} className={`inline-flex items-center gap-2.5 ${wrapCls(t.slug)} hover:text-brand-deep hover:underline`}>
+                    <Mail aria-hidden className="size-4 shrink-0 text-brand-deep" /> <EmailText email={c.email} slug={t.slug} />
                   </a>
                 </li>
               )}

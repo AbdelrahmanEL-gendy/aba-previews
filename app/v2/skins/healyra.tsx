@@ -18,6 +18,7 @@ import type { Person, Photo, Tenant } from "@/tenants/types";
 import { AreaFinder, CallbackForm, MobileMenu } from "../client";
 import { Icon } from "../icons";
 import { InsuranceStrip, Logo, Socials, anchorFor, pos } from "../kit";
+import { B5, EmailText } from "../b5";
 
 /*
  * Healyra skin: a calm clinic page. A floating pill navbar over a full-bleed rounded hero photo,
@@ -395,7 +396,7 @@ function ContactLines({ t }: { t: Tenant }) {
       {c.email && (
         <div>
           <dt className={label}>Email</dt>
-          <dd><a href={`mailto:${c.email}`} className={`${val} [overflow-wrap:anywhere]`}><Mail aria-hidden className="size-4 shrink-0 text-brand-deep" />{c.email}</a></dd>
+          <dd><a href={`mailto:${c.email}`} className={`${val} [overflow-wrap:anywhere]`}><Mail aria-hidden className="size-4 shrink-0 text-brand-deep" /><EmailText email={c.email} slug={t.slug} /></a></dd>
         </div>
       )}
       {c.fax && (
@@ -633,7 +634,7 @@ function Story({ t }: { t: Tenant }) {
     <section id="story" className="py-24 lg:py-28">
       <div className={`${wrap} grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20`}>
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <figure className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-soft">
+          <figure className={`relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-soft${B5.has(t.slug) ? " mx-auto md:max-w-[28rem] lg:max-w-none" : ""}`}>
             <img src={asset(s.photo.src)} alt={s.photo.alt} loading="lazy" className="size-full object-cover" style={pos(s.photo)} />
             {s.photo.caption && (
               <figcaption className="absolute bottom-4 left-4 right-4 w-fit rounded-full bg-white/92 px-4 py-2 text-[0.9rem] font-semibold text-ink backdrop-blur-sm">
@@ -855,7 +856,7 @@ function Footer({ t }: { t: Tenant }) {
                   <li><a href={t.contact.phoneHref} className="inline-flex items-center gap-2 hover:text-brand-deep"><Phone aria-hidden className="size-4 text-brand-deep" /><span className="tabular">{t.contact.phone}</span></a></li>
                 )}
                 {t.contact.email && (
-                  <li><a href={`mailto:${t.contact.email}`} className="inline-flex items-center gap-2 [overflow-wrap:anywhere] hover:text-brand-deep"><Mail aria-hidden className="size-4 shrink-0 text-brand-deep" />{t.contact.email}</a></li>
+                  <li><a href={`mailto:${t.contact.email}`} className="inline-flex items-center gap-2 [overflow-wrap:anywhere] hover:text-brand-deep"><Mail aria-hidden className="size-4 shrink-0 text-brand-deep" /><EmailText email={t.contact.email} slug={t.slug} /></a></li>
                 )}
                 {t.contact.fax && (
                   <li className="inline-flex items-center gap-2"><Printer aria-hidden className="size-4 text-brand-deep" />Fax <span className="tabular">{t.contact.fax}</span></li>
