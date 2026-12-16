@@ -1,11 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
-import { ArrowRight, Check, ChevronRight, Clock, Heart, Mail, MapPin, Phone, Printer, Quote } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, ClipboardList, Clock, Heart, Mail, MapPin, Phone, Printer, Quote, Sprout, type LucideIcon } from "lucide-react";
 import { asset } from "@/tenants";
 import type { IconName, Photo, Tenant } from "@/tenants/types";
 import { AreaFinder, CallbackForm, MobileMenu } from "../client";
 import { Icon } from "../icons";
 import { InsuranceStrip, Logo, Socials, anchorFor, pos } from "../kit";
-import { wrapCls, EmailText } from "../b5";
+import { B5, wrapCls, EmailText, b5Attr } from "../b5";
 
 /**
  * Atlas skin: a bright, friendly clinic page. A centred headline over a row of floating photos
@@ -281,12 +281,14 @@ function Values({ t }: { t: Tenant }) {
   const described = items.every(([, d]) => d);
   const n = items.length;
   const cols = described ? (n === 5 ? "lg:grid-cols-5" : n % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4") : n % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3";
+  // batch 5: three values sit as one row of three from md, not two plus one
+  const three = B5.has(t.slug) && n === 3;
   return (
     <div className="mt-14 lg:mt-20">
       <h3 className="text-center font-display text-[clamp(1.45rem,2vw,1.8rem)] font-semibold text-ink">{t.values.title}</h3>
-      <ul className={`mt-8 grid gap-3.5 sm:grid-cols-2 ${cols}`}>
+      <ul className={`mt-8 grid gap-3.5 sm:grid-cols-2 ${cols}${three ? " md:grid-cols-3" : ""}`}>
         {items.map(([name, line], i) => (
-          <li key={name} className={`flex rounded-[1.5rem] bg-soft p-6 ${described ? "flex-col gap-4" : "items-center gap-4"} ${n % 2 === 1 && i === n - 1 ? "sm:col-span-2 lg:col-span-1" : ""}`}>
+          <li key={name} className={`flex rounded-[1.5rem] bg-soft p-6 ${described ? "flex-col gap-4" : "items-center gap-4"} ${n % 2 === 1 && i === n - 1 ? `sm:col-span-2 lg:col-span-1${three ? " md:col-span-1" : ""}` : ""}`}>
             <span aria-hidden className="grid size-9 shrink-0 place-items-center">
               <Mark i={i} />
             </span>
@@ -459,6 +461,8 @@ function Where({ t }: { t: Tenant }) {
             <p className={eyebrow}>Where we work</p>
             <h2 className={`mt-4 max-w-[17ch] ${h2}`}>{w.title}</h2>
             <p className={`mt-6 max-w-[56ch] ${lede}`}>{w.body}</p>
+            {/* batch 5: the places card beside this already lists the settings, so the chips would repeat it */}
+            {!(B5.has(t.slug) && !w.photo && w.office) && (
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {t.settings.map((s) => (
                 <li key={s.label} className="flex items-center gap-3 rounded-full bg-white py-2 pl-2 pr-5 font-semibold text-ink ring-1 ring-line">
@@ -469,6 +473,7 @@ function Where({ t }: { t: Tenant }) {
                 </li>
               ))}
             </ul>
+            )}
             {w.photo && w.extra && <p className="mt-6 max-w-[56ch] text-ink-2">{w.extra}</p>}
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <PrimaryBtn t={t} />
@@ -485,6 +490,8 @@ function Where({ t }: { t: Tenant }) {
 
 // Icons for service cards that have no photo of their own
 const SERVICE_ICON: Record<string, IconName> = { aba: "heart", school: "school", schools: "school", readiness: "school", social: "users", parents: "users", telehealth: "video" };
+// batch 5: services the shared icon set has no fitting name for, drawn straight from lucide
+const B5_SERVICE_ICON: Record<string, LucideIcon> = { early: Sprout, plans: ClipboardList };
 
 function Services({ t }: { t: Tenant }) {
   const items = t.services.items;
@@ -492,6 +499,11 @@ function Services({ t }: { t: Tenant }) {
   const photos = items.every((s) => s.photo);
   // equal-width cards, three to a row; a short last row sits centred
   const w = n % 3 === 0 || n > 4 ? "lg:w-[calc((100%-3rem)/3)]" : "lg:w-[calc((100%-1.5rem)/2)]";
+  const b5 = B5.has(t.slug);
+  // batch 5: three cards sit as one row from md, not two plus one
+  const md3 = b5 && n === 3 && !photos ? " md:w-[calc((100%-3rem)/3)]" : "";
+  // batch 5: three photo cards were too narrow for three columns at 768, so below lg each one is a row, photo beside text
+  const rows = b5 && n === 3 && photos;
   return (
     <section id="services" className="bg-white">
       <div className={`py-20 lg:py-28 ${wrap}`}>
@@ -501,18 +513,21 @@ function Services({ t }: { t: Tenant }) {
         </div>
         <ul className="mt-14 flex flex-wrap justify-center gap-6">
           {items.map((s, i) => (
-            <li key={s.id} className={`${card} flex w-full flex-col sm:w-[calc((100%-1.5rem)/2)] ${w} ${photos ? "p-3 pb-8" : "px-8 pb-9 pt-9"}`}>
+            <li key={s.id} className={rows ? `${card} flex w-full flex-col p-3 pb-8 sm:max-lg:flex-row sm:max-lg:items-center sm:max-lg:pb-3 ${w}` : `${card} flex w-full flex-col sm:w-[calc((100%-1.5rem)/2)] ${w}${md3} ${photos ? "p-3 pb-8" : "px-8 pb-9 pt-9"}`}>
               {photos ? (
-                <figure className="relative aspect-square overflow-hidden rounded-[1.6rem]">
+                <figure className={`relative aspect-square overflow-hidden rounded-[1.6rem]${rows ? " sm:max-lg:w-[40%] sm:max-lg:shrink-0" : ""}`}>
                   <img src={asset(s.photo)} alt={s.alt} className="absolute inset-0 size-full object-cover" loading="lazy" />
                 </figure>
               ) : (
                 <span aria-hidden className="relative grid size-20 place-items-center">
                   {i % 3 === 0 ? <Star className="absolute inset-0 text-accent" /> : i % 3 === 1 ? <Blob className={`absolute inset-0 ${brandTint}`} /> : <Dot className={`absolute inset-0 ${accentTint}`} />}
-                  <Icon name={SERVICE_ICON[s.id] ?? "sparkles"} className="relative size-7 text-ink" />
+                  {(() => {
+                    const B = b5 ? B5_SERVICE_ICON[s.id] : undefined;
+                    return B ? <B aria-hidden className="relative size-7 text-ink" strokeWidth={2} /> : <Icon name={SERVICE_ICON[s.id] ?? "sparkles"} className="relative size-7 text-ink" />;
+                  })()}
                 </span>
               )}
-              <div className={`flex flex-1 flex-col ${photos ? "px-5 pt-7" : "pt-7"}`}>
+              <div className={`flex flex-1 flex-col ${photos ? "px-5 pt-7" : "pt-7"}${rows ? " sm:max-lg:py-4 sm:max-lg:pl-8 sm:max-lg:pr-5" : ""}`}>
                 <h3 className="max-w-[24ch] text-[1.4rem] font-semibold leading-tight text-ink">{s.title}</h3>
                 <p className="mt-3 flex-1 text-ink-2">{s.body}</p>
                 <a href="#start" className="group mt-6 inline-flex min-h-11 items-center gap-2 self-start font-semibold text-brand-deep">
@@ -654,6 +669,8 @@ const GALLERY_SPANS = ["col-span-2 row-span-2", "", "", "", "", "md:col-span-2",
 function Gallery({ t }: { t: Tenant }) {
   if (!t.gallery) return null;
   const g = t.gallery;
+  // batch 5: below md the grid has two columns; when the photos leave an odd cell, the last one spans the row
+  const lone = B5.has(t.slug) && g.items.reduce((c, _, i) => c + (i % 8 === 0 ? 4 : 1), 0) % 2 === 1;
   return (
     <section id="gallery" className={mist}>
       <div className={`py-20 lg:py-28 ${wrap}`}>
@@ -663,7 +680,7 @@ function Gallery({ t }: { t: Tenant }) {
         </div>
         <ul className="mt-14 grid auto-rows-[11rem] grid-cols-2 gap-3 [grid-auto-flow:dense] sm:auto-rows-[13rem] md:grid-cols-4 lg:auto-rows-[15rem] lg:gap-4">
           {g.items.map((p, i) => (
-            <li key={p.src} className={GALLERY_SPANS[i % 8]}>
+            <li key={p.src} className={lone && i === g.items.length - 1 ? `${GALLERY_SPANS[i % 8]} max-md:col-span-2`.trim() : GALLERY_SPANS[i % 8]}>
               <figure className="relative size-full overflow-hidden rounded-[2rem]">
                 <img src={asset(p.src)} alt={p.alt} className="absolute inset-0 size-full object-cover" style={pos(p)} loading="lazy" />
                 {p.caption && (
@@ -875,7 +892,7 @@ function Footer({ t }: { t: Tenant }) {
   const label = "text-[0.8rem] font-bold uppercase text-on-deep-muted";
   const labelStyle = { letterSpacing: "0.16em", fontFamily: "var(--font-sans)" };
   return (
-    <footer className="on-dark bg-deep text-white">
+    <footer data-b5={b5Attr(t.slug)} className="on-dark bg-deep text-white">
       <div className={`py-16 lg:py-20 ${wrap}`}>
         <div className="flex flex-col justify-between gap-8 border-b border-white/15 pb-12 lg:flex-row lg:items-end">
           <div>
@@ -935,7 +952,7 @@ export function AtlasPageV2({ t }: { t: Tenant }) {
   return (
     <>
       <Header t={t} />
-      <main id="main">
+      <main id="main" data-b5={b5Attr(t.slug)}>
         <Hero t={t} />
         <Statement t={t} />
         <Approach t={t} />

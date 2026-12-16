@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import type { CSSProperties, ReactNode } from "react";
-import { B5, wrapCls, EmailText } from "../b5";
+import { B5, wrapCls, EmailText, b5Attr } from "../b5";
 import {
   ArrowRight,
   Award,
@@ -23,6 +23,7 @@ import {
   Puzzle,
   Quote,
   Scale,
+  ShieldCheck,
   Shuffle,
   Sparkles,
   User,
@@ -564,20 +565,22 @@ function FaceDirectory({ people }: { people: Person[] }) {
   );
 }
 
-function PortraitGrid({ people, few }: { people: Person[]; few: boolean }) {
+function PortraitGrid({ people, few, b5 = false }: { people: Person[]; few: boolean; b5?: boolean }) {
   // bios only when every card has one (then clamped to one height); one long bio made Hummingbird's grid uneven
   const bios = people.every((p) => p.bio);
   const cols = portraitCols(people.length);
   const small = cols >= 6;
+  // batch 5: four people sit two and two below lg instead of three plus one
+  const pairs = b5 && people.length === 4;
   return (
     <ul
-      className={`mx-auto mt-14 flex flex-wrap justify-center gap-4 sm:gap-5 ${few ? "max-w-[52rem]" : ""}`}
+      className={`mx-auto mt-14 flex flex-wrap justify-center gap-4 sm:gap-5 ${few ? "max-w-[52rem]" : ""}${pairs ? " sm:max-lg:max-w-[40rem]" : ""}`}
       style={{ "--c": cols } as CSSProperties}
     >
       {people.map((p) => {
         const [name, creds] = splitName(p.name);
         return (
-          <li key={p.name} className={`flex w-[calc((100%-1rem)/2)] flex-col ${card} p-2 sm:w-[calc((100%-2.5rem)/3)] lg:w-[calc((100%-(var(--c)-1)*1.25rem)/var(--c))]`}>
+          <li key={p.name} className={`flex w-[calc((100%-1rem)/2)] flex-col ${card} p-2 ${pairs ? "sm:w-[calc((100%-1.25rem)/2)]" : "sm:w-[calc((100%-2.5rem)/3)]"} lg:w-[calc((100%-(var(--c)-1)*1.25rem)/var(--c))]`}>
             <figure className="overflow-hidden rounded-[1.05rem] bg-line">
               <img src={asset(p.photo!)} alt={p.alt ?? name} loading="lazy" className="aspect-[4/5] w-full object-cover [object-position:50%_22%]" />
             </figure>
@@ -678,7 +681,7 @@ function Team({ t }: { t: Tenant }) {
           <Directory people={tm.people} />
         ) : (
           <>
-            {pictured.length > 12 ? <FaceDirectory people={pictured} /> : <PortraitGrid people={pictured} few={pictured.length <= 3} />}
+            {pictured.length > 12 ? <FaceDirectory people={pictured} /> : <PortraitGrid people={pictured} few={pictured.length <= 3} b5={B5.has(t.slug)} />}
             {unpictured.length > 0 && <NameList people={unpictured} label="Also on our team" />}
           </>
         )}
@@ -761,13 +764,16 @@ function Voice({ t }: { t: Tenant }) {
   );
 }
 
-function valueIcon(name: string): LucideIcon {
+function valueIcon(name: string, b5 = false): LucideIcon {
   const k = name.toLowerCase();
   if (/ethic|integrit|honest/.test(k)) return Scale;
   if (/communicat|listen|collaborat/.test(k)) return MessagesSquare;
   if (/adapt|flexib|change/.test(k)) return Shuffle;
   if (/service|care|compassion|famil/.test(k)) return HeartHandshake;
   if (/learn|growth|research|evidence/.test(k)) return GraduationCap;
+  // batch 5: two more themes so no two values share the fallback sparkle
+  if (b5 && /dignit|respect|choice|autonom/.test(k)) return ShieldCheck;
+  if (b5 && /trust|play|partner/.test(k)) return Blocks;
   return Sparkles;
 }
 
@@ -791,7 +797,7 @@ function Values({ t }: { t: Tenant }) {
         {lined ? (
           <ul className={`mt-14 grid gap-5 sm:grid-cols-2 ${cols}`}>
             {items.map((x, i) => {
-              const I = valueIcon(x.name);
+              const I = valueIcon(x.name, B5.has(t.slug));
               return (
                 <li key={x.name} className={`flex flex-col ${card} p-7`}>
                   <span aria-hidden className={`grid size-12 place-items-center rounded-[0.9rem] ${TINTS[i % 3]} text-[var(--n-plum)]`}>
@@ -806,7 +812,7 @@ function Values({ t }: { t: Tenant }) {
         ) : (
           <ul className="mx-auto mt-12 max-w-[50rem] border-t border-line">
             {items.map((x) => {
-              const I = valueIcon(x.name);
+              const I = valueIcon(x.name, B5.has(t.slug));
               return (
                 <li key={x.name} className="flex items-center gap-5 border-b border-line py-5">
                   <I aria-hidden className="size-6 shrink-0 text-[var(--n-mauve)]" strokeWidth={1.8} />
@@ -946,7 +952,7 @@ function Footer({ t }: { t: Tenant }) {
   // global h2 rules (display face, tight tracking) sit outside the utility layer, so the label style is set inline
   const label: CSSProperties = { fontFamily: "var(--font-sans)", letterSpacing: "0.2em", lineHeight: 1.4 };
   return (
-    <footer className="on-dark rounded-t-[2.5rem] bg-deep text-white">
+    <footer data-b5={b5Attr(t.slug)} className="on-dark rounded-t-[2.5rem] bg-deep text-white">
       <div className={`pb-10 pt-16 lg:pt-20 ${wrap}`}>
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(var(--n-cols),minmax(0,1fr))]" style={{ "--n-cols": t.footer.length } as CSSProperties}>
           <div>
@@ -990,7 +996,7 @@ export function NestlingPageV2({ t }: { t: Tenant }) {
     <div style={vars} className="bg-[var(--n-cream)] text-ink">
       <style>{css}</style>
       <Header t={t} />
-      <main id="main">
+      <main id="main" data-b5={b5Attr(t.slug)}>
         <Hero t={t} />
         <Where t={t} />
         {has("services") && <Services t={t} />}

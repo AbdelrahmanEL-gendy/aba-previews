@@ -5,7 +5,7 @@ import type { Photo, Service, Tenant } from "@/tenants/types";
 import { AreaFinder, CallbackForm, MobileMenu } from "../client";
 import { Icon } from "../icons";
 import { InsuranceStrip, Logo, Socials, anchorFor, pos } from "../kit";
-import { B5, wrapCls, EmailText } from "../b5";
+import { B5, wrapCls, EmailText, b5Attr } from "../b5";
 
 /*
  * Paedia skin: a tidy, friendly clinic page. White canvas, a compact nav with a dark pill,
@@ -885,7 +885,7 @@ function Footer({ t }: { t: Tenant }) {
   const n = t.footer.length;
   const grid = n >= 3 ? "lg:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))]" : "lg:grid-cols-[minmax(0,1.3fr)_repeat(2,minmax(0,1fr))]";
   return (
-    <footer className="on-dark relative mt-[10px] bg-deep text-white">
+    <footer data-b5={b5Attr(t.slug)} className="on-dark relative mt-[10px] bg-deep text-white">
       <Scallop edge="bottom" color="var(--t-deep)" className="-top-[10px]" />
       <div className={`${wrap} pb-12 pt-20`}>
         <div className={`grid gap-12 sm:grid-cols-2 ${grid}`}>
@@ -956,7 +956,7 @@ export function PaediaPageV2({ t }: { t: Tenant }) {
   return (
     <>
       <Header t={t} />
-      <main id="main">
+      <main id="main" data-b5={b5Attr(t.slug)}>
         <Hero t={t} />
         <Intro t={t} />
         <Badges t={t} />

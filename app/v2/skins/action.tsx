@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { B5, wrapCls, EmailText } from "../b5";
+import { B5, wrapCls, EmailText, b5Attr } from "../b5";
 import {
   ArrowRight,
   Award,
@@ -751,6 +751,8 @@ function Team({ t }: { t: Tenant }) {
   const n = tm.people.length;
   const round = tm.style === "round";
   const wide = n <= 2;
+  // batch 5: wide cards keep photo above text until lg; side by side at 768 they clipped name and bio
+  const b5 = B5.has(t.slug);
   // Bios only when every person has one, held to the same height on desktop rows, so the cards stay even
   const bios = tm.people.every((p) => p.bio);
   // Columns that leave no ragged row; any short last row is centred by the flex wrap
@@ -769,15 +771,15 @@ function Team({ t }: { t: Tenant }) {
         <ul className="mt-14 flex flex-wrap justify-center gap-6 [--b:100%] sm:[--b:calc((100%_-_1.5rem)/2)] lg:[--b:var(--lg-b)]" style={{ ["--lg-b" as string]: basis }}>
           {tm.people.map((p) => (
             <li key={p.name} className="w-full sm:w-[var(--b)]">
-              <article className={`flex h-full flex-col rounded-[1.75rem] border border-line bg-white p-5 ${CARD_SHADOW} ${wide ? "sm:flex-row sm:gap-7" : ""}`}>
-                <figure className={`relative shrink-0 overflow-hidden bg-soft ${round ? "mx-auto aspect-square w-full max-w-[15rem] rounded-full" : "aspect-[4/5] rounded-b-[1.25rem] rounded-t-full"} ${wide ? "sm:w-[13rem]" : "w-full"}`}>
+              <article className={`flex h-full flex-col rounded-[1.75rem] border border-line bg-white p-5 ${CARD_SHADOW} ${wide ? (b5 ? "lg:flex-row lg:gap-7" : "sm:flex-row sm:gap-7") : ""}`}>
+                <figure className={`relative shrink-0 overflow-hidden bg-soft ${round ? "mx-auto aspect-square w-full max-w-[15rem] rounded-full" : "aspect-[4/5] rounded-b-[1.25rem] rounded-t-full"} ${wide ? (b5 ? "lg:w-[13rem]" : "sm:w-[13rem]") : "w-full"}`}>
                   {p.photo ? (
                     <img src={asset(p.photo)} alt={p.alt ?? p.name} className={`absolute inset-0 size-full ${round ? "object-contain" : "object-cover object-top"}`} loading="lazy" />
                   ) : (
                     <span aria-hidden className="absolute inset-0 grid place-items-center bg-brand font-display text-[2.6rem] font-extrabold text-on-brand">{initials(p.name)}</span>
                   )}
                 </figure>
-                <div className={`px-1 ${wide ? "pt-6 sm:self-center sm:pt-0" : "pt-6"}`}>
+                <div className={`px-1 ${wide ? (b5 ? "pt-6 lg:self-center lg:pt-0" : "pt-6 sm:self-center sm:pt-0") : "pt-6"}`}>
                   <h3 className="text-[1.35rem] font-extrabold leading-tight tracking-[-0.015em] text-brand">{p.name}</h3>
                   <p className="mt-1.5 font-semibold text-brand-deep">{p.role}</p>
                   {bios && <p className="mt-3 leading-relaxed text-ink-2 lg:min-h-[6.5em]">{p.bio}</p>}
@@ -944,7 +946,7 @@ const FOOT_COLS: Record<number, string> = { 1: "lg:grid-cols-2", 2: "lg:grid-col
 
 function Footer({ t }: { t: Tenant }) {
   return (
-    <footer className="on-dark bg-deep text-white">
+    <footer data-b5={b5Attr(t.slug)} className="on-dark bg-deep text-white">
       <div className={`pt-10 ${wrap}`}>
         <div className="relative isolate flex flex-col gap-6 overflow-hidden rounded-[2rem] bg-brand px-6 py-9 sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:px-14">
           <span aria-hidden className="absolute -right-16 -top-32 -z-10 size-80 rounded-full bg-white/[0.06]" />
@@ -1009,7 +1011,7 @@ export function ActionPageV2({ t }: { t: Tenant }) {
     <div className="[--r-btn:9999px] [--r-chip:9999px] [--r-card:1.75rem] [--r-field:0.875rem] [--r-icon:9999px] [&_h1]:tracking-[-0.03em] [&_h2]:tracking-[-0.025em]">
       <TopBar t={t} />
       <Header t={t} />
-      <main id="main">
+      <main id="main" data-b5={b5Attr(t.slug)}>
         <Hero t={t} />
         <Badges t={t} />
         <Services t={t} />

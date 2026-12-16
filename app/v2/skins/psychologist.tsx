@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import type { CSSProperties } from "react";
-import { wrapCls, EmailText } from "../b5";
+import { B5, wrapCls, EmailText, b5Attr } from "../b5";
 import {
   ArrowRight,
   BadgeCheck,
@@ -266,7 +266,7 @@ function Approach({ t }: { t: Tenant }) {
         </div>
         <ul className="mt-14 grid gap-x-16 md:grid-cols-2 lg:mt-20">
           {a.points.map(([title, d]) => (
-            <li key={title} className="grid gap-2 border-t border-line py-8 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] sm:gap-8">
+            <li key={title} className={B5.has(t.slug) ? "grid content-start gap-2 border-t border-line py-8 lg:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] lg:gap-8" : "grid gap-2 border-t border-line py-8 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] sm:gap-8"}>
               <h3 className="font-display text-[1.5rem] font-medium leading-[1.15] tracking-[-0.02em] text-brand-deep">{title}</h3>
               <p className="text-ink-2">{d}</p>
             </li>
@@ -649,7 +649,7 @@ function Start({ t }: { t: Tenant }) {
 
 function Footer({ t }: { t: Tenant }) {
   return (
-    <footer style={RADII} className="on-dark bg-brand text-on-brand">
+    <footer data-b5={b5Attr(t.slug)} style={RADII} className="on-dark bg-brand text-on-brand">
       <div className={wrap}>
         <div className="grid gap-12 border-t border-white/15 py-16 lg:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))]">
           <div>
@@ -733,7 +733,7 @@ export function PsychologistPageV2({ t }: { t: Tenant }) {
   return (
     <>
       <Header t={t} />
-      <main id="main" style={RADII}>
+      <main id="main" data-b5={b5Attr(t.slug)} style={RADII}>
         <Hero t={t} />
         <Features t={t} />
         <Approach t={t} />

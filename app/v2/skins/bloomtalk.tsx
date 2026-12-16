@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { wrapCls, EmailText } from "../b5";
+import { B5, wrapCls, EmailText, SpaceBreaks, b5Attr } from "../b5";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -978,7 +978,7 @@ function Footer({ t }: { t: Tenant }) {
   const c = t.contact;
   const fs = Math.min(230, Math.round(1150 / (t.name.length * 0.56)));
   return (
-    <footer className="px-3 pb-3 sm:px-5 sm:pb-5">
+    <footer data-b5={b5Attr(t.slug)} className="px-3 pb-3 sm:px-5 sm:pb-5">
       <div className="on-dark relative overflow-hidden rounded-[2rem] bg-deep text-white sm:rounded-[2.75rem]">
         <div className={`${wrap} pt-16 lg:pt-20`}>
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -1034,7 +1034,7 @@ function Footer({ t }: { t: Tenant }) {
                 {c.address && (
                   <li className="flex gap-2.5">
                     <MapPin aria-hidden className="mt-1 size-4 shrink-0" />
-                    <span>{c.address.join(", ")}</span>
+                    {B5.has(t.slug) ? <span className="min-w-0"><SpaceBreaks text={c.address.join(", ")} /></span> : <span>{c.address.join(", ")}</span>}
                   </li>
                 )}
                 {c.phone && (
@@ -1116,7 +1116,7 @@ export function BloomtalkPageV2({ t }: { t: Tenant }) {
       style={{ ["--r-card" as string]: "1.75rem", ["--r-btn" as string]: "9999px", ["--r-chip" as string]: "9999px", ["--r-icon" as string]: "9999px", ["--r-field" as string]: "0.9rem" }}
     >
       <Header t={t} ticker={has("proofs") && t.proofs.length > 0} />
-      <main id="main">
+      <main id="main" data-b5={b5Attr(t.slug)}>
         <Hero t={t} />
         <ChipBand t={t} />
         <Services t={t} featurePhoto={featurePhoto} />

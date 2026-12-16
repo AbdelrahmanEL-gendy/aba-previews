@@ -18,7 +18,7 @@ import type { Person, Photo, Tenant } from "@/tenants/types";
 import { AreaFinder, CallbackForm, MobileMenu } from "../client";
 import { Icon } from "../icons";
 import { InsuranceStrip, Logo, Socials, anchorFor, pos } from "../kit";
-import { B5, EmailText } from "../b5";
+import { B5, EmailText, b5Attr } from "../b5";
 
 /*
  * Healyra skin: a calm clinic page. A floating pill navbar over a full-bleed rounded hero photo,
@@ -828,7 +828,7 @@ function Start({ t }: { t: Tenant }) {
 
 function Footer({ t }: { t: Tenant }) {
   return (
-    <footer className="relative overflow-hidden bg-[linear-gradient(180deg,white_0%,color-mix(in_oklab,var(--t-accent)_22%,white)_100%)] text-ink">
+    <footer data-b5={b5Attr(t.slug)} className="relative overflow-hidden bg-[linear-gradient(180deg,white_0%,color-mix(in_oklab,var(--t-accent)_22%,white)_100%)] text-ink">
       <div className={`${wrap} relative z-10 pt-6`}>
         <div className="grid gap-5 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,2fr)] lg:gap-6">
           <div className={`${accentCard} flex flex-col justify-between gap-10 p-7 sm:p-8`}>
@@ -901,7 +901,7 @@ export function HealyraPageV2({ t }: { t: Tenant }) {
   return (
     <div className="contents [--r-btn:9999px] [--r-chip:9999px] [--r-icon:9999px]">
       <Header t={t} />
-      <main id="main">
+      <main id="main" data-b5={b5Attr(t.slug)}>
         <Hero t={t} />
         <Statement t={t} />
         <Features t={t} />

@@ -14,3 +14,15 @@ export function EmailText({ email, slug }: { email: string; slug: string }) {
   const at = email.indexOf("@");
   return at < 0 ? <>{email}</> : <>{email.slice(0, at)}@<wbr />{email.slice(at + 1)}</>;
 }
+
+/* Address lines: a hyphenated unit like "STE-A120" stays whole, so the line breaks at spaces only */
+export function SpaceBreaks({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\S*-\S*)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part))}
+    </>
+  );
+}
+
+/* Marks <main> and <footer> on batch-5 pages only (undefined renders no attribute), for the B5-only CSS in globals.css */
+export const b5Attr = (slug: string) => (B5.has(slug) ? "" : undefined);

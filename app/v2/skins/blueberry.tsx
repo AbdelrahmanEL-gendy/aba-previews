@@ -6,7 +6,7 @@ import type { Photo, SectionKey, Tenant } from "@/tenants/types";
 import { AreaFinder, CallbackForm, MobileMenu } from "../client";
 import { Icon } from "../icons";
 import { InsuranceStrip, Logo, Socials, anchorFor, pos } from "../kit";
-import { wrapCls, EmailText } from "../b5";
+import { B5, wrapCls, EmailText, b5Attr } from "../b5";
 
 /**
  * Blueberry skin: a crisp white consumer-health page. Deep navy type, solid navy rounded-rectangle
@@ -238,7 +238,7 @@ function Services({ t }: { t: Tenant }) {
           <h2 className={`mx-auto max-w-[22ch] ${h2}`}>{s.title}</h2>
           <p className={`mx-auto mt-5 max-w-[62ch] ${sub}`}>{s.intro}</p>
         </div>
-        <ul className={`mt-14 grid gap-5 sm:grid-cols-2 lg:gap-6 ${n % 3 === 0 || n > 4 ? "lg:grid-cols-3" : n === 4 ? "lg:grid-cols-4" : "lg:grid-cols-2"}`}>
+        <ul className={`mt-14 grid gap-5 sm:grid-cols-2 lg:gap-6 ${n % 3 === 0 || n > 4 ? "lg:grid-cols-3" : n === 4 ? "lg:grid-cols-4" : "lg:grid-cols-2"}${B5.has(t.slug) && n === 3 ? " md:grid-cols-3" : ""}`}>
           {s.items.map((x, i) => (
             <li key={x.id} className={`flex flex-col rounded-[2rem] p-3 pb-7 ${i % 2 ? "bg-[color-mix(in_oklab,var(--t-accent)_14%,white)]" : "bg-soft"}`}>
               <figure className="relative aspect-[4/4.6] overflow-hidden rounded-[1.5rem] bg-white">
@@ -752,7 +752,7 @@ function footerHref(t: Tenant, label: string) {
 function Footer({ t }: { t: Tenant }) {
   const c = t.contact;
   return (
-    <footer className="border-t border-line bg-white text-ink">
+    <footer data-b5={b5Attr(t.slug)} className="border-t border-line bg-white text-ink">
       <div className={`py-16 ${wrap}`}>
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))]">
           <div>
@@ -845,7 +845,7 @@ export function BlueberryPageV2({ t }: { t: Tenant }) {
   return (
     <div style={vars} className="bg-white text-ink">
       <Header t={t} />
-      <main id="main">
+      <main id="main" data-b5={b5Attr(t.slug)}>
         <Hero t={t} />
         {order.map((k) => {
           const S = SECTIONS[k];

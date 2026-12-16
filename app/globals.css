@@ -259,3 +259,27 @@ details[open] .faq-icon { transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) {
   [data-v2] :is(a, button) { transition: none !important; transform: none !important; }
 }
+
+/* Batch-5 previews only: data-b5 sits on <main> and <footer> for those slugs alone (b5Attr), so no sent
+   preview can match. On phones every footer link and every phone/email button is at least 44px tall;
+   footer lists drop their row gap since the taller links now carry the rhythm. Phone numbers set
+   inline inside a sentence are left as text links. */
+@media (max-width: 767.98px) {
+  footer[data-b5] li > a,
+  footer[data-b5] a[class*="flex"],
+  [data-b5] a:is([href^="tel:"], [href^="mailto:"])[class*="flex"] {
+    min-height: 2.75rem;
+  }
+  footer[data-b5] li > a:not([class*="flex"], [class*="grid"], [class*="block"]) {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: top;
+  }
+  footer[data-b5] a[class*="size-10"] {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  footer[data-b5] ul:has(> li > a) {
+    row-gap: 0;
+  }
+}
