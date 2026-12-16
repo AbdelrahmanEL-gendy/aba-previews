@@ -26,6 +26,21 @@ export const V2_SKIN: Record<string, SkinName> = {
   "therapy-smarts": "action",
   "prince-aba": "bloomtalk",
   "brite-aba": "bloomtalk",
+  // batch 5 (Dec 16): new tenants on the frozen v2 skins; their skins must not be edited (batch 4 was sent)
+  "steady-strides": "healyra",
+  "aba-advantage": "nestling",
+  "valcor-aba": "atlas",
+  "progress-aba": "blueberry",
+  "tree-of-life-aba": "bloomtalk",
+  "anchor-excelled": "action",
+  "neurospace-aba": "psychologist",
+  "bright-futures-aba": "healyra",
+  "shining-pathway-aba": "atlas",
+  "midwest-autism-aba": "nestling",
+  "ablekids-aba": "paedia",
+  "aba-vibe": "blueberry",
+  "westside-behavior": "action",
+  "behavioral-dynamics-aba": "paedia",
 };
 
 export const v2SkinFor = (slug: string): SkinName | undefined => V2_SKIN[slug];

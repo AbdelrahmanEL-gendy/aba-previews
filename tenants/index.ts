@@ -37,9 +37,23 @@ import { socialCircleAba } from "./social-circle-aba";
 import { crownAba } from "./crown-aba";
 import { stepsBh } from "./steps-bh";
 import { hiddenLightAba } from "./hidden-light-aba";
+import { steadyStrides } from "./steady-strides";
+import { abaAdvantage } from "./aba-advantage";
+import { valcorAba } from "./valcor-aba";
+import { progressAba } from "./progress-aba";
+import { treeOfLifeAba } from "./tree-of-life-aba";
+import { anchorExcelled } from "./anchor-excelled";
+import { neurospaceAba } from "./neurospace-aba";
+import { brightFuturesAba } from "./bright-futures-aba";
+import { shiningPathwayAba } from "./shining-pathway-aba";
+import { midwestAutismAba } from "./midwest-autism-aba";
+import { ablekidsAba } from "./ablekids-aba";
+import { abaVibe } from "./aba-vibe";
+import { westsideBehavior } from "./westside-behavior";
+import { behavioralDynamicsAba } from "./behavioral-dynamics-aba";
 import type { Tenant } from "./types";
 
-export const tenants: Tenant[] = [nextLevelAba, abaTherapyPartners, beyondAba, epicenterAba, brightsideAba, compassAba, bestBudsAba, evergreenAba, monarkAba, amazeAba, magnetAba, archesAba, aheadAba, edenpathAba, abaPath, admireAba, connectAba, avenuesAba, sunshineAba, hummingbirdAba, briteAba, abaHelps, basicsAba, lamaTherapy, therapySmarts, socialSpaceAba, breakthroughAba, keyStepsAba, princeAba, belayOnAba, seacoastAba, encAba, steinbergAba, progressiveAba, path2Potential, socialCircleAba, crownAba, stepsBh, hiddenLightAba];
+export const tenants: Tenant[] = [nextLevelAba, abaTherapyPartners, beyondAba, epicenterAba, brightsideAba, compassAba, bestBudsAba, evergreenAba, monarkAba, amazeAba, magnetAba, archesAba, aheadAba, edenpathAba, abaPath, admireAba, connectAba, avenuesAba, sunshineAba, hummingbirdAba, briteAba, abaHelps, basicsAba, lamaTherapy, therapySmarts, socialSpaceAba, breakthroughAba, keyStepsAba, princeAba, belayOnAba, seacoastAba, encAba, steinbergAba, progressiveAba, path2Potential, socialCircleAba, crownAba, stepsBh, hiddenLightAba, steadyStrides, abaAdvantage, valcorAba, progressAba, treeOfLifeAba, anchorExcelled, neurospaceAba, brightFuturesAba, shiningPathwayAba, midwestAutismAba, ablekidsAba, abaVibe, westsideBehavior, behavioralDynamicsAba];
 
 export const getTenant = (slug: string) => tenants.find((t) => t.slug === slug);
 
