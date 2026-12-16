@@ -32,7 +32,7 @@ SENT_B3.push("key-steps-aba", "prince-aba", "lama-therapy", "social-space-aba", 
 // Not sent yet (profiles need an unlock): shining-pathway-aba, behavioral-dynamics-aba.
 const SENT_B5 = ["steady-strides", "valcor-aba", "aba-advantage", "progress-aba", "anchor-excelled", "bright-futures-aba", "neurospace-aba", "tree-of-life-aba", "ablekids-aba", "midwest-autism-aba", "westside-behavior", "aba-vibe"];
 
-const tenants = readdirSync("tenants").filter((f) => f.endsWith(".ts") && !["types.ts", "index.ts", "endings.ts", "skins.ts", "styles.ts", "v2.ts"].includes(f)).map((f) => {
+const tenants = readdirSync("tenants").filter((f) => f.endsWith(".ts") && !["types.ts", "index.ts", "endings.ts", "skins.ts", "styles.ts", "v2.ts"].includes(f)).filter((f) => !SENT_B5.includes(f.replace(/\.ts$/, ""))).map((f) => {
   const src = readFileSync(`tenants/${f}`, "utf8");
   const m = src.match(/order: \[([^\]]*)\]/);
   const has = (k) => new RegExp(`^  ${k}:`, "m").test(src);
