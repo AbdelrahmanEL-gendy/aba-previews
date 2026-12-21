@@ -4,6 +4,8 @@ export const B5 = new Set([
   "steady-strides", "bright-futures-aba", "aba-advantage", "midwest-autism-aba", "valcor-aba",
   "shining-pathway-aba", "progress-aba", "aba-vibe", "ablekids-aba", "behavioral-dynamics-aba",
   "anchor-excelled", "westside-behavior", "tree-of-life-aba", "neurospace-aba",
+  // batch 6 (Dec 20, not yet sent) gets the same gated fixes; no sent page is affected
+  "tlc-georgia", "beachmont-bh", "sunflower-dc", "ace-therapies", "clarity-aba", "riley-aba", "beautiful-minds-aba", "improved-dynamics-aba", "precision-aba",
 ]);
 
 /* Long emails and addresses: break at the @ or a word gap, mid-word only as a last resort */
